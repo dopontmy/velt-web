@@ -416,12 +416,88 @@
     }
 
     .cl-body {
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--text-2);
-      white-space: pre-wrap;
-      line-height: 1.55;
+      line-height: 1.6;
       font-family: 'Segoe UI Variable', 'Segoe UI', sans-serif;
+      word-break: break-word;
     }
+
+    .cl-body h1, .cl-body h2, .cl-body h3, .cl-body h4 {
+      color: var(--text);
+      font-weight: 700;
+      margin: 12px 0 6px;
+      line-height: 1.35;
+    }
+    .cl-body > *:first-child { margin-top: 0; }
+    .cl-body > *:last-child { margin-bottom: 0; }
+    .cl-body h1 { font-size: 15.5px; }
+    .cl-body h2 { font-size: 14.5px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+    .cl-body h3 { font-size: 13.5px; color: #dce1eb; }
+    .cl-body h4 { font-size: 13px; color: #cbd2df; }
+
+    .cl-body p { margin: 6px 0; }
+    .cl-body strong { color: var(--text); font-weight: 700; }
+    .cl-body em { font-style: italic; color: #c7cedb; }
+    .cl-body del { color: var(--text-3); text-decoration: line-through; }
+
+    .cl-body ul, .cl-body ol {
+      margin: 6px 0 8px 20px;
+      padding: 0;
+    }
+    .cl-body li {
+      margin: 4px 0;
+      padding-left: 2px;
+    }
+    .cl-body li::marker { color: var(--green); }
+
+    .cl-body code {
+      font-family: Consolas, 'Cascadia Code', monospace;
+      font-size: 11.5px;
+      background: var(--bg);
+      color: #e6edf3;
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .cl-body pre {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin: 8px 0;
+      overflow-x: auto;
+    }
+    .cl-body pre code {
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+
+    .cl-body blockquote {
+      margin: 8px 0;
+      padding: 8px 12px;
+      border-left: 3px solid var(--green);
+      background: rgba(63, 185, 80, 0.06);
+      border-radius: 0 6px 6px 0;
+      color: #c8d0de;
+    }
+
+    .cl-body hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 10px 0;
+    }
+
+    .cl-body a {
+      color: #7cc4ff;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .cl-body a:hover { color: #a8d8ff; }
 
     .cl-links {
       margin-top: 10px;
@@ -884,6 +960,165 @@
       document.getElementById('meta-downloads').textContent = `${t('lbl_dl')}: ${totalDownloads}`;
     }
 
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatInlineMarkdown(text) {
+      const codeSpans = [];
+      let s = escapeHtml(text);
+
+      // Protect inline code spans first so markdown symbols inside `...` are not parsed
+      s = s.replace(/`([^`]+)`/g, (_, code) => {
+        const idx = codeSpans.push(`<code>${code}</code>`) - 1;
+        return `\u0000CODE${idx}\u0000`;
+      });
+
+      // Markdown links [label](https://...)
+      s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label, url) => {
+        return `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+      });
+
+      // Bare URLs (not already inside href="...")
+      s = s.replace(/(^|[\s(>])(https?:\/\/[^\s<)]+)/g, (_, pre, url) => {
+        return `${pre}<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`;
+      });
+
+      // Bold + italic, bold, italic, strikethrough
+      s = s.replace(/\*\*\*([^*]+)\*\*\*/g, '<strong><em>$1</em></strong>');
+      s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      s = s.replace(/__([^_]+)__/g, '<strong>$1</strong>');
+      s = s.replace(/~~([^~]+)~~/g, '<del>$1</del>');
+      s = s.replace(/(^|[^\w*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>');
+      s = s.replace(/(^|[^\w_])_([^_\n]+)_(?!_)/g, '$1<em>$2</em>');
+
+      // Restore inline code spans
+      s = s.replace(/\u0000CODE(\d+)\u0000/g, (_, i) => codeSpans[Number(i)] || '');
+      return s;
+    }
+
+    function renderReleaseMarkdown(raw) {
+      const src = String(raw || '').replace(/\r\n?/g, '\n').trim();
+      if (!src) return `<p>${escapeHtml(t('no_notes'))}</p>`;
+
+      const lines = src.split('\n');
+      const out = [];
+      let inCode = false;
+      let codeBuf = [];
+      let listType = null; // 'ul' | 'ol'
+      let quoteBuf = [];
+
+      const closeList = () => {
+        if (listType) {
+          out.push(`</${listType}>`);
+          listType = null;
+        }
+      };
+
+      const flushQuote = () => {
+        if (quoteBuf.length) {
+          out.push(`<blockquote>${quoteBuf.map((l) => formatInlineMarkdown(l)).join('<br>')}</blockquote>`);
+          quoteBuf = [];
+        }
+      };
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+
+        if (/^```/.test(line.trim())) {
+          closeList();
+          flushQuote();
+          if (inCode) {
+            out.push(`<pre><code>${escapeHtml(codeBuf.join('\n'))}</code></pre>`);
+            codeBuf = [];
+            inCode = false;
+          } else {
+            inCode = true;
+          }
+          continue;
+        }
+
+        if (inCode) {
+          codeBuf.push(line);
+          continue;
+        }
+
+        const trimmed = line.trim();
+        if (!trimmed) {
+          closeList();
+          flushQuote();
+          continue;
+        }
+
+        // Horizontal rule
+        if (/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
+          closeList();
+          flushQuote();
+          out.push('<hr>');
+          continue;
+        }
+
+        // Blockquote
+        const qMatch = line.match(/^\s*>\s?(.*)$/);
+        if (qMatch) {
+          closeList();
+          quoteBuf.push(qMatch[1]);
+          continue;
+        } else {
+          flushQuote();
+        }
+
+        // Headings
+        const hMatch = line.match(/^\s*(#{1,4})\s+(.+)$/);
+        if (hMatch) {
+          closeList();
+          const lvl = hMatch[1].length;
+          out.push(`<h${lvl}>${formatInlineMarkdown(hMatch[2].trim())}</h${lvl}>`);
+          continue;
+        }
+
+        // Unordered list
+        const ulMatch = line.match(/^\s*[-*+]\s+(.+)$/);
+        if (ulMatch) {
+          if (listType !== 'ul') {
+            closeList();
+            listType = 'ul';
+            out.push('<ul>');
+          }
+          out.push(`<li>${formatInlineMarkdown(ulMatch[1])}</li>`);
+          continue;
+        }
+
+        // Ordered list
+        const olMatch = line.match(/^\s*\d+\.\s+(.+)$/);
+        if (olMatch) {
+          if (listType !== 'ol') {
+            closeList();
+            listType = 'ol';
+            out.push('<ol>');
+          }
+          out.push(`<li>${formatInlineMarkdown(olMatch[1])}</li>`);
+          continue;
+        }
+
+        // Normal paragraph line
+        closeList();
+        out.push(`<p>${formatInlineMarkdown(trimmed)}</p>`);
+      }
+
+      if (inCode && codeBuf.length) {
+        out.push(`<pre><code>${escapeHtml(codeBuf.join('\n'))}</code></pre>`);
+      }
+      closeList();
+      flushQuote();
+      return out.join('\n');
+    }
+
     function renderChangelog() {
       const list = document.getElementById('changelog-list');
       list.innerHTML = '';
@@ -920,7 +1155,7 @@
 
         const body = document.createElement('div');
         body.className = 'cl-body';
-        body.textContent = (rel.body || '').trim() || t('no_notes');
+        body.innerHTML = renderReleaseMarkdown(rel.body);
 
         const links = document.createElement('div');
         links.className = 'cl-links';
