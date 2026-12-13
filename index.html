@@ -1629,6 +1629,7 @@
     };
 
     let ghSessionUser = null;
+    try { ghSessionUser = JSON.parse(localStorage.getItem('velt_gh_user') || 'null'); } catch {}
     let selectedTplApps = new Set(TPL_PRESETS.essentials.apps);
     let sessionTemplates = [];
 
@@ -1820,12 +1821,20 @@
           login: userData.login,
           avatar_url: userData.avatar_url || `https://github.com/${userData.login}.png`
         };
+        try {
+          localStorage.setItem('velt_gh_token', accessToken);
+          localStorage.setItem('velt_gh_user', JSON.stringify(ghSessionUser));
+        } catch {}
       } catch {}
     }
 
     function signOutGitHub() {
       ghSessionUser = null;
       sessionTemplates = [];
+      try {
+        localStorage.removeItem('velt_gh_token');
+        localStorage.removeItem('velt_gh_user');
+      } catch {}
       renderAuthAndTemplatesUI();
     }
 
@@ -1843,7 +1852,7 @@
         if (navUserChip) navUserChip.style.display = 'inline-flex';
         document.getElementById('nav-user-avatar').src = ghSessionUser.avatar_url;
         document.getElementById('nav-user-name').textContent = `@${ghSessionUser.login}`;
-        if (savedBadge) savedBadge.textContent = `@${ghSessionUser.login} • RAM-only`;
+        if (savedBadge) savedBadge.textContent = `@${ghSessionUser.login}`;
         if (authBar) {
           authBar.innerHTML = `
             <div class="user-chip">

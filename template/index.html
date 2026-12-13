@@ -556,8 +556,10 @@
     let currentLang = localStorage.getItem('velt_web_lang') || (navigator.language && navigator.language.toLowerCase().startsWith('hu') ? 'hu' : 'en');
     if (!I18N[currentLang]) currentLang = 'en';
 
-    let ghToken = '';
+    let ghToken = localStorage.getItem('velt_gh_token') || '';
     let ghUser = null;
+    try { ghUser = JSON.parse(localStorage.getItem('velt_gh_user') || 'null'); } catch {}
+    if (!ghToken) ghUser = null;
     let selectedApps = new Set(['Brave.Brave', '7zip.7zip', 'Valve.Steam', 'Discord.Discord']);
     let communityTemplates = [];
 
@@ -671,12 +673,20 @@
         if (!uRes.ok) return;
         const uData = await uRes.json();
         ghUser = { login: uData.login, avatar_url: uData.avatar_url || `https://github.com/${uData.login}.png` };
+        try {
+          localStorage.setItem('velt_gh_token', ghToken);
+          localStorage.setItem('velt_gh_user', JSON.stringify(ghUser));
+        } catch {}
       } catch {}
     }
 
     function signOut() {
       ghToken = '';
       ghUser = null;
+      try {
+        localStorage.removeItem('velt_gh_token');
+        localStorage.removeItem('velt_gh_user');
+      } catch {}
       renderAuthUI();
       renderCommunityFeed();
     }
@@ -818,6 +828,7 @@
           })
         });
         const data = await res.json();
+        if (res.status === 401) { signOut(); throw new Error(currentLang === 'hu' ? 'Lejárt a munkamenet, lépj be újra!' : 'Session expired, please sign in again.'); }
         if (!res.ok) throw new Error(data.error || 'Publish failed.');
 
         showStatus(currentLang === 'hu' ? 'Sablon sikeresen feltöltve!' : 'Template published successfully!', 'ok');
