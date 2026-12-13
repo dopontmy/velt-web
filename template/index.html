@@ -491,7 +491,10 @@
         btn_signin: 'Sign in with GitHub',
         hero_title: 'Community Setup Templates',
         hero_sub: 'Sign in with GitHub to upload and share your own Velt setup template under your real GitHub username, or download community templates as Winget JSON / YAML for the Velt app.',
-        pub_title: 'Publish Your Template',
+        pub_title: 'Create or Share a Template',
+        btn_private_json: 'Download Only (Winget JSON)',
+        btn_private_yaml: 'Download YAML',
+        opt_pub_hint: 'Want to share it with others? Uploading to the community list is completely optional:',
         lbl_name: 'Template Name',
         lbl_desc: 'Short Description (optional)',
         lbl_apps: 'Select Apps (Winget)',
@@ -521,7 +524,10 @@
         btn_signin: 'Belépés GitHubbal',
         hero_title: 'Közösségi Telepítési Sablonok',
         hero_sub: 'Jelentkezz be GitHubbal, hogy feltölthesd és megoszthasd a saját Velt sablonodat a valódi GitHub neveddel, vagy tölts le mások által készített sablonokat a Velt appba!',
-        pub_title: 'Saját sablon feltöltése',
+        pub_title: 'Sablon készítése vagy megosztása',
+        btn_private_json: 'Csak letöltés (Winget JSON)',
+        btn_private_yaml: 'YAML letöltése',
+        opt_pub_hint: 'Szeretnéd másokkal is megosztani? A feltöltés teljesen opcionális:',
         lbl_name: 'Sablon neve',
         lbl_desc: 'Rövid leírás (opcionális)',
         lbl_apps: 'Alkalmazások kiválasztása (Winget)',
@@ -711,10 +717,39 @@
         document.getElementById('nav-user-name').textContent = `@${ghUser.login}`;
 
         pubActions.innerHTML = `
-          <button type="button" class="btn btn-primary" id="btn-publish-now" style="width:100%;">
-            ${escapeHtml(t('btn_publish'))} (@${escapeHtml(ghUser.login)})
-          </button>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="btn-private-json" style="flex:1;">
+                ${escapeHtml(t('btn_private_json'))}
+              </button>
+              <button type="button" class="btn" id="btn-private-yaml">
+                ${escapeHtml(t('btn_private_yaml'))}
+              </button>
+            </div>
+            <div style="border-top:1px solid var(--border); padding-top:10px; display:flex; flex-direction:column; gap:7px;">
+              <span style="font-size:11.5px; color:var(--text-2);">${escapeHtml(t('opt_pub_hint'))}</span>
+              <button type="button" class="btn" id="btn-publish-now" style="width:100%; border-color:rgba(63,185,80,0.45); color:var(--green);">
+                ${escapeHtml(t('btn_publish'))} (@${escapeHtml(ghUser.login)})
+              </button>
+            </div>
+          </div>
         `;
+        document.getElementById('btn-private-json').onclick = () => {
+          const tpl = getBuilderTemplate();
+          if (!tpl.apps.length) {
+            showStatus(currentLang === 'hu' ? 'Válassz legalább 1 alkalmazást!' : 'Select at least 1 app.', 'err');
+            return;
+          }
+          exportJson(tpl);
+        };
+        document.getElementById('btn-private-yaml').onclick = () => {
+          const tpl = getBuilderTemplate();
+          if (!tpl.apps.length) {
+            showStatus(currentLang === 'hu' ? 'Válassz legalább 1 alkalmazást!' : 'Select at least 1 app.', 'err');
+            return;
+          }
+          exportYaml(tpl);
+        };
         document.getElementById('btn-publish-now').onclick = publishTemplate;
       } else {
         loginBtn.style.display = 'inline-flex';
@@ -728,6 +763,22 @@
         `;
         document.getElementById('btn-pub-login').onclick = startOAuth;
       }
+    }
+
+    function getBuilderTemplate() {
+      const name = document.getElementById('tpl-name').value.trim() || (currentLang === 'hu' ? 'Saját Velt sablon' : 'My Velt Template');
+      return {
+        name,
+        author: ghUser ? ghUser.login : 'user',
+        apps: Array.from(selectedApps),
+        tweaks: {
+          power: document.getElementById('tw-power').checked,
+          sticky: document.getElementById('tw-sticky').checked,
+          ads: document.getElementById('tw-ads').checked,
+          tele: document.getElementById('tw-tele').checked,
+          devmode: document.getElementById('tw-devmode').checked
+        }
+      };
     }
 
     async function publishTemplate() {
