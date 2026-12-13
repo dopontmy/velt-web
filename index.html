@@ -1566,8 +1566,8 @@
 
     /* ================= REAL GITHUB OAUTH + STATELESS TEMPLATE STUDIO ================= */
     const OAUTH_CONFIG = {
-      clientId: '', // <-- GitHub OAuth App Client ID
-      authEndpoint: '' // <-- OAuth token exchange URL (pl. Cloudflare Worker)
+      clientId: 'Ov23liZcg4xHd2ENifWB',
+      authEndpoint: 'https://velt-auth.kelner-dominik09.workers.dev/'
     };
 
     const TPL_APPS = [
@@ -1777,7 +1777,7 @@
         .map((b) => b.toString(16).padStart(2, '0'))
         .join('');
       sessionStorage.setItem('velt_oauth_state', state);
-      const redirectUri = OAUTH_CONFIG.authEndpoint || `${window.location.origin}${window.location.pathname}`;
+      const redirectUri = `${window.location.origin}${window.location.pathname}`;
       const params = new URLSearchParams({
         client_id: OAUTH_CONFIG.clientId,
         redirect_uri: redirectUri,
@@ -1864,22 +1864,34 @@
         }
       }
 
+      const isAuthed = Boolean(ghSessionUser && ghSessionUser.login);
       if (builderActions) {
-        builderActions.innerHTML = `
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary" id="btn-dl-tpl-json" style="flex:1;">${escapeHtml(t('btn_dl_json'))} (${curTpl.apps.length})</button>
-            <button type="button" class="btn" id="btn-dl-tpl-yaml">${escapeHtml(t('btn_export_yaml'))}</button>
-            <button type="button" class="btn" id="btn-add-session-tpl">${escapeHtml(t('btn_add_list'))}</button>
-          </div>
-        `;
-        document.getElementById('btn-dl-tpl-json').onclick = () => exportTemplateAsWingetJson(getActiveTemplateObject());
-        document.getElementById('btn-dl-tpl-yaml').onclick = () => exportTemplateAsYaml(getActiveTemplateObject());
-        document.getElementById('btn-add-session-tpl').onclick = () => {
-          const item = { id: `tpl_${Date.now()}`, ...getActiveTemplateObject() };
-          if (!item.apps.length) return;
-          sessionTemplates.unshift(item);
-          renderAuthAndTemplatesUI();
-        };
+        if (isAuthed) {
+          builderActions.innerHTML = `
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="btn-dl-tpl-json" style="flex:1;">${escapeHtml(t('btn_dl_json'))} (${curTpl.apps.length})</button>
+              <button type="button" class="btn" id="btn-dl-tpl-yaml">${escapeHtml(t('btn_export_yaml'))}</button>
+              <button type="button" class="btn" id="btn-add-session-tpl">${escapeHtml(t('btn_add_list'))}</button>
+            </div>
+          `;
+          document.getElementById('btn-dl-tpl-json').onclick = () => exportTemplateAsWingetJson(getActiveTemplateObject());
+          document.getElementById('btn-dl-tpl-yaml').onclick = () => exportTemplateAsYaml(getActiveTemplateObject());
+          document.getElementById('btn-add-session-tpl').onclick = () => {
+            const item = { id: `tpl_${Date.now()}`, ...getActiveTemplateObject() };
+            if (!item.apps.length) return;
+            sessionTemplates.unshift(item);
+            renderAuthAndTemplatesUI();
+          };
+        } else {
+          builderActions.innerHTML = `
+            <div style="background:var(--bg); border:1px dashed var(--border-strong); border-radius:7px; padding:14px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:9px;">
+              <strong style="font-size:13px;">${escapeHtml(currentLang === 'hu' ? 'Jelentkezz be GitHubbal a saját sablon létrehozásához' : 'Sign in with GitHub to create & download custom templates')}</strong>
+              <span style="font-size:11.5px; color:var(--text-2);">${escapeHtml(currentLang === 'hu' ? 'A bejelentkezés hivatalos GitHub OAuth-tal történik, semmilyen adatot nem mentünk el.' : 'Uses official GitHub OAuth (read:user). Zero data is stored on any server.')}</span>
+              <button type="button" class="btn btn-primary" id="btn-tpl-signin-lock">${escapeHtml(t('btn_gh_signin'))}</button>
+            </div>
+          `;
+          document.getElementById('btn-tpl-signin-lock').onclick = startRealGitHubOAuth;
+        }
       }
 
       if (savedContainer) {
