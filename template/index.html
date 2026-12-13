@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velt Templates — Community Setup Profiles</title>
+  <meta name="description" content="Browse, create, and share Velt Windows setup templates (Winget JSON & YAML) with the community." />
+  <link rel="icon" type="image/png" href="../assets/icon.png" />
+  <link rel="shortcut icon" href="../assets/icon.ico" />
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #14171d;
+      --surface-2: #1a1e26;
+      --surface-hover: #212630;
+      --border: #252a34;
+      --border-strong: #323846;
+      --text: #eceef2;
+      --text-2: #a0a8b8;
+      --text-3: #687182;
+      --accent: #eceef2;
+      --accent-text: #0f1115;
+      --green: #3fb950;
+      --amber: #d29922;
+      --red: #f85149;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI Variable', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 17, 21, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .brand img { width: 26px; height: 26px; border-radius: 6px; }
+    .ver-pill {
+      font-size: 11px;
+      font-family: Consolas, monospace;
+      color: var(--green);
+      background: rgba(63, 185, 80, 0.1);
+      border: 1px solid rgba(63, 185, 80, 0.3);
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--text-2);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); font-weight: 600; }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-switch {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-3);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--surface-hover); color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.12s;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-hover); border-color: #464e5f; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .btn-primary:hover:not(:disabled) { background: #fff; border-color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 11.5px; }
+    .btn-danger { color: var(--red); border-color: rgba(248, 81, 73, 0.35); }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      padding: 4px 10px 4px 5px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .user-chip img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+
+    /* MAIN */
+    .hero-mini {
+      padding: 36px 0 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-mini h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; }
+    .hero-mini p { font-size: 14px; color: var(--text-2); margin-top: 6px; max-width: 680px; }
+
+    .main-grid {
+      padding: 28px 0 56px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .panel-title { font-size: 15px; font-weight: 700; }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 11.5px; font-weight: 600; color: var(--text-2); }
+    .input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .input:focus { border-color: var(--border-strong); }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      max-height: 240px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .app-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 9px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .app-item.selected {
+      border-color: var(--green);
+      background: rgba(63, 185, 80, 0.08);
+    }
+    .app-name { font-weight: 600; }
+    .app-id { font-family: Consolas, monospace; font-size: 10px; color: var(--text-3); }
+
+    .checks {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--text-2);
+    }
+    .checks label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+
+    .lock-box {
+      background: var(--bg);
+      border: 1px dashed var(--border-strong);
+      border-radius: 7px;
+      padding: 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .disclaimer-box {
+      background: rgba(63, 185, 80, 0.06);
+      border: 1px solid rgba(63, 185, 80, 0.28);
+      border-radius: 7px;
+      padding: 11px 13px;
+      font-size: 11.5px;
+      color: var(--text-2);
+      line-height: 1.5;
+    }
+    .disclaimer-box strong { color: var(--text); }
+
+    /* COMMUNITY LIST */
+    .comm-list { display: flex; flex-direction: column; gap: 10px; }
+    .comm-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .comm-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .comm-title { font-size: 14px; font-weight: 700; }
+    .author-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-family: Consolas, monospace;
+      color: var(--text-2);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px 8px 3px 4px;
+      border-radius: 999px;
+    }
+    .author-badge img { width: 18px; height: 18px; border-radius: 50%; }
+    .comm-desc { font-size: 12px; color: var(--text-2); }
+    .comm-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag-pill {
+      font-size: 10.5px;
+      font-family: Consolas, monospace;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+    }
+    .comm-actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+
+    .status-msg {
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      display: none;
+    }
+    .status-msg.ok { display: block; background: rgba(63, 185, 80, 0.12); color: var(--green); border: 1px solid rgba(63, 185, 80, 0.3); }
+    .status-msg.err { display: block; background: rgba(248, 81, 73, 0.12); color: var(--red); border: 1px solid rgba(248, 81, 73, 0.3); }
+
+    footer {
+      margin-top: auto;
+      padding: 20px 0;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-3);
+    }
+
+    @media (max-width: 860px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .app-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a href="/" class="brand">
+        <img src="../assets/icon.png" alt="Velt" />
+        <span>Velt</span>
+        <span class="ver-pill">Templates</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/" data-i18n="nav_home">Home</a>
+        <a href="/template/" class="active" data-i18n="nav_templates">Community Templates</a>
+        <a href="https://github.com/dopontmy/velt" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch">
+          <button type="button" class="lang-btn active" id="lang-en">EN</button>
+          <button type="button" class="lang-btn" id="lang-hu">HU</button>
+        </div>
+        <button type="button" class="btn" id="btn-gh-login" style="padding:6px 12px; font-size:12px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          <span data-i18n="btn_signin">Sign in with GitHub</span>
+        </button>
+        <div class="user-chip" id="nav-user-chip" style="display:none;">
+          <img id="nav-user-avatar" src="" alt="" />
+          <span id="nav-user-name">@user</span>
+          <button type="button" id="btn-gh-logout" style="background:none;border:none;color:var(--text-3);cursor:pointer;font-size:11px;margin-left:2px;" title="Sign out">✕</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero-mini">
+    <div class="container">
+      <h1 data-i18n="hero_title">Community Setup Templates</h1>
+      <p data-i18n="hero_sub">Sign in with GitHub to upload and share your own Velt setup template under your real GitHub username, or download community templates as Winget JSON / YAML for the Velt app.</p>
+    </div>
+  </div>
+
+  <main class="container main-grid">
+    <!-- LEFT: UPLOAD / CREATE TEMPLATE -->
+    <div class="panel">
+      <div class="panel-title" data-i18n="pub_title">Publish Your Template</div>
+
+      <div class="field">
+        <label for="tpl-name" data-i18n="lbl_name">Template Name</label>
+        <input type="text" class="input" id="tpl-name" maxlength="60" placeholder="e.g. Clean Gaming PC 2026" />
+      </div>
+
+      <div class="field">
+        <label for="tpl-desc" data-i18n="lbl_desc">Short Description (optional)</label>
+        <input type="text" class="input" id="tpl-desc" maxlength="140" placeholder="e.g. Essential browsers, Steam, Discord and performance tweaks" />
+      </div>
+
+      <div class="field">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <label data-i18n="lbl_apps">Select Apps (Winget)</label>
+          <span style="font-size:11px; font-family:Consolas,monospace; color:var(--green);" id="sel-count">0 selected</span>
+        </div>
+        <div class="app-grid" id="app-grid"></div>
+      </div>
+
+      <div class="field">
+        <label data-i18n="lbl_tweaks">Optional Windows Tweaks</label>
+        <div class="checks">
+          <label><input type="checkbox" id="tw-power" /> <span data-i18n="tw_power">Ultimate Performance Power Plan</span></label>
+          <label><input type="checkbox" id="tw-sticky" /> <span data-i18n="tw_sticky">Disable 5x Shift Sticky Keys</span></label>
+          <label><input type="checkbox" id="tw-ads" /> <span data-i18n="tw_ads">Disable Windows Ads &amp; Suggestions</span></label>
+          <label><input type="checkbox" id="tw-tele" /> <span data-i18n="tw_tele">Disable Telemetry</span></label>
+          <label><input type="checkbox" id="tw-devmode" /> <span data-i18n="tw_devmode">Enable Windows Developer Mode</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="tpl-file-import" data-i18n="lbl_import_file">Or load from existing Velt JSON file:</label>
+        <input type="file" id="tpl-file-import" accept=".json,application/json" style="font-size:12px; color:var(--text-2);" />
+      </div>
+
+      <div id="pub-status" class="status-msg"></div>
+      <div id="pub-actions"></div>
+
+      <div class="disclaimer-box">
+        <strong data-i18n="disc_title">Independent Project &amp; Official Notice</strong><br />
+        <span data-i18n="disc_body">Velt (velt.hu) is an independent open-source project and is not affiliated with GitHub, Inc. or Microsoft. GitHub OAuth (read:user) only verifies your public username &amp; avatar so nobody can impersonate you. We never ask for passwords or repository write access.</span>
+      </div>
+    </div>
+
+    <!-- RIGHT: COMMUNITY TEMPLATES FEED -->
+    <div class="panel">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+        <div class="panel-title" data-i18n="feed_title">Uploaded Community Templates</div>
+        <button type="button" class="btn btn-sm" id="btn-refresh-feed" data-i18n="btn_refresh">Refresh</button>
+      </div>
+
+      <input type="text" class="input" id="feed-search" placeholder="Search templates or @author..." />
+
+      <div class="comm-list" id="comm-list">
+        <div style="font-size:12.5px; color:var(--text-3);" data-i18n="feed_loading">Loading community templates...</div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+      <span>© <span id="foot-year">2026</span> Velt (velt.hu) — Built by dopontmy</span>
+      <a href="/" style="color:var(--text-2);" data-i18n="nav_home">Back to velt.hu</a>
+    </div>
+  </footer>
+
+  <script>
+    const OAUTH_CONFIG = {
+      clientId: 'Ov23liZcg4xHd2ENifWB',
+      workerBase: 'https://velt-auth.kelner-dominik09.workers.dev'
+    };
+
+    const TPL_APPS = [
+      { id: 'Brave.Brave', name: 'Brave Browser' },
+      { id: 'Mozilla.Firefox', name: 'Firefox' },
+      { id: 'Google.Chrome', name: 'Google Chrome' },
+      { id: 'Discord.Discord', name: 'Discord' },
+      { id: 'Valve.Steam', name: 'Steam' },
+      { id: 'EpicGames.EpicGamesLauncher', name: 'Epic Games' },
+      { id: 'Spotify.Spotify', name: 'Spotify' },
+      { id: 'OBSProject.OBSStudio', name: 'OBS Studio' },
+      { id: 'VideoLAN.VLC', name: 'VLC Media Player' },
+      { id: 'Audacity.Audacity', name: 'Audacity' },
+      { id: 'GIMP.GIMP.3', name: 'GIMP' },
+      { id: 'RARLab.WinRAR', name: 'WinRAR' },
+      { id: '7zip.7zip', name: '7-Zip' },
+      { id: 'Piriform.CCleaner', name: 'CCleaner' },
+      { id: 'voidtools.Everything', name: 'Everything' },
+      { id: 'Microsoft.PowerToys', name: 'PowerToys' },
+      { id: 'qBittorrent.qBittorrent', name: 'qBittorrent' },
+      { id: 'Microsoft.VisualStudio.2022.Community', name: 'Visual Studio 2022' },
+      { id: 'Microsoft.VisualStudioCode', name: 'VS Code' },
+      { id: 'Notepad++.Notepad++', name: 'Notepad++' },
+      { id: 'ApacheFriends.Xampp.8.2', name: 'XAMPP 8.2' },
+      { id: 'WinSCP.WinSCP', name: 'WinSCP' },
+      { id: 'TimKosse.FileZilla.Client', name: 'FileZilla' },
+      { id: 'Git.Git', name: 'Git' },
+      { id: 'GitHub.cli', name: 'GitHub CLI (gh)' },
+      { id: 'OpenJS.NodeJS.LTS', name: 'Node.js LTS' },
+      { id: 'Python.Python.3.12', name: 'Python 3.12' },
+      { id: 'Microsoft.VCRedist.2015+.x64', name: 'VC++ Redist x64' }
+    ];
+
+    const I18N = {
+      en: {
+        nav_home: 'Home',
+        nav_templates: 'Community Templates',
+        btn_signin: 'Sign in with GitHub',
+        hero_title: 'Community Setup Templates',
+        hero_sub: 'Sign in with GitHub to upload and share your own Velt setup template under your real GitHub username, or download community templates as Winget JSON / YAML for the Velt app.',
+        pub_title: 'Publish Your Template',
+        lbl_name: 'Template Name',
+        lbl_desc: 'Short Description (optional)',
+        lbl_apps: 'Select Apps (Winget)',
+        lbl_tweaks: 'Optional Windows Tweaks',
+        tw_power: 'Ultimate Performance Power Plan',
+        tw_sticky: 'Disable 5x Shift Sticky Keys',
+        tw_ads: 'Disable Windows Ads & Suggestions',
+        tw_tele: 'Disable Telemetry',
+        tw_devmode: 'Enable Windows Developer Mode',
+        lbl_import_file: 'Or load from existing Velt JSON file:',
+        btn_publish: 'Upload & Publish Template',
+        btn_dl_json: 'Winget JSON',
+        btn_dl_yaml: 'YAML',
+        lock_title: 'Sign in with GitHub to publish templates',
+        lock_desc: 'Your real GitHub @username and avatar will be displayed on your published templates.',
+        disc_title: 'Independent Project & Official Notice',
+        disc_body: 'Velt (velt.hu) is an independent open-source project and is not affiliated with GitHub, Inc. or Microsoft. GitHub OAuth (read:user) only verifies your public username & avatar so nobody can impersonate you. We never ask for passwords or repository write access.',
+        feed_title: 'Uploaded Community Templates',
+        btn_refresh: 'Refresh',
+        feed_loading: 'Loading community templates...',
+        feed_empty: 'No community templates uploaded yet. Be the first to publish one!',
+        btn_delete: 'Delete'
+      },
+      hu: {
+        nav_home: 'Főoldal',
+        nav_templates: 'Közösségi Sablonok',
+        btn_signin: 'Belépés GitHubbal',
+        hero_title: 'Közösségi Telepítési Sablonok',
+        hero_sub: 'Jelentkezz be GitHubbal, hogy feltölthesd és megoszthasd a saját Velt sablonodat a valódi GitHub neveddel, vagy tölts le mások által készített sablonokat a Velt appba!',
+        pub_title: 'Saját sablon feltöltése',
+        lbl_name: 'Sablon neve',
+        lbl_desc: 'Rövid leírás (opcionális)',
+        lbl_apps: 'Alkalmazások kiválasztása (Winget)',
+        lbl_tweaks: 'Opcionális Windows tweakek',
+        tw_power: 'Ultimate Performance energiagazdálkodás',
+        tw_sticky: '5x Shift beragadó billentyűk tiltása',
+        tw_ads: 'Windows reklámok és ajánlók tiltása',
+        tw_tele: 'Telemetria csökkentése',
+        tw_devmode: 'Windows Fejlesztői mód bekapcsolása',
+        lbl_import_file: 'Vagy tölts be egy meglévő Velt JSON fájlt:',
+        btn_publish: 'Sablon feltöltése a közösségnek',
+        btn_dl_json: 'Winget JSON',
+        btn_dl_yaml: 'YAML',
+        lock_title: 'Jelentkezz be GitHubbal a feltöltéshez',
+        lock_desc: 'A feltöltött sablonoknál a valódi GitHub @felhasználóneved és profilképed jelenik meg.',
+        disc_title: 'Független projekt & Hivatalos tájékoztató',
+        disc_body: 'A Velt (velt.hu) független nyílt forráskódú projekt, nem áll kapcsolatban a GitHub, Inc.-vel vagy a Microsofttal. A GitHub OAuth (read:user) csak a nyilvános nevedet és avatarodat igazolja, hogy senki ne élhessen vissza a neveddel. Soha nem kérünk jelszót vagy repó-írási jogot.',
+        feed_title: 'Feltöltött közösségi sablonok',
+        btn_refresh: 'Frissítés',
+        feed_loading: 'Közösségi sablonok betöltése...',
+        feed_empty: 'Még nincs feltöltött közösségi sablon. Legyél te az első!',
+        btn_delete: 'Törlés'
+      }
+    };
+
+    let currentLang = localStorage.getItem('velt_web_lang') || (navigator.language && navigator.language.toLowerCase().startsWith('hu') ? 'hu' : 'en');
+    if (!I18N[currentLang]) currentLang = 'en';
+
+    let ghToken = '';
+    let ghUser = null;
+    let selectedApps = new Set(['Brave.Brave', '7zip.7zip', 'Valve.Steam', 'Discord.Discord']);
+    let communityTemplates = [];
+
+    function t(k) { return (I18N[currentLang] && I18N[currentLang][k]) || I18N.en[k] || k; }
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function showStatus(msg, type = 'ok') {
+      const el = document.getElementById('pub-status');
+      el.className = `status-msg ${type}`;
+      el.textContent = msg;
+    }
+
+    function downloadTextFile(filename, content, mime = 'application/json') {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1200);
+    }
+
+    function exportJson(tpl) {
+      const payload = {
+        $schema: 'https://aka.ms/winget-packages.schema.2.0.json',
+        CreationDate: new Date().toISOString(),
+        Sources: [{
+          Packages: (tpl.apps || []).map((id) => ({ PackageIdentifier: id })),
+          SourceDetails: {
+            Argument: 'https://cdn.winget.microsoft.com/cache',
+            Identifier: 'Microsoft.Winget.Source_8wekyb3d8bbwe',
+            Name: 'winget',
+            Type: 'Microsoft.PreIndexed.Package'
+          }
+        }],
+        VeltMetadata: { templateName: tpl.name, author: tpl.author || '', tweaks: tpl.tweaks || {} }
+      };
+      const slug = (tpl.name || 'velt-template').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'velt-template';
+      downloadTextFile(`${slug}.json`, JSON.stringify(payload, null, 2), 'application/json');
+    }
+
+    function exportYaml(tpl) {
+      const lines = [
+        '# yaml-language-server: $schema=https://aka.ms/configuration-dsc-schema/0.2',
+        `# Velt Community Template: ${tpl.name} (by @${tpl.author || 'user'})`,
+        'properties:',
+        '  configurationVersion: 0.2.0',
+        '  resources:'
+      ];
+      if (tpl.tweaks && tpl.tweaks.devmode) {
+        lines.push(
+          '    - resource: Microsoft.Windows.Developer/DeveloperMode',
+          '      directives: { description: Enable Windows Developer Mode, allowPrerelease: true }',
+          '      settings: { Ensure: Present }'
+        );
+      }
+      (tpl.apps || []).forEach((id, i) => {
+        lines.push(
+          '    - resource: Microsoft.WinGet.DSC/WinGetPackage',
+          `      id: pkg_${i + 1}`,
+          `      directives: { description: Install ${id} }`,
+          `      settings: { id: ${id}, source: winget }`
+        );
+      });
+      const slug = (tpl.name || 'velt-template').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'velt-template';
+      downloadTextFile(`${slug}.dsc.yaml`, lines.join('\n') + '\n', 'text/yaml');
+    }
+
+    function startOAuth() {
+      const state = Array.from(crypto.getRandomValues(new Uint8Array(16))).map((b) => b.toString(16).padStart(2, '0')).join('');
+      sessionStorage.setItem('velt_oauth_state', state);
+      const redirectUri = `${window.location.origin}/template/`;
+      const params = new URLSearchParams({
+        client_id: OAUTH_CONFIG.clientId,
+        redirect_uri: redirectUri,
+        scope: 'read:user',
+        state
+      });
+      window.location.assign(`https://github.com/login/oauth/authorize?${params.toString()}`);
+    }
+
+    async function handleOAuthCallback() {
+      try {
+        const url = new URL(window.location.href);
+        const code = url.searchParams.get('code');
+        const returnedState = url.searchParams.get('state');
+        if (!code) return;
+
+        window.history.replaceState({}, document.title, url.pathname);
+        const savedState = sessionStorage.getItem('velt_oauth_state');
+        sessionStorage.removeItem('velt_oauth_state');
+        if (!savedState || savedState !== returnedState) return;
+
+        const exRes = await fetch(`${OAUTH_CONFIG.workerBase}/`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ code, state: returnedState })
+        });
+        if (!exRes.ok) return;
+        const exData = await exRes.json();
+        if (!exData.access_token) return;
+        ghToken = exData.access_token;
+
+        const uRes = await fetch('https://api.github.com/user', {
+          headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${ghToken}` }
+        });
+        if (!uRes.ok) return;
+        const uData = await uRes.json();
+        ghUser = { login: uData.login, avatar_url: uData.avatar_url || `https://github.com/${uData.login}.png` };
+      } catch {}
+    }
+
+    function signOut() {
+      ghToken = '';
+      ghUser = null;
+      renderAuthUI();
+      renderCommunityFeed();
+    }
+
+    function renderAppGrid() {
+      const grid = document.getElementById('app-grid');
+      grid.innerHTML = '';
+      TPL_APPS.forEach((app) => {
+        const isSel = selectedApps.has(app.id);
+        const row = document.createElement('div');
+        row.className = 'app-item' + (isSel ? ' selected' : '');
+        row.innerHTML = `
+          <div>
+            <div class="app-name">${escapeHtml(app.name)}</div>
+            <div class="app-id">${escapeHtml(app.id)}</div>
+          </div>
+          <input type="checkbox" ${isSel ? 'checked' : ''} />
+        `;
+        row.addEventListener('click', () => {
+          if (selectedApps.has(app.id)) selectedApps.delete(app.id);
+          else selectedApps.add(app.id);
+          renderAppGrid();
+        });
+        grid.appendChild(row);
+      });
+      document.getElementById('sel-count').textContent = `${selectedApps.size} ${currentLang === 'hu' ? 'kijelölve' : 'selected'}`;
+    }
+
+    function renderAuthUI() {
+      const loginBtn = document.getElementById('btn-gh-login');
+      const chip = document.getElementById('nav-user-chip');
+      const pubActions = document.getElementById('pub-actions');
+
+      if (ghUser && ghUser.login) {
+        loginBtn.style.display = 'none';
+        chip.style.display = 'inline-flex';
+        document.getElementById('nav-user-avatar').src = ghUser.avatar_url;
+        document.getElementById('nav-user-name').textContent = `@${ghUser.login}`;
+
+        pubActions.innerHTML = `
+          <button type="button" class="btn btn-primary" id="btn-publish-now" style="width:100%;">
+            ${escapeHtml(t('btn_publish'))} (@${escapeHtml(ghUser.login)})
+          </button>
+        `;
+        document.getElementById('btn-publish-now').onclick = publishTemplate;
+      } else {
+        loginBtn.style.display = 'inline-flex';
+        chip.style.display = 'none';
+        pubActions.innerHTML = `
+          <div class="lock-box">
+            <strong style="font-size:13px;">${escapeHtml(t('lock_title'))}</strong>
+            <span style="font-size:11.5px; color:var(--text-2);">${escapeHtml(t('lock_desc'))}</span>
+            <button type="button" class="btn btn-primary" id="btn-pub-login">${escapeHtml(t('btn_signin'))}</button>
+          </div>
+        `;
+        document.getElementById('btn-pub-login').onclick = startOAuth;
+      }
+    }
+
+    async function publishTemplate() {
+      if (!ghToken || !ghUser) return;
+      const name = document.getElementById('tpl-name').value.trim();
+      const desc = document.getElementById('tpl-desc').value.trim();
+      const apps = Array.from(selectedApps);
+      if (!name) {
+        showStatus(currentLang === 'hu' ? 'Adj meg egy sablonnevet!' : 'Please enter a template name.', 'err');
+        return;
+      }
+      if (!apps.length) {
+        showStatus(currentLang === 'hu' ? 'Válassz legalább 1 alkalmazást!' : 'Select at least 1 app.', 'err');
+        return;
+      }
+
+      const btn = document.getElementById('btn-publish-now');
+      btn.disabled = true;
+      try {
+        const res = await fetch(`${OAUTH_CONFIG.workerBase}/templates`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${ghToken}`
+          },
+          body: JSON.stringify({
+            name,
+            description: desc,
+            apps,
+            tweaks: {
+              power: document.getElementById('tw-power').checked,
+              sticky: document.getElementById('tw-sticky').checked,
+              ads: document.getElementById('tw-ads').checked,
+              tele: document.getElementById('tw-tele').checked,
+              devmode: document.getElementById('tw-devmode').checked
+            }
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Publish failed.');
+
+        showStatus(currentLang === 'hu' ? 'Sablon sikeresen feltöltve!' : 'Template published successfully!', 'ok');
+        document.getElementById('tpl-name').value = '';
+        document.getElementById('tpl-desc').value = '';
+        await loadCommunityFeed();
+      } catch (e) {
+        showStatus(e.message, 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function deleteTemplate(id) {
+      if (!ghToken) return;
+      try {
+        const res = await fetch(`${OAUTH_CONFIG.workerBase}/templates/${encodeURIComponent(id)}`, {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${ghToken}` }
+        });
+        if (res.ok) await loadCommunityFeed();
+      } catch {}
+    }
+
+    function renderCommunityFeed() {
+      const box = document.getElementById('comm-list');
+      const q = (document.getElementById('feed-search').value || '').trim().toLowerCase();
+      box.innerHTML = '';
+
+      const filtered = communityTemplates.filter((item) => {
+        if (!q) return true;
+        return `${item.name} ${item.description || ''} @${item.author}`.toLowerCase().includes(q);
+      });
+
+      if (!filtered.length) {
+        box.innerHTML = `<div style="font-size:12.5px; color:var(--text-3);">${escapeHtml(t('feed_empty'))}</div>`;
+        return;
+      }
+
+      filtered.forEach((tpl) => {
+        const card = document.createElement('div');
+        card.className = 'comm-card';
+        const tweaksOn = tpl.tweaks ? Object.entries(tpl.tweaks).filter(([, v]) => v).map(([k]) => k) : [];
+        const isOwner = ghUser && ghUser.login && tpl.author && ghUser.login.toLowerCase() === tpl.author.toLowerCase();
+
+        card.innerHTML = `
+          <div class="comm-top">
+            <span class="comm-title">${escapeHtml(tpl.name)}</span>
+            <a class="author-badge" href="https://github.com/${encodeURIComponent(tpl.author || '')}" target="_blank" rel="noopener">
+              <img src="${escapeHtml(tpl.avatar || `https://github.com/${tpl.author}.png`)}" alt="" />
+              <span>@${escapeHtml(tpl.author || 'unknown')}</span>
+            </a>
+          </div>
+          ${tpl.description ? `<div class="comm-desc">${escapeHtml(tpl.description)}</div>` : ''}
+          <div class="comm-tags">
+            <span class="tag-pill">${(tpl.apps || []).length} apps</span>
+            ${tweaksOn.map((tw) => `<span class="tag-pill">${escapeHtml(tw)}</span>`).join('')}
+          </div>
+          <div class="comm-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-dl-json>${escapeHtml(t('btn_dl_json'))}</button>
+            <button type="button" class="btn btn-sm" data-dl-yaml>${escapeHtml(t('btn_dl_yaml'))}</button>
+            ${isOwner ? `<button type="button" class="btn btn-danger btn-sm" data-del>${escapeHtml(t('btn_delete'))}</button>` : ''}
+          </div>
+        `;
+
+        card.querySelector('[data-dl-json]').onclick = () => exportJson(tpl);
+        card.querySelector('[data-dl-yaml]').onclick = () => exportYaml(tpl);
+        if (isOwner) {
+          card.querySelector('[data-del]').onclick = () => deleteTemplate(tpl.id);
+        }
+        box.appendChild(card);
+      });
+    }
+
+    async function loadCommunityFeed() {
+      const box = document.getElementById('comm-list');
+      box.innerHTML = `<div style="font-size:12.5px; color:var(--text-3);">${escapeHtml(t('feed_loading'))}</div>`;
+      try {
+        const res = await fetch(`${OAUTH_CONFIG.workerBase}/templates`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        communityTemplates = Array.isArray(data.templates) ? data.templates : [];
+      } catch {
+        communityTemplates = [];
+      }
+      renderCommunityFeed();
+    }
+
+    // Load from local JSON file into builder
+    document.getElementById('tpl-file-import').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || '').replace(/^\uFEFF/, ''));
+          const apps = [];
+          if (Array.isArray(parsed.Sources)) {
+            parsed.Sources.forEach((s) => (s.Packages || []).forEach((p) => { if (p.PackageIdentifier) apps.push(p.PackageIdentifier); }));
+          }
+          if (apps.length) selectedApps = new Set(apps);
+          const meta = parsed.VeltMetadata || {};
+          if (meta.templateName) document.getElementById('tpl-name').value = meta.templateName;
+          if (meta.tweaks) {
+            document.getElementById('tw-power').checked = Boolean(meta.tweaks.power);
+            document.getElementById('tw-sticky').checked = Boolean(meta.tweaks.sticky);
+            document.getElementById('tw-ads').checked = Boolean(meta.tweaks.ads);
+            document.getElementById('tw-tele').checked = Boolean(meta.tweaks.tele);
+            document.getElementById('tw-devmode').checked = Boolean(meta.tweaks.devmode);
+          }
+          renderAppGrid();
+        } catch {}
+      };
+      reader.readAsText(file);
+    });
+
+    function applyLanguage(lang) {
+      currentLang = I18N[lang] ? lang : 'en';
+      localStorage.setItem('velt_web_lang', currentLang);
+      document.documentElement.lang = currentLang;
+      document.getElementById('lang-en').classList.toggle('active', currentLang === 'en');
+      document.getElementById('lang-hu').classList.toggle('active', currentLang === 'hu');
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        el.textContent = t(el.getAttribute('data-i18n'));
+      });
+      renderAppGrid();
+      renderAuthUI();
+      renderCommunityFeed();
+    }
+
+    document.getElementById('lang-en').onclick = () => applyLanguage('en');
+    document.getElementById('lang-hu').onclick = () => applyLanguage('hu');
+    document.getElementById('btn-gh-login').onclick = startOAuth;
+    document.getElementById('btn-gh-logout').onclick = signOut;
+    document.getElementById('btn-refresh-feed').onclick = loadCommunityFeed;
+    document.getElementById('feed-search').oninput = renderCommunityFeed;
+    document.getElementById('foot-year').textContent = String(new Date().getFullYear());
+
+    handleOAuthCallback().finally(() => {
+      applyLanguage(currentLang);
+      loadCommunityFeed();
+    });
+  </script>
+</body>
+</html>
