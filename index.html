@@ -1145,7 +1145,7 @@
         btn_gh_signin: 'Sign in with GitHub',
         btn_gh_signout: 'Sign out',
         tpl_heading: 'Setup Templates & Custom Profiles',
-        tpl_sub: 'Start from First-Time PC or Gaming presets, or sign in with GitHub to build, save, and export custom Velt profiles.',
+        tpl_sub: 'Pick a First-Time PC or Gaming preset, or build your own custom Velt profile and download it as a Winget JSON or YAML file — nothing is saved on our servers.',
         tpl_presets_title: '1. Start from a Preset Template',
         preset_essentials: 'First-Time Setup',
         preset_gamer: 'Gaming PC',
@@ -1158,16 +1158,16 @@
         tpl_tw_sticky: 'Disable 5x Shift Sticky Keys Popup',
         tpl_tw_ads: 'Disable Windows Start Menu & Lockscreen Ads',
         tpl_tw_devmode: 'Enable Windows Developer Mode',
-        btn_save_tpl: 'Save Custom Template',
+        btn_dl_json: 'Download Winget JSON', btn_add_list: 'Add to Session List',
         tpl_login_required_title: 'Sign in with GitHub to create & save templates',
         tpl_login_required_desc: 'Create your own First-Time Setup or Gaming profiles, export them as Winget JSON or YAML, and import them straight into Velt.',
-        tpl_saved_title: 'Your Saved Templates',
+        tpl_saved_title: 'Ready-to-Download Templates',
         tpl_no_saved: 'No custom templates saved yet. Pick apps on the left and click Save!',
         btn_export_json: 'Winget JSON',
         btn_export_yaml: 'YAML Profile',
         btn_load_tpl: 'Edit',
         disc_title: 'Independent Project & Official Disclaimer',
-        disc_body: 'Velt (velt.hu) is an independent open-source project and is not affiliated with, endorsed by, or sponsored by GitHub, Inc. or Microsoft. Signing in only verifies your public GitHub username and avatar — we never ask for passwords, tokens, or write access to your repositories.',
+        disc_body: 'Velt (velt.hu) is an independent open-source project and is not affiliated with, endorsed by, or sponsored by GitHub, Inc. or Microsoft. We do NOT store any user accounts, tokens, or templates on any server — everything runs locally in your browser memory and exports directly to a JSON/YAML file.',
         modal_gh_title: 'Sign in with GitHub',
         modal_gh_desc: 'Connect your GitHub profile to create, save, and export custom Velt setup templates for the Velt desktop app.',
         modal_gh_user_lbl: 'GitHub Username',
@@ -1224,7 +1224,7 @@
         btn_gh_signin: 'Belépés GitHubbal',
         btn_gh_signout: 'Kijelentkezés',
         tpl_heading: 'Telepítési sablonok & Saját profilok',
-        tpl_sub: 'Használd a beépített Első telepítés vagy Gaming sablonokat, vagy lépj be GitHubbal és készíts saját Velt profilokat.',
+        tpl_sub: 'Válassz a beépített Első telepítés vagy Gaming sablonok közül, vagy állíts össze saját Velt profilt és töltsd le Winget JSON / YAML fájlként — semmit nem mentünk el.',
         tpl_presets_title: '1. Kiindulás egy beépített sablonból',
         preset_essentials: 'Első telepítés',
         preset_gamer: 'Gaming PC',
@@ -1237,16 +1237,16 @@
         tpl_tw_sticky: '5x Shift beragadó billentyűk tiltása',
         tpl_tw_ads: 'Windows Start menü és zárolási reklámok tiltása',
         tpl_tw_devmode: 'Windows Fejlesztői mód (Developer Mode) bekapcsolása',
-        btn_save_tpl: 'Saját sablon mentése',
+        btn_dl_json: 'Winget JSON letöltése', btn_add_list: 'Listához adás',
         tpl_login_required_title: 'Lépj be GitHubbal a saját sablonok készítéséhez',
         tpl_login_required_desc: 'Állíts össze saját Első telepítés vagy Gaming profilokat, exportáld Winget JSON vagy YAML formátumban, és töltsd be a Velt appba.',
-        tpl_saved_title: 'Mentett saját sablonjaid',
+        tpl_saved_title: 'Letölthető sablonok',
         tpl_no_saved: 'Még nincs mentett saját sablonod. Válassz appokat bal oldalon, és kattints a Mentés gombra!',
         btn_export_json: 'Winget JSON',
         btn_export_yaml: 'YAML profil',
         btn_load_tpl: 'Szerkesztés',
         disc_title: 'Független projekt & Biztonsági tájékoztató',
-        disc_body: 'A Velt (velt.hu) egy független, nyílt forráskódú projekt; nem áll kapcsolatban a GitHub, Inc.-vel vagy a Microsofttal, és nem azok hivatalos terméke. A bejelentkezés kizárólag a nyilvános GitHub felhasználónevedet és profilképedet ellenőrzi — soha nem kérünk jelszót, tokent vagy írási jogosultságot a repóidhoz.',
+        disc_body: 'A Velt (velt.hu) egy független, nyílt forráskódú projekt; nem áll kapcsolatban a GitHub, Inc.-vel vagy a Microsofttal, és nem azok hivatalos terméke. Semmilyen felhasználói adatot, tokent vagy sablont NEM mentünk el szerverre vagy böngészőtárba — minden kizárólag a memóriában fut, és azonnal letölthető fájlként.',
         modal_gh_title: 'Bejelentkezés GitHubbal',
         modal_gh_desc: 'Kapcsold össze a GitHub profilodat, hogy saját Velt telepítési sablonokat hozhass létre és exportálhass az asztali alkalmazáshoz.',
         modal_gh_user_lbl: 'GitHub felhasználónév',
@@ -1597,80 +1597,90 @@
     document.getElementById('foot-year').textContent = String(new Date().getFullYear());
 
 
-    /* ================= GITHUB ACCOUNT & CUSTOM SETUP TEMPLATES ================= */
+    /* ================= REAL GITHUB OAUTH + STATELESS TEMPLATE STUDIO ================= */
+    const OAUTH_CONFIG = {
+      clientId: '', // <-- GitHub OAuth App Client ID (pl. Iv1.xxxx vagy Ov23li...)
+      authEndpoint: '' // <-- Opcionális Cloudflare Worker / Vercel / PHP OAuth callback URL
+    };
+
     const TPL_APPS = [
-      { id: 'Brave.Brave', name: 'Brave Browser' },
-      { id: 'Mozilla.Firefox', name: 'Firefox' },
-      { id: 'Google.Chrome', name: 'Google Chrome' },
-      { id: 'Discord.Discord', name: 'Discord' },
-      { id: 'Valve.Steam', name: 'Steam' },
-      { id: 'EpicGames.EpicGamesLauncher', name: 'Epic Games' },
-      { id: 'Spotify.Spotify', name: 'Spotify' },
-      { id: 'OBSProject.OBSStudio', name: 'OBS Studio' },
-      { id: 'VideoLAN.VLC', name: 'VLC Media Player' },
-      { id: 'Audacity.Audacity', name: 'Audacity' },
-      { id: 'GIMP.GIMP.3', name: 'GIMP' },
-      { id: 'RARLab.WinRAR', name: 'WinRAR' },
-      { id: '7zip.7zip', name: '7-Zip' },
-      { id: 'Piriform.CCleaner', name: 'CCleaner' },
-      { id: 'voidtools.Everything', name: 'Everything' },
-      { id: 'Microsoft.PowerToys', name: 'PowerToys' },
-      { id: 'qBittorrent.qBittorrent', name: 'qBittorrent' },
-      { id: 'Microsoft.VisualStudioCode', name: 'VS Code' },
-      { id: 'Notepad++.Notepad++', name: 'Notepad++' },
-      { id: 'ApacheFriends.Xampp.8.2', name: 'XAMPP 8.2' },
-      { id: 'WinSCP.WinSCP', name: 'WinSCP' },
-      { id: 'TimKosse.FileZilla.Client', name: 'FileZilla' },
-      { id: 'Git.Git', name: 'Git' },
-      { id: 'GitHub.cli', name: 'GitHub CLI (gh)' },
-      { id: 'OpenJS.NodeJS.LTS', name: 'Node.js LTS' },
-      { id: 'Python.Python.3.12', name: 'Python 3.12' },
-      { id: 'Microsoft.VCRedist.2015+.x64', name: 'VC++ Redist x64' }
+      { id: 'Brave.Brave', name: 'Brave Browser', cat: 'browser' },
+      { id: 'Mozilla.Firefox', name: 'Firefox', cat: 'browser' },
+      { id: 'Google.Chrome', name: 'Google Chrome', cat: 'browser' },
+      { id: 'Discord.Discord', name: 'Discord', cat: 'gaming' },
+      { id: 'Valve.Steam', name: 'Steam', cat: 'gaming' },
+      { id: 'EpicGames.EpicGamesLauncher', name: 'Epic Games', cat: 'gaming' },
+      { id: 'Spotify.Spotify', name: 'Spotify', cat: 'media' },
+      { id: 'OBSProject.OBSStudio', name: 'OBS Studio', cat: 'media' },
+      { id: 'VideoLAN.VLC', name: 'VLC Media Player', cat: 'media' },
+      { id: 'Audacity.Audacity', name: 'Audacity', cat: 'media' },
+      { id: 'GIMP.GIMP.3', name: 'GIMP', cat: 'media' },
+      { id: 'RARLab.WinRAR', name: 'WinRAR', cat: 'utility' },
+      { id: '7zip.7zip', name: '7-Zip', cat: 'utility' },
+      { id: 'Piriform.CCleaner', name: 'CCleaner', cat: 'utility' },
+      { id: 'voidtools.Everything', name: 'Everything', cat: 'utility' },
+      { id: 'Microsoft.PowerToys', name: 'PowerToys', cat: 'utility' },
+      { id: 'qBittorrent.qBittorrent', name: 'qBittorrent', cat: 'utility' },
+      { id: 'Microsoft.VisualStudio.2022.Community', name: 'Visual Studio 2022', cat: 'dev' },
+      { id: 'Microsoft.VisualStudioCode', name: 'VS Code', cat: 'dev' },
+      { id: 'Notepad++.Notepad++', name: 'Notepad++', cat: 'dev' },
+      { id: 'ApacheFriends.Xampp.8.2', name: 'XAMPP 8.2', cat: 'dev' },
+      { id: 'WinSCP.WinSCP', name: 'WinSCP', cat: 'dev' },
+      { id: 'TimKosse.FileZilla.Client', name: 'FileZilla', cat: 'dev' },
+      { id: 'Git.Git', name: 'Git', cat: 'dev' },
+      { id: 'GitHub.cli', name: 'GitHub CLI (gh)', cat: 'dev' },
+      { id: 'OpenJS.NodeJS.LTS', name: 'Node.js LTS', cat: 'dev' },
+      { id: 'Python.Python.3.12', name: 'Python 3.12', cat: 'dev' },
+      { id: 'Microsoft.VCRedist.2015+.x64', name: 'VC++ Redist x64', cat: 'runtime' }
     ];
 
     const TPL_PRESETS = {
       essentials: {
         nameEn: 'First-Time PC Setup',
         nameHu: 'Első telepítés csomag',
-        apps: ['Brave.Brave', '7zip.7zip', 'RARLab.WinRAR', 'VideoLAN.VLC', 'voidtools.Everything', 'Piriform.CCleaner'],
-        tweaks: { power: false, sticky: false, ads: true, devmode: false }
+        apps: ['Brave.Brave', '7zip.7zip', 'RARLab.WinRAR', 'VideoLAN.VLC', 'voidtools.Everything', 'Piriform.CCleaner', 'Microsoft.VCRedist.2015+.x64'],
+        tweaks: { power: false, sticky: false, ads: true, tele: false, devmode: false }
       },
       gamer: {
-        nameEn: 'Gaming PC Setup',
-        nameHu: 'Gaming PC csomag',
+        nameEn: 'Gaming PC Pro',
+        nameHu: 'Gaming PC Pro sablon',
         apps: ['Valve.Steam', 'Discord.Discord', 'Brave.Brave', 'OBSProject.OBSStudio', '7zip.7zip', 'Spotify.Spotify', 'Microsoft.VCRedist.2015+.x64'],
-        tweaks: { power: true, sticky: true, ads: true, devmode: false }
+        tweaks: { power: true, sticky: true, ads: true, tele: false, devmode: false }
       },
       dev: {
-        nameEn: 'Developer Machine',
-        nameHu: 'Fejlesztői gép csomag',
+        nameEn: 'Developer Workstation',
+        nameHu: 'Fejlesztői munkaállomás',
         apps: ['Microsoft.VisualStudioCode', 'Git.Git', 'GitHub.cli', 'OpenJS.NodeJS.LTS', 'Python.Python.3.12', 'ApacheFriends.Xampp.8.2', 'WinSCP.WinSCP'],
-        tweaks: { power: false, sticky: false, ads: false, devmode: true }
+        tweaks: { power: false, sticky: false, ads: false, tele: false, devmode: true }
       },
       creator: {
-        nameEn: 'Creator & Media',
+        nameEn: 'Creator & Media Pack',
         nameHu: 'Tartalomgyártó csomag',
         apps: ['OBSProject.OBSStudio', 'Audacity.Audacity', 'GIMP.GIMP.3', 'VideoLAN.VLC', 'Spotify.Spotify'],
-        tweaks: { power: true, sticky: false, ads: false, devmode: false }
+        tweaks: { power: true, sticky: false, ads: false, tele: false, devmode: false }
       }
     };
 
-    let ghUser = null;
-    try { ghUser = JSON.parse(localStorage.getItem('velt_gh_user') || 'null'); } catch {}
+    // Statikus (szervermentes) működés: semmit nem mentünk el sem localStorage-ba, sem adatbázisba!
+    let ghSessionUser = null; // Csak RAM-ban él az aktuális oldalmegnyitás idejéig
     let selectedTplApps = new Set(TPL_PRESETS.essentials.apps);
+    let sessionTemplates = []; // Csak az aktuális munkamenetben, nincs localStorage/DB mentés
 
-    function getSavedTemplates() {
-      if (!ghUser || !ghUser.login) return [];
-      try {
-        return JSON.parse(localStorage.getItem(`velt_templates_${ghUser.login.toLowerCase()}`) || '[]');
-      } catch {
-        return [];
-      }
-    }
-
-    function setSavedTemplates(list) {
-      if (!ghUser || !ghUser.login) return;
-      localStorage.setItem(`velt_templates_${ghUser.login.toLowerCase()}`, JSON.stringify(list));
+    function getActiveTemplateObject() {
+      const nameInput = document.getElementById('tpl-name-input');
+      const rawName = (nameInput && nameInput.value.trim()) || (currentLang === 'hu' ? 'Saját Velt sablon' : 'My Velt Template');
+      return {
+        name: rawName,
+        author: ghSessionUser ? ghSessionUser.login : 'guest',
+        apps: Array.from(selectedTplApps),
+        tweaks: {
+          power: Boolean(document.getElementById('tpl-tw-power')?.checked),
+          sticky: Boolean(document.getElementById('tpl-tw-sticky')?.checked),
+          ads: Boolean(document.getElementById('tpl-tw-ads')?.checked),
+          tele: Boolean(document.getElementById('tpl-tw-tele')?.checked),
+          devmode: Boolean(document.getElementById('tpl-tw-devmode')?.checked)
+        }
+      };
     }
 
     function downloadTextFile(filename, content, mime = 'application/json') {
@@ -1682,7 +1692,7 @@
       document.body.appendChild(a);
       a.click();
       a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setTimeout(() => URL.revokeObjectURL(url), 1200);
     }
 
     function exportTemplateAsWingetJson(tpl) {
@@ -1702,18 +1712,18 @@
         ],
         VeltMetadata: {
           templateName: tpl.name,
-          author: tpl.author || '',
+          author: tpl.author || 'guest',
           tweaks: tpl.tweaks || {}
         }
       };
-      const slug = (tpl.name || 'velt-template').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const slug = (tpl.name || 'velt-template').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'velt-template';
       downloadTextFile(`${slug}.json`, JSON.stringify(payload, null, 2), 'application/json');
     }
 
     function exportTemplateAsYaml(tpl) {
       const lines = [
         '# yaml-language-server: $schema=https://aka.ms/configuration-dsc-schema/0.2',
-        `# Velt Custom Template: ${tpl.name} (by @${tpl.author || 'user'})`,
+        `# Velt Custom Template: ${tpl.name} (by @${tpl.author || 'guest'})`,
         'properties:',
         '  configurationVersion: 0.2.0',
         '  resources:'
@@ -1733,8 +1743,26 @@
           `      settings: { id: ${id}, source: winget }`
         );
       });
-      const slug = (tpl.name || 'velt-template').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const slug = (tpl.name || 'velt-template').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'velt-template';
       downloadTextFile(`${slug}.dsc.yaml`, lines.join('\n') + '\n', 'text/yaml');
+    }
+
+    function applyPresetToBuilder(presetKey) {
+      const p = TPL_PRESETS[presetKey];
+      if (!p) return;
+      document.querySelectorAll('#tpl-preset-btns .tpl-cat-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.preset === presetKey);
+      });
+      const nameEl = document.getElementById('tpl-name-input');
+      if (nameEl) nameEl.value = currentLang === 'hu' ? p.nameHu : p.nameEn;
+      selectedTplApps = new Set(p.apps);
+      if (document.getElementById('tpl-tw-power')) document.getElementById('tpl-tw-power').checked = Boolean(p.tweaks.power);
+      if (document.getElementById('tpl-tw-sticky')) document.getElementById('tpl-tw-sticky').checked = Boolean(p.tweaks.sticky);
+      if (document.getElementById('tpl-tw-ads')) document.getElementById('tpl-tw-ads').checked = Boolean(p.tweaks.ads);
+      if (document.getElementById('tpl-tw-tele')) document.getElementById('tpl-tw-tele').checked = Boolean(p.tweaks.tele);
+      if (document.getElementById('tpl-tw-devmode')) document.getElementById('tpl-tw-devmode').checked = Boolean(p.tweaks.devmode);
+      renderTemplateAppGrid();
+      renderAuthAndTemplatesUI();
     }
 
     function renderTemplateAppGrid() {
@@ -1756,11 +1784,98 @@
           if (selectedTplApps.has(app.id)) selectedTplApps.delete(app.id);
           else selectedTplApps.add(app.id);
           renderTemplateAppGrid();
+          renderAuthAndTemplatesUI();
         });
         grid.appendChild(row);
       });
       const cntEl = document.getElementById('tpl-sel-count');
       if (cntEl) cntEl.textContent = `${selectedTplApps.size} ${currentLang === 'hu' ? 'kijelölve' : 'selected'}`;
+    }
+
+    function startRealGitHubOAuth() {
+      if (!OAUTH_CONFIG.clientId) {
+        openGhInfoModal();
+        return;
+      }
+      const state = Array.from(crypto.getRandomValues(new Uint8Array(16)))
+        .map((b) => b.toString(16).padStart(2, '0'))
+        .join('');
+      sessionStorage.setItem('velt_oauth_state', state);
+      const redirectUri = OAUTH_CONFIG.authEndpoint || `${window.location.origin}${window.location.pathname}`;
+      const params = new URLSearchParams({
+        client_id: OAUTH_CONFIG.clientId,
+        redirect_uri: redirectUri,
+        scope: 'read:user',
+        state
+      });
+      window.location.assign(`https://github.com/login/oauth/authorize?${params.toString()}`);
+    }
+
+    async function handleOAuthCallbackFromUrl() {
+      const url = new URL(window.location.href);
+      const code = url.searchParams.get('code');
+      const returnedState = url.searchParams.get('state');
+      const ghTokenHash = new URLSearchParams(url.hash.replace(/^#/, '')).get('gh_token');
+
+      if (!code && !ghTokenHash) return;
+
+      // Clean URL immediately
+      window.history.replaceState({}, document.title, url.pathname);
+
+      try {
+        let accessToken = ghTokenHash || '';
+        if (code) {
+          const savedState = sessionStorage.getItem('velt_oauth_state');
+          sessionStorage.removeItem('velt_oauth_state');
+          if (!savedState || savedState !== returnedState) {
+            throw new Error('Invalid OAuth state.');
+          }
+          if (!OAUTH_CONFIG.authEndpoint) {
+            throw new Error('OAuth token exchange endpoint is not configured.');
+          }
+          const exRes = await fetch(OAUTH_CONFIG.authEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ code, state: returnedState })
+          });
+          if (!exRes.ok) throw new Error('OAuth token exchange failed.');
+          const exData = await exRes.json();
+          accessToken = exData.access_token || '';
+        }
+
+        if (!accessToken) return;
+        const userRes = await fetch('https://api.github.com/user', {
+          headers: {
+            Accept: 'application/vnd.github+json',
+            Authorization: `Bearer ${accessToken}`
+          }
+        });
+        if (!userRes.ok) throw new Error('Failed to verify GitHub session.');
+        const userData = await userRes.json();
+        // Keep only in RAM — zero persistence!
+        ghSessionUser = {
+          login: userData.login,
+          avatar_url: userData.avatar_url || `https://github.com/${userData.login}.png`
+        };
+      } catch (e) {
+        console.warn('GitHub OAuth:', e.message);
+      }
+    }
+
+    function signOutGitHub() {
+      ghSessionUser = null;
+      sessionTemplates = [];
+      renderAuthAndTemplatesUI();
+    }
+
+    function openGhInfoModal() {
+      const modal = document.getElementById('gh-auth-modal');
+      if (modal) modal.classList.add('active');
+    }
+
+    function closeGhInfoModal() {
+      const modal = document.getElementById('gh-auth-modal');
+      if (modal) modal.classList.remove('active');
     }
 
     function renderAuthAndTemplatesUI() {
@@ -1771,58 +1886,106 @@
       const savedContainer = document.getElementById('tpl-saved-container');
       const savedBadge = document.getElementById('tpl-saved-badge');
 
-      if (ghUser && ghUser.login) {
-        navLoginBtn.style.display = 'none';
-        navUserChip.style.display = 'inline-flex';
-        document.getElementById('nav-user-avatar').src = ghUser.avatar_url;
-        document.getElementById('nav-user-name').textContent = `@${ghUser.login}`;
-        savedBadge.textContent = `@${ghUser.login}`;
+      const curTpl = getActiveTemplateObject();
 
-        authBar.innerHTML = `
-          <div class="user-chip">
-            <img src="${escapeHtml(ghUser.avatar_url)}" alt="${escapeHtml(ghUser.login)}" />
-            <span>@${escapeHtml(ghUser.login)}</span>
-            <button type="button" id="btn-tpl-signout" style="background:none;border:none;color:var(--text-3);cursor:pointer;font-size:11px;margin-left:4px;">${escapeHtml(t('btn_gh_signout'))}</button>
+      if (ghSessionUser && ghSessionUser.login) {
+        if (navLoginBtn) navLoginBtn.style.display = 'none';
+        if (navUserChip) navUserChip.style.display = 'inline-flex';
+        document.getElementById('nav-user-avatar').src = ghSessionUser.avatar_url;
+        document.getElementById('nav-user-name').textContent = `@${ghSessionUser.login}`;
+        if (savedBadge) savedBadge.textContent = `@${ghSessionUser.login} • RAM-only`;
+
+        if (authBar) {
+          authBar.innerHTML = `
+            <div class="user-chip">
+              <img src="${escapeHtml(ghSessionUser.avatar_url)}" alt="${escapeHtml(ghSessionUser.login)}" />
+              <span>@${escapeHtml(ghSessionUser.login)}</span>
+              <button type="button" id="btn-tpl-signout" style="background:none;border:none;color:var(--text-3);cursor:pointer;font-size:11px;margin-left:4px;">${escapeHtml(t('btn_gh_signout'))}</button>
+            </div>
+          `;
+          document.getElementById('btn-tpl-signout').onclick = signOutGitHub;
+        }
+      } else {
+        if (navLoginBtn) navLoginBtn.style.display = 'inline-flex';
+        if (navUserChip) navUserChip.style.display = 'none';
+        if (savedBadge) savedBadge.textContent = currentLang === 'hu' ? 'Nincs szerveres mentés' : 'Stateless • No DB';
+
+        if (authBar) {
+          authBar.innerHTML = `
+            <button type="button" class="btn" id="btn-tpl-signin-top" style="font-size:12px; padding:6px 12px;">
+              ${escapeHtml(t('btn_gh_signin'))}
+            </button>
+          `;
+          document.getElementById('btn-tpl-signin-top').onclick = startRealGitHubOAuth;
+        }
+      }
+
+      // Builder actions: instant direct download + session list (NO login block, NO database storage)
+      if (builderActions) {
+        builderActions.innerHTML = `
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="btn-dl-tpl-json" style="flex:1;">
+              ${escapeHtml(t('btn_dl_json'))} (${curTpl.apps.length})
+            </button>
+            <button type="button" class="btn" id="btn-dl-tpl-yaml">
+              ${escapeHtml(t('btn_export_yaml'))}
+            </button>
+            <button type="button" class="btn" id="btn-add-session-tpl">
+              ${escapeHtml(t('btn_add_list'))}
+            </button>
           </div>
         `;
-        document.getElementById('btn-tpl-signout').onclick = signOutGitHub;
-
-        builderActions.innerHTML = `
-          <button type="button" class="btn btn-primary" id="btn-save-custom-tpl" style="width:100%;">
-            ${escapeHtml(t('btn_save_tpl'))}
-          </button>
-        `;
-        document.getElementById('btn-save-custom-tpl').onclick = () => {
-          const nameVal = document.getElementById('tpl-name-input').value.trim() || (currentLang === 'hu' ? 'Saját Velt sablon' : 'My Custom Velt Template');
-          const apps = Array.from(selectedTplApps);
-          if (!apps.length) return;
-          const tweaks = {
-            power: document.getElementById('tpl-tw-power').checked,
-            sticky: document.getElementById('tpl-tw-sticky').checked,
-            ads: document.getElementById('tpl-tw-ads').checked,
-            devmode: document.getElementById('tpl-tw-devmode').checked
-          };
-          const list = getSavedTemplates();
-          list.unshift({
-            id: `tpl_${Date.now()}`,
-            name: nameVal,
-            author: ghUser.login,
-            apps,
-            tweaks,
-            updatedAt: new Date().toISOString()
-          });
-          setSavedTemplates(list);
+        document.getElementById('btn-dl-tpl-json').onclick = () => exportTemplateAsWingetJson(getActiveTemplateObject());
+        document.getElementById('btn-dl-tpl-yaml').onclick = () => exportTemplateAsYaml(getActiveTemplateObject());
+        document.getElementById('btn-add-session-tpl').onclick = () => {
+          const item = { id: `tpl_${Date.now()}`, ...getActiveTemplateObject() };
+          if (!item.apps.length) return;
+          sessionTemplates.unshift(item);
           renderAuthAndTemplatesUI();
         };
+      }
 
-        const list = getSavedTemplates();
+      // Right column: Built-in quick downloads + current session templates (RAM only)
+      if (savedContainer) {
         savedContainer.innerHTML = '';
-        if (!list.length) {
-          savedContainer.innerHTML = `<div style="font-size:12px; color:var(--text-3); padding:8px 0;">${escapeHtml(t('tpl_no_saved'))}</div>`;
-        } else {
-          const wrap = document.createElement('div');
-          wrap.className = 'saved-tpl-list';
-          list.forEach((tpl) => {
+
+        // Built-in templates ready for 1-click JSON download
+        const builtWrap = document.createElement('div');
+        builtWrap.className = 'saved-tpl-list';
+        Object.entries(TPL_PRESETS).forEach(([key, preset]) => {
+          const title = currentLang === 'hu' ? preset.nameHu : preset.nameEn;
+          const tplObj = { name: title, author: 'velt', apps: preset.apps, tweaks: preset.tweaks };
+          const card = document.createElement('div');
+          card.className = 'saved-tpl-card';
+          card.innerHTML = `
+            <div class="saved-tpl-top">
+              <span class="saved-tpl-title">${escapeHtml(title)}</span>
+              <span class="saved-tpl-meta">${preset.apps.length} apps</span>
+            </div>
+            <div class="saved-tpl-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-p-json>${escapeHtml(t('btn_export_json'))}</button>
+              <button type="button" class="btn btn-sm" data-p-yaml>${escapeHtml(t('btn_export_yaml'))}</button>
+              <button type="button" class="btn btn-sm" data-p-load>${escapeHtml(t('btn_load_tpl'))}</button>
+            </div>
+          `;
+          card.querySelector('[data-p-json]').onclick = () => exportTemplateAsWingetJson(tplObj);
+          card.querySelector('[data-p-yaml]').onclick = () => exportTemplateAsYaml(tplObj);
+          card.querySelector('[data-p-load]').onclick = () => applyPresetToBuilder(key);
+          builtWrap.appendChild(card);
+        });
+        savedContainer.appendChild(builtWrap);
+
+        // Session-created custom templates (ephemeral, cleared on tab close)
+        if (sessionTemplates.length > 0) {
+          const sep = document.createElement('div');
+          sep.style.cssText = 'font-size:11px; font-weight:700; text-transform:uppercase; color:var(--text-3); margin-top:10px; border-top:1px solid var(--border); padding-top:8px;';
+          sep.textContent = currentLang === 'hu' ? 'Munkamenetben összeállított sablonok (nem mentett)' : 'Session Templates (Not Saved to Server)';
+          savedContainer.appendChild(sep);
+
+          const sesWrap = document.createElement('div');
+          sesWrap.className = 'saved-tpl-list';
+          sesWrap.style.marginTop = '6px';
+          sessionTemplates.forEach((tpl) => {
             const card = document.createElement('div');
             card.className = 'saved-tpl-card';
             card.innerHTML = `
@@ -1831,173 +1994,68 @@
                 <span class="saved-tpl-meta">${tpl.apps.length} apps</span>
               </div>
               <div class="saved-tpl-actions">
-                <button type="button" class="btn btn-primary btn-sm" data-exp-json>${escapeHtml(t('btn_export_json'))}</button>
-                <button type="button" class="btn btn-sm" data-exp-yaml>${escapeHtml(t('btn_export_yaml'))}</button>
-                <button type="button" class="btn btn-sm" data-edit-tpl>${escapeHtml(t('btn_load_tpl'))}</button>
-                <button type="button" class="btn btn-sm" data-del-tpl style="color:var(--red);">✕</button>
+                <button type="button" class="btn btn-primary btn-sm" data-s-json>${escapeHtml(t('btn_export_json'))}</button>
+                <button type="button" class="btn btn-sm" data-s-yaml>${escapeHtml(t('btn_export_yaml'))}</button>
+                <button type="button" class="btn btn-sm" data-s-del style="color:var(--red);">✕</button>
               </div>
             `;
-            card.querySelector('[data-exp-json]').onclick = () => exportTemplateAsWingetJson(tpl);
-            card.querySelector('[data-exp-yaml]').onclick = () => exportTemplateAsYaml(tpl);
-            card.querySelector('[data-edit-tpl]').onclick = () => {
-              document.getElementById('tpl-name-input').value = tpl.name;
-              selectedTplApps = new Set(tpl.apps || []);
-              const tw = tpl.tweaks || {};
-              document.getElementById('tpl-tw-power').checked = Boolean(tw.power);
-              document.getElementById('tpl-tw-sticky').checked = Boolean(tw.sticky);
-              document.getElementById('tpl-tw-ads').checked = Boolean(tw.ads);
-              document.getElementById('tpl-tw-devmode').checked = Boolean(tw.devmode);
-              renderTemplateAppGrid();
-            };
-            card.querySelector('[data-del-tpl]').onclick = () => {
-              setSavedTemplates(getSavedTemplates().filter((x) => x.id !== tpl.id));
+            card.querySelector('[data-s-json]').onclick = () => exportTemplateAsWingetJson(tpl);
+            card.querySelector('[data-s-yaml]').onclick = () => exportTemplateAsYaml(tpl);
+            card.querySelector('[data-s-del]').onclick = () => {
+              sessionTemplates = sessionTemplates.filter((x) => x.id !== tpl.id);
               renderAuthAndTemplatesUI();
             };
-            wrap.appendChild(card);
+            sesWrap.appendChild(card);
           });
-          savedContainer.appendChild(wrap);
+          savedContainer.appendChild(sesWrap);
         }
-      } else {
-        navLoginBtn.style.display = 'inline-flex';
-        navUserChip.style.display = 'none';
-        savedBadge.textContent = 'GitHub';
-
-        authBar.innerHTML = `
-          <button type="button" class="btn btn-primary" id="btn-tpl-signin-top">
-            ${escapeHtml(t('btn_gh_signin'))}
-          </button>
-        `;
-        document.getElementById('btn-tpl-signin-top').onclick = openGhModal;
-
-        builderActions.innerHTML = `
-          <div class="auth-lock-box">
-            <strong style="font-size:13px;">${escapeHtml(t('tpl_login_required_title'))}</strong>
-            <p style="font-size:12px; color:var(--text-2);">${escapeHtml(t('tpl_login_required_desc'))}</p>
-            <button type="button" class="btn btn-primary" id="btn-tpl-signin-box">${escapeHtml(t('btn_gh_signin'))}</button>
-          </div>
-        `;
-        document.getElementById('btn-tpl-signin-box').onclick = openGhModal;
-
-        savedContainer.innerHTML = `
-          <div class="auth-lock-box">
-            <span style="font-size:12px; color:var(--text-2);">${escapeHtml(t('tpl_login_required_desc'))}</span>
-          </div>
-        `;
       }
     }
 
-    function openGhModal() {
-      document.getElementById('gh-auth-error').style.display = 'none';
-      document.getElementById('gh-auth-modal').classList.add('active');
-      setTimeout(() => document.getElementById('gh-username-input').focus(), 40);
-    }
-
-    function closeGhModal() {
-      document.getElementById('gh-auth-modal').classList.remove('active');
-    }
-
-    function signOutGitHub() {
-      ghUser = null;
-      localStorage.removeItem('velt_gh_user');
-      renderAuthAndTemplatesUI();
-    }
-
-    async function verifyGitHubUsername() {
-      const input = document.getElementById('gh-username-input');
-      const errEl = document.getElementById('gh-auth-error');
-      const btn = document.getElementById('btn-gh-verify');
-      const username = input.value.trim().replace(/^@/, '');
-      if (!/^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/.test(username)) {
-        errEl.textContent = currentLang === 'hu' ? 'Érvénytelen GitHub felhasználónév.' : 'Invalid GitHub username.';
-        errEl.style.display = 'block';
-        return;
-      }
-
-      btn.disabled = true;
-      errEl.style.display = 'none';
-      try {
-        const res = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}`, {
-          headers: { Accept: 'application/vnd.github+json' }
-        });
-        if (!res.ok) {
-          throw new Error(currentLang === 'hu' ? 'Nem található ilyen GitHub fiók.' : 'GitHub account not found.');
-        }
-        const data = await res.json();
-        ghUser = {
-          login: data.login,
-          name: data.name || data.login,
-          avatar_url: data.avatar_url || `https://github.com/${data.login}.png`
-        };
-        localStorage.setItem('velt_gh_user', JSON.stringify(ghUser));
-        closeGhModal();
-        renderAuthAndTemplatesUI();
-      } catch (e) {
-        errEl.textContent = e.message;
-        errEl.style.display = 'block';
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    document.getElementById('btn-gh-login-nav').onclick = openGhModal;
-    document.getElementById('btn-gh-logout-nav').onclick = signOutGitHub;
-    document.getElementById('btn-close-gh-modal').onclick = closeGhModal;
-    document.getElementById('gh-auth-modal').onclick = (e) => { if (e.target.id === 'gh-auth-modal') closeGhModal(); };
-    document.getElementById('btn-gh-verify').onclick = verifyGitHubUsername;
-    document.getElementById('gh-username-input').onkeydown = (e) => { if (e.key === 'Enter') verifyGitHubUsername(); };
+    // Wire up all event listeners cleanly after DOM is parsed
+    document.getElementById('btn-gh-login-nav').addEventListener('click', startRealGitHubOAuth);
+    document.getElementById('btn-gh-logout-nav').addEventListener('click', signOutGitHub);
+    document.getElementById('btn-close-gh-modal').addEventListener('click', closeGhInfoModal);
+    document.getElementById('gh-auth-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'gh-auth-modal') closeGhInfoModal();
+    });
 
     document.querySelectorAll('#tpl-preset-btns .tpl-cat-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const p = TPL_PRESETS[btn.dataset.preset];
-        if (!p) return;
-        document.querySelectorAll('#tpl-preset-btns .tpl-cat-btn').forEach((b) => b.classList.toggle('active', b === btn));
-        document.getElementById('tpl-name-input').value = currentLang === 'hu' ? p.nameHu : p.nameEn;
-        selectedTplApps = new Set(p.apps);
-        document.getElementById('tpl-tw-power').checked = Boolean(p.tweaks.power);
-        document.getElementById('tpl-tw-sticky').checked = Boolean(p.tweaks.sticky);
-        document.getElementById('tpl-tw-ads').checked = Boolean(p.tweaks.ads);
-        document.getElementById('tpl-tw-devmode').checked = Boolean(p.tweaks.devmode);
-        renderTemplateAppGrid();
-      });
+      btn.addEventListener('click', () => applyPresetToBuilder(btn.dataset.preset));
     });
 
     const origApplyLang = applyLanguage;
-    applyLanguage = function(lang) {
+    applyLanguage = function (lang) {
       origApplyLang(lang);
-      renderTemplateAppGrid();
+      renderTemplateAppPicker();
       renderAuthAndTemplatesUI();
     };
 
-    applyLanguage(currentLang);
-    syncFromGitHub();
+    handleOAuthCallbackFromUrl().finally(() => {
+      applyPresetToBuilder('essentials');
+      applyLanguage(currentLang);
+      syncFromGitHub();
+    });
   </script>
-  <!-- GITHUB SIGN-IN MODAL -->
+
+  <!-- OFFICIAL GITHUB OAUTH INFO MODAL (When OAuth Client ID is not yet configured on static host) -->
   <div class="modal-backdrop" id="gh-auth-modal">
     <div class="modal-panel">
       <div style="display:flex; align-items:center; justify-content:space-between;">
-        <h3 data-i18n="modal_gh_title">Sign in with GitHub</h3>
+        <h3 data-i18n="modal_gh_title">GitHub OAuth Sign-In</h3>
         <button type="button" id="btn-close-gh-modal" style="background:none;border:none;color:var(--text-3);font-size:16px;cursor:pointer;">✕</button>
       </div>
-      <p style="font-size:12.5px; color:var(--text-2);" data-i18n="modal_gh_desc">
-        Connect your GitHub account to create, save, and export custom Velt setup templates (Winget JSON &amp; YAML) that you can load directly into the Velt desktop app.
+      <p style="font-size:12.5px; color:var(--text-2); line-height:1.55;" data-i18n="modal_gh_desc">
+        Velt uses official GitHub OAuth (read:user) and never stores passwords, tokens, or user data on any server. You can already build and download any template JSON/YAML right away without signing in!
       </p>
-
-      <div class="tpl-field">
-        <label for="gh-username-input" data-i18n="modal_gh_user_lbl">GitHub Username</label>
-        <div style="display:flex; gap:8px;">
-          <input type="text" class="tpl-input" id="gh-username-input" placeholder="e.g. dopontmy" />
-          <button type="button" class="btn btn-primary" id="btn-gh-verify" data-i18n="btn_continue">Continue</button>
-        </div>
-      </div>
-
-      <div id="gh-auth-error" style="display:none; font-size:12px; color:var(--red);"></div>
-
       <div class="disclaimer-box">
-        <strong data-i18n="modal_safe_title">100% Safe &amp; Read-Only Verification</strong><br />
-        <span data-i18n="modal_safe_body">• No password or OAuth write permissions required.<br />• Uses only GitHub's official public profile API (api.github.com/users).<br />• Velt is an independent tool and is not affiliated with GitHub, Inc.</span>
+        <strong data-i18n="modal_safe_title">Official Independence &amp; Zero-Storage Notice</strong><br />
+        <span data-i18n="modal_safe_body">• Velt (velt.hu) is an independent open-source project and is not affiliated with, endorsed by, or sponsored by GitHub, Inc. or Microsoft.<br />• Zero server storage: nothing you configure on this website is saved or tracked.<br />• To enable live GitHub OAuth login on static hosting, set OAUTH_CONFIG.clientId and authEndpoint in index.html.</span>
+      </div>
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" class="btn btn-primary" onclick="document.getElementById('gh-auth-modal').classList.remove('active')">OK</button>
       </div>
     </div>
   </div>
-
 </body>
 </html>
