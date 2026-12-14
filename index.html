@@ -912,70 +912,19 @@
       </div>
     </section>
 
-    <!-- SETUP TEMPLATES & CUSTOM PROFILE BUILDER -->
+    <!-- SETUP TEMPLATES STUDIO CTA -->
     <section id="templates">
       <div class="container">
-        <div class="sec-head" style="display:flex; align-items:flex-end; justify-content:space-between; gap:14px; flex-wrap:wrap;">
-          <div>
-            <h2 data-i18n="tpl_heading">Setup Templates &amp; Custom Profiles</h2>
-            <p data-i18n="tpl_sub">Pick a First-Time PC or Gaming preset, or build your own custom Velt profile and download it as a Winget JSON or YAML file — nothing is saved on our servers.</p>
+        <div class="dev-box" style="background:linear-gradient(135deg, rgba(63,185,80,0.08), rgba(20,23,29,0.95)); border-color:rgba(63,185,80,0.3);">
+          <div style="max-width:620px;">
+            <div style="font-size:11.5px; font-family:Consolas,monospace; color:var(--green); margin-bottom:5px;">velt.hu/template • velt.hu/sablon</div>
+            <h2 style="font-size:20px; margin-bottom:6px;" data-i18n="tpl_heading">Setup Templates &amp; Community Studio</h2>
+            <p style="font-size:13.5px; color:var(--text-2);" data-i18n="tpl_sub">Build custom Windows setup profiles combining apps, reversible tweaks, bloatware removal, DNS presets, system cleanup, or custom commands — download as JSON / YAML / PS1 or share with the community.</p>
           </div>
-          <div id="tpl-auth-bar"></div>
-        </div>
-
-        <div class="tpl-layout">
-          <!-- LEFT: PRESETS + CUSTOM BUILDER -->
-          <div class="tpl-box">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-              <strong style="font-size:13.5px;" data-i18n="tpl_presets_title">1. Start from a Preset Template</strong>
-              <div class="tpl-cats" id="tpl-preset-btns">
-                <button type="button" class="tpl-cat-btn active" data-preset="essentials" data-i18n="preset_essentials">First-Time Setup</button>
-                <button type="button" class="tpl-cat-btn" data-preset="gamer" data-i18n="preset_gamer">Gaming PC</button>
-                <button type="button" class="tpl-cat-btn" data-preset="dev" data-i18n="preset_dev">Developer</button>
-                <button type="button" class="tpl-cat-btn" data-preset="creator" data-i18n="preset_creator">Creator &amp; Media</button>
-              </div>
-            </div>
-
-            <div class="tpl-field">
-              <label for="tpl-name-input" data-i18n="tpl_name_lbl">2. Custom Template Name</label>
-              <input type="text" class="tpl-input" id="tpl-name-input" placeholder="e.g. My Gaming &amp; Streaming Setup" />
-            </div>
-
-            <div class="tpl-field">
-              <div style="display:flex; align-items:center; justify-content:space-between;">
-                <label data-i18n="tpl_apps_lbl">3. Choose Apps (Winget Packages)</label>
-                <span style="font-size:11px; font-family:Consolas,monospace; color:var(--green);" id="tpl-sel-count">0 selected</span>
-              </div>
-              <div class="tpl-app-grid" id="tpl-app-grid"></div>
-            </div>
-
-            <div class="tpl-field">
-              <label data-i18n="tpl_tweaks_lbl">4. Optional Windows Tweaks</label>
-              <div class="tpl-checks">
-                <label><input type="checkbox" id="tpl-tw-power" /> <span data-i18n="tpl_tw_power">Enable Ultimate Performance Power Plan</span></label>
-                <label><input type="checkbox" id="tpl-tw-sticky" /> <span data-i18n="tpl_tw_sticky">Disable 5x Shift Sticky Keys Popup</span></label>
-                <label><input type="checkbox" id="tpl-tw-ads" /> <span data-i18n="tpl_tw_ads">Disable Windows Start Menu &amp; Lockscreen Ads</span></label>
-                <label><input type="checkbox" id="tpl-tw-tele" /> <span data-i18n="tpl_tw_tele">Disable Telemetry</span></label>
-                <label><input type="checkbox" id="tpl-tw-devmode" /> <span data-i18n="tpl_tw_devmode">Enable Windows Developer Mode</span></label>
-              </div>
-            </div>
-
-            <div id="tpl-builder-actions"></div>
-          </div>
-
-          <!-- RIGHT: READY-TO-DOWNLOAD TEMPLATES + OFFICIAL DISCLAIMER -->
-          <div class="tpl-box">
-            <div style="display:flex; align-items:center; justify-content:space-between;">
-              <strong style="font-size:13.5px;" data-i18n="tpl_saved_title">Ready-to-Download Templates</strong>
-              <span style="font-size:11px; font-family:Consolas,monospace; color:var(--text-3);" id="tpl-saved-badge">Stateless • No DB</span>
-            </div>
-
-            <div id="tpl-saved-container"></div>
-
-            <div class="disclaimer-box">
-              <strong data-i18n="disc_title">Independent Project &amp; Official Disclaimer</strong><br />
-              <span data-i18n="disc_body">Velt (velt.hu) is an independent open-source project and is not affiliated with, endorsed by, or sponsored by GitHub, Inc. or Microsoft. We do NOT store any user accounts, tokens, or templates on any server — everything runs locally in your browser memory and exports directly to a JSON/YAML file.</span>
-            </div>
+          <div class="dev-actions">
+            <a href="/template/" class="btn btn-primary btn-lg">
+              <span data-i18n="nav_templates">Open Template Studio</span> →
+            </a>
           </div>
         </div>
       </div>

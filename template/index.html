@@ -1,28 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hu">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Velt Templates — Community Setup Profiles</title>
-  <meta name="description" content="Browse, create, and share Velt Windows setup templates (Winget JSON & YAML) with the community." />
+  <title>Velt Sablonok — Közösségi &amp; Saját Profilkészítő</title>
+  <meta name="description" content="Készíts, tölts le vagy ossz meg Velt Windows sablonokat: alkalmazások, tweakek, bloatware-eltávolítás, DNS, rendszerműveletek és parancsok." />
   <link rel="icon" type="image/png" href="../assets/icon.png" />
   <link rel="shortcut icon" href="../assets/icon.ico" />
   <style>
     :root {
-      --bg: #0f1115;
-      --surface: #14171d;
-      --surface-2: #1a1e26;
-      --surface-hover: #212630;
-      --border: #252a34;
-      --border-strong: #323846;
-      --text: #eceef2;
-      --text-2: #a0a8b8;
-      --text-3: #687182;
-      --accent: #eceef2;
-      --accent-text: #0f1115;
+      --bg: #0d1015;
+      --surface: #141820;
+      --surface-2: #1b202b;
+      --surface-hover: #232938;
+      --border: #252c3a;
+      --border-strong: #353f52;
+      --text: #eef1f6;
+      --text-2: #9ca5b8;
+      --text-3: #687387;
+      --accent: #eef1f6;
+      --accent-text: #0d1015;
       --green: #3fb950;
-      --amber: #d29922;
+      --green-soft: rgba(63, 185, 80, 0.12);
+      --blue: #58a6ff;
+      --amber: #e3b341;
       --red: #f85149;
+      --radius: 10px;
     }
 
     * {
@@ -46,7 +49,7 @@
 
     .container {
       width: 100%;
-      max-width: 1080px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -56,13 +59,13 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(15, 17, 21, 0.9);
-      backdrop-filter: blur(10px);
+      background: rgba(13, 16, 21, 0.92);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
     .nav-bar {
-      height: 60px;
+      height: 62px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -77,20 +80,20 @@
       font-size: 15px;
     }
     .brand img { width: 26px; height: 26px; border-radius: 6px; }
-    .ver-pill {
+    .pill-green {
       font-size: 11px;
       font-family: Consolas, monospace;
       color: var(--green);
-      background: rgba(63, 185, 80, 0.1);
+      background: var(--green-soft);
       border: 1px solid rgba(63, 185, 80, 0.3);
-      padding: 2px 7px;
-      border-radius: 4px;
+      padding: 2px 8px;
+      border-radius: 5px;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 22px;
       font-size: 13px;
       color: var(--text-2);
     }
@@ -107,7 +110,7 @@
       grid-template-columns: 1fr 1fr;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 7px;
       padding: 2px;
       gap: 2px;
     }
@@ -118,7 +121,7 @@
       font-size: 11px;
       font-weight: 700;
       padding: 4px 8px;
-      border-radius: 4px;
+      border-radius: 5px;
       cursor: pointer;
     }
     .lang-btn.active { background: var(--surface-hover); color: var(--text); }
@@ -129,17 +132,17 @@
       justify-content: center;
       gap: 7px;
       padding: 8px 14px;
-      border-radius: 6px;
+      border-radius: 7px;
       border: 1px solid var(--border-strong);
       background: var(--surface-2);
       color: var(--text);
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.12s;
+      transition: background 0.14s, border-color 0.14s, transform 0.08s;
     }
-    .btn:hover:not(:disabled) { background: var(--surface-hover); border-color: #464e5f; }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn:hover:not(:disabled) { background: var(--surface-hover); border-color: #4c5870; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn svg { width: 14px; height: 14px; flex-shrink: 0; }
     .btn-primary {
       background: var(--accent);
@@ -147,9 +150,16 @@
       border-color: var(--accent);
       font-weight: 700;
     }
-    .btn-primary:hover:not(:disabled) { background: #fff; border-color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: #ffffff; border-color: #ffffff; }
+    .btn-green {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: rgba(63, 185, 80, 0.45);
+    }
+    .btn-green:hover:not(:disabled) { background: rgba(63, 185, 80, 0.22); border-color: var(--green); }
     .btn-sm { padding: 5px 10px; font-size: 11.5px; }
-    .btn-danger { color: var(--red); border-color: rgba(248, 81, 73, 0.35); }
+    .btn-danger { color: var(--red); border-color: rgba(248, 81, 73, 0.35); background: rgba(248, 81, 73, 0.07); }
+    .btn-danger:hover:not(:disabled) { background: rgba(248, 81, 73, 0.16); border-color: var(--red); }
 
     .user-chip {
       display: inline-flex;
@@ -164,18 +174,229 @@
     }
     .user-chip img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
 
-    /* MAIN */
-    .hero-mini {
-      padding: 36px 0 24px;
+    /* HERO HEADER + MODE TABS */
+    .studio-top {
+      padding: 30px 0 22px;
       border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(63, 185, 80, 0.04) 0%, rgba(13, 16, 21, 0) 100%);
     }
-    .hero-mini h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; }
-    .hero-mini p { font-size: 14px; color: var(--text-2); margin-top: 6px; max-width: 680px; }
+    .studio-top-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .studio-top h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.4px; }
+    .studio-top p { font-size: 13.5px; color: var(--text-2); margin-top: 4px; max-width: 650px; }
 
-    .main-grid {
-      padding: 28px 0 56px;
+    .mode-tabs {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 9px;
+      gap: 4px;
+    }
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: 0.14s;
+    }
+    .mode-tab:hover { color: var(--text); }
+    .mode-tab.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 700;
+    }
+    .mode-badge {
+      font-size: 10.5px;
+      font-family: Consolas, monospace;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(128, 128, 128, 0.22);
+    }
+
+    /* HEALTH / DIAGNOSTIC BANNER */
+    .diag-banner {
+      display: none;
+      margin-top: 16px;
+      background: rgba(248, 81, 73, 0.1);
+      border: 1px solid rgba(248, 81, 73, 0.35);
+      color: #ff9492;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .diag-banner.visible { display: block; }
+    .diag-banner strong { color: #fff; }
+
+    /* VIEWS */
+    .view-section { display: none; padding: 26px 0 56px; }
+    .view-section.active { display: block; }
+
+    /* BROWSE VIEW */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.12s;
+    }
+    .filter-pill:hover { border-color: var(--border-strong); color: var(--text); }
+    .filter-pill.active {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: rgba(63, 185, 80, 0.45);
+    }
+
+    .search-box {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex: 1;
+      max-width: 340px;
+      min-width: 220px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--border-strong); }
+    .textarea { resize: vertical; min-height: 92px; font-family: Consolas, monospace; line-height: 1.5; }
+
+    .feed-grid {
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .tpl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.14s;
+    }
+    .tpl-card:hover { border-color: var(--border-strong); }
+
+    .tpl-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .tpl-card-title { font-size: 15px; font-weight: 700; line-height: 1.3; }
+    .tpl-card-desc { font-size: 12.5px; color: var(--text-2); margin-top: 3px; }
+
+    .author-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-family: Consolas, monospace;
+      color: var(--text-2);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 3px 9px 3px 4px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .author-badge img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; }
+
+    .stat-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .stat-pill {
+      font-size: 11px;
+      font-family: Consolas, monospace;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+    }
+    .stat-pill.apps { color: #79c0ff; border-color: rgba(88, 166, 255, 0.3); }
+    .stat-pill.tweaks { color: #3fb950; border-color: rgba(63, 185, 80, 0.3); }
+    .stat-pill.sys { color: #e3b341; border-color: rgba(227, 179, 65, 0.3); }
+    .stat-pill.cmds { color: #d2a8ff; border-color: rgba(210, 168, 255, 0.3); }
+
+    .tpl-preview {
+      display: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 11px 12px;
+      font-size: 11.5px;
+      color: var(--text-2);
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tpl-preview.open { display: flex; }
+    .tpl-preview-grp strong { color: var(--text); font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .tpl-preview code {
+      display: inline-block;
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin: 2px 3px 2px 0;
+      color: var(--text);
+    }
+
+    .tpl-card-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tpl-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* BUILDER VIEW */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
       gap: 20px;
       align-items: start;
     }
@@ -183,94 +404,88 @@
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 18px;
+      border-radius: var(--radius);
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 16px;
     }
-    .panel-title { font-size: 15px; font-weight: 700; }
 
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field label { font-size: 11.5px; font-weight: 600; color: var(--text-2); }
-    .input {
-      width: 100%;
+    .step-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
       background: var(--bg);
       border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 10px;
-      border-radius: 6px;
-      font-size: 12.5px;
-      outline: none;
+      padding: 5px;
+      border-radius: 8px;
     }
-    .input:focus { border-color: var(--border-strong); }
+    .step-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-2);
+      padding: 8px 6px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.12s;
+    }
+    .step-tab:hover { color: var(--text); background: var(--surface); }
+    .step-tab.active {
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .step-cnt {
+      font-size: 10.5px;
+      font-family: Consolas, monospace;
+      background: var(--green-soft);
+      color: var(--green);
+      padding: 0 5px;
+      border-radius: 999px;
+    }
+
+    .step-pane { display: none; flex-direction: column; gap: 14px; }
+    .step-pane.active { display: flex; }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--text-2); }
+    .field-hint { font-size: 11.5px; color: var(--text-3); }
 
     .app-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-      max-height: 240px;
+      gap: 8px;
+      max-height: 320px;
       overflow-y: auto;
-      padding-right: 2px;
+      padding-right: 3px;
     }
     .app-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 7px 9px;
+      border-radius: 7px;
+      padding: 9px 11px;
       cursor: pointer;
-      font-size: 12px;
+      transition: 0.12s;
     }
+    .app-item:hover { border-color: var(--border-strong); background: var(--surface-2); }
     .app-item.selected {
       border-color: var(--green);
-      background: rgba(63, 185, 80, 0.08);
+      background: rgba(63, 185, 80, 0.09);
     }
-    .app-name { font-weight: 600; }
-    .app-id { font-family: Consolas, monospace; font-size: 10px; color: var(--text-3); }
+    .app-name { font-size: 12.5px; font-weight: 600; }
+    .app-id { font-family: Consolas, monospace; font-size: 10.5px; color: var(--text-3); }
 
-    .checks {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 10px 12px;
-      font-size: 12px;
-      color: var(--text-2);
-    }
-    .checks label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-
-    .lock-box {
-      background: var(--bg);
-      border: 1px dashed var(--border-strong);
-      border-radius: 7px;
-      padding: 16px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .disclaimer-box {
-      background: rgba(63, 185, 80, 0.06);
-      border: 1px solid rgba(63, 185, 80, 0.28);
-      border-radius: 7px;
-      padding: 11px 13px;
-      font-size: 11.5px;
-      color: var(--text-2);
-      line-height: 1.5;
-    }
-    .disclaimer-box strong { color: var(--text); }
-
-    /* COMMUNITY LIST */
-    .comm-list { display: flex; flex-direction: column; gap: 10px; }
-    .comm-card {
+    .group-box {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -279,48 +494,106 @@
       flex-direction: column;
       gap: 9px;
     }
-    .comm-top {
+    .group-box-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-2);
+    }
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 14px;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .cmd-list { display: flex; flex-direction: column; gap: 7px; }
+    .cmd-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .comm-title { font-size: 14px; font-weight: 700; }
-    .author-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-family: Consolas, monospace;
-      color: var(--text-2);
-      background: var(--surface);
+      gap: 8px;
+      background: var(--bg);
       border: 1px solid var(--border);
-      padding: 3px 8px 3px 4px;
-      border-radius: 999px;
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 12px;
     }
-    .author-badge img { width: 18px; height: 18px; border-radius: 50%; }
-    .comm-desc { font-size: 12px; color: var(--text-2); }
-    .comm-tags { display: flex; gap: 6px; flex-wrap: wrap; }
-    .tag-pill {
-      font-size: 10.5px;
+    .cmd-code { font-family: Consolas, monospace; color: #d2a8ff; word-break: break-all; }
+    .cmd-type {
       font-family: Consolas, monospace;
-      padding: 2px 7px;
+      font-size: 10px;
+      padding: 2px 6px;
       border-radius: 4px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text-2);
+      flex-shrink: 0;
     }
-    .comm-actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+
+    /* STICKY SUMMARY CARD */
+    .summary-card {
+      position: sticky;
+      top: 78px;
+    }
+    .summary-block {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-2);
+    }
+    .summary-row strong { color: var(--text); font-family: Consolas, monospace; }
+
+    .lock-box {
+      background: var(--bg);
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+    }
 
     .status-msg {
       font-size: 12px;
-      padding: 8px 10px;
-      border-radius: 6px;
+      padding: 9px 11px;
+      border-radius: 7px;
       display: none;
+      line-height: 1.45;
     }
-    .status-msg.ok { display: block; background: rgba(63, 185, 80, 0.12); color: var(--green); border: 1px solid rgba(63, 185, 80, 0.3); }
-    .status-msg.err { display: block; background: rgba(248, 81, 73, 0.12); color: var(--red); border: 1px solid rgba(248, 81, 73, 0.3); }
+    .status-msg.ok { display: block; background: rgba(63, 185, 80, 0.12); color: var(--green); border: 1px solid rgba(63, 185, 80, 0.35); }
+    .status-msg.err { display: block; background: rgba(248, 81, 73, 0.12); color: #ff8a86; border: 1px solid rgba(248, 81, 73, 0.35); }
+
+    .disclaimer-box {
+      background: rgba(63, 185, 80, 0.05);
+      border: 1px solid rgba(63, 185, 80, 0.25);
+      border-radius: 8px;
+      padding: 11px 13px;
+      font-size: 11.5px;
+      color: var(--text-2);
+      line-height: 1.5;
+    }
+    .disclaimer-box strong { color: var(--text); }
 
     footer {
       margin-top: auto;
@@ -330,9 +603,12 @@
       color: var(--text-3);
     }
 
-    @media (max-width: 860px) {
-      .main-grid { grid-template-columns: 1fr; }
-      .app-grid { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+      .feed-grid { grid-template-columns: 1fr; }
+      .builder-grid { grid-template-columns: 1fr; }
+      .summary-card { position: static; }
+      .step-tabs { grid-template-columns: repeat(2, 1fr); }
+      .app-grid, .check-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
   </style>
@@ -343,107 +619,255 @@
       <a href="/" class="brand">
         <img src="../assets/icon.png" alt="Velt" />
         <span>Velt</span>
-        <span class="ver-pill">Templates</span>
+        <span class="pill-green">Templates</span>
       </a>
 
       <nav class="nav-links">
-        <a href="/" data-i18n="nav_home">Home</a>
-        <a href="/template/" class="active" data-i18n="nav_templates">Community Templates</a>
+        <a href="/" data-i18n="nav_home">Főoldal</a>
+        <a href="/template/" class="active" data-i18n="nav_templates">Sablon Stúdió</a>
         <a href="https://github.com/dopontmy/velt" target="_blank" rel="noopener">GitHub</a>
       </nav>
 
       <div class="nav-right">
         <div class="lang-switch">
-          <button type="button" class="lang-btn active" id="lang-en">EN</button>
-          <button type="button" class="lang-btn" id="lang-hu">HU</button>
+          <button type="button" class="lang-btn" id="lang-en">EN</button>
+          <button type="button" class="lang-btn active" id="lang-hu">HU</button>
         </div>
         <button type="button" class="btn" id="btn-gh-login" style="padding:6px 12px; font-size:12px;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-          <span data-i18n="btn_signin">Sign in with GitHub</span>
+          <span data-i18n="btn_signin">Belépés GitHubbal</span>
         </button>
         <div class="user-chip" id="nav-user-chip" style="display:none;">
           <img id="nav-user-avatar" src="" alt="" />
           <span id="nav-user-name">@user</span>
-          <button type="button" id="btn-gh-logout" style="background:none;border:none;color:var(--text-3);cursor:pointer;font-size:11px;margin-left:2px;" title="Sign out">✕</button>
+          <button type="button" id="btn-gh-logout" style="background:none;border:none;color:var(--text-3);cursor:pointer;font-size:11px;margin-left:2px;" title="Kijelentkezés">✕</button>
         </div>
       </div>
     </div>
   </header>
 
-  <div class="hero-mini">
+  <div class="studio-top">
     <div class="container">
-      <h1 data-i18n="hero_title">Community Setup Templates</h1>
-      <p data-i18n="hero_sub">Sign in with GitHub to upload and share your own Velt setup template under your real GitHub username, or download community templates as Winget JSON / YAML for the Velt app.</p>
+      <div class="studio-top-row">
+        <div>
+          <h1 data-i18n="hero_title">Velt Sablon Stúdió &amp; Közösség</h1>
+          <p data-i18n="hero_sub">Állíts össze teljes Windows profilokat: választhatsz appokat, tweakeket, bloatware-eltávolítást, DNS-t, rendszerműveleteket vagy saját parancsokat — bármilyen kombinációban!</p>
+        </div>
+
+        <div class="mode-tabs">
+          <button type="button" class="mode-tab active" id="mode-browse">
+            <span data-i18n="tab_browse">Közösségi sablonok</span>
+            <span class="mode-badge" id="browse-count">0</span>
+          </button>
+          <button type="button" class="mode-tab" id="mode-create">
+            <span data-i18n="tab_create">+ Sablonkészítő</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="diag-banner" id="worker-diag-banner"></div>
     </div>
   </div>
 
-  <main class="container main-grid">
-    <!-- LEFT: UPLOAD / CREATE TEMPLATE -->
-    <div class="panel">
-      <div class="panel-title" data-i18n="pub_title">Publish Your Template</div>
-
-      <div class="field">
-        <label for="tpl-name" data-i18n="lbl_name">Template Name</label>
-        <input type="text" class="input" id="tpl-name" maxlength="60" placeholder="e.g. Clean Gaming PC 2026" />
-      </div>
-
-      <div class="field">
-        <label for="tpl-desc" data-i18n="lbl_desc">Short Description (optional)</label>
-        <input type="text" class="input" id="tpl-desc" maxlength="140" placeholder="e.g. Essential browsers, Steam, Discord and performance tweaks" />
-      </div>
-
-      <div class="field">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <label data-i18n="lbl_apps">Select Apps (Winget)</label>
-          <span style="font-size:11px; font-family:Consolas,monospace; color:var(--green);" id="sel-count">0 selected</span>
+  <!-- VIEW 1: COMMUNITY BROWSE -->
+  <section class="view-section active" id="view-browse">
+    <div class="container">
+      <div class="toolbar">
+        <div class="filter-pills" id="feed-filters">
+          <button type="button" class="filter-pill active" data-flt="all" data-i18n="flt_all">Összes</button>
+          <button type="button" class="filter-pill" data-flt="apps" data-i18n="flt_apps">Appok</button>
+          <button type="button" class="filter-pill" data-flt="tweaks" data-i18n="flt_tweaks">Tweakek</button>
+          <button type="button" class="filter-pill" data-flt="system" data-i18n="flt_sys">Rendszer / Bloatware</button>
+          <button type="button" class="filter-pill" data-flt="commands" data-i18n="flt_cmds">Parancsok</button>
+          <button type="button" class="filter-pill" data-flt="mine" data-i18n="flt_mine">Sajátjaim</button>
         </div>
-        <div class="app-grid" id="app-grid"></div>
-      </div>
 
-      <div class="field">
-        <label data-i18n="lbl_tweaks">Optional Windows Tweaks</label>
-        <div class="checks">
-          <label><input type="checkbox" id="tw-power" /> <span data-i18n="tw_power">Ultimate Performance Power Plan</span></label>
-          <label><input type="checkbox" id="tw-sticky" /> <span data-i18n="tw_sticky">Disable 5x Shift Sticky Keys</span></label>
-          <label><input type="checkbox" id="tw-ads" /> <span data-i18n="tw_ads">Disable Windows Ads &amp; Suggestions</span></label>
-          <label><input type="checkbox" id="tw-tele" /> <span data-i18n="tw_tele">Disable Telemetry</span></label>
-          <label><input type="checkbox" id="tw-devmode" /> <span data-i18n="tw_devmode">Enable Windows Developer Mode</span></label>
+        <div class="search-box">
+          <input type="text" class="input" id="feed-search" placeholder="Keresés sablonra vagy @készítőre..." />
+          <button type="button" class="btn btn-sm" id="btn-refresh-feed" data-i18n="btn_refresh">Frissítés</button>
         </div>
       </div>
 
-      <div class="field">
-        <label for="tpl-file-import" data-i18n="lbl_import_file">Or load from existing Velt JSON file:</label>
-        <input type="file" id="tpl-file-import" accept=".json,application/json" style="font-size:12px; color:var(--text-2);" />
-      </div>
-
-      <div id="pub-status" class="status-msg"></div>
-      <div id="pub-actions"></div>
-
-      <div class="disclaimer-box">
-        <strong data-i18n="disc_title">Independent Project &amp; Official Notice</strong><br />
-        <span data-i18n="disc_body">Velt (velt.hu) is an independent open-source project and is not affiliated with GitHub, Inc. or Microsoft. GitHub OAuth (read:user) only verifies your public username &amp; avatar so nobody can impersonate you. We never ask for passwords or repository write access.</span>
+      <div class="feed-grid" id="comm-list">
+        <div style="font-size:13px; color:var(--text-3);" data-i18n="feed_loading">Közösségi sablonok betöltése...</div>
       </div>
     </div>
+  </section>
 
-    <!-- RIGHT: COMMUNITY TEMPLATES FEED -->
-    <div class="panel">
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-        <div class="panel-title" data-i18n="feed_title">Uploaded Community Templates</div>
-        <button type="button" class="btn btn-sm" id="btn-refresh-feed" data-i18n="btn_refresh">Refresh</button>
+  <!-- VIEW 2: MODULAR TEMPLATE BUILDER -->
+  <section class="view-section" id="view-create">
+    <div class="container builder-grid">
+      <!-- LEFT: STEP-BY-STEP BUILDER -->
+      <div class="panel">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <strong style="font-size:15px;" data-i18n="builder_title">Saját Velt sablon összeállítása</strong>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <label class="btn btn-sm" style="cursor:pointer;">
+              <span data-i18n="btn_import_json">JSON betöltése</span>
+              <input type="file" id="tpl-file-import" accept=".json,application/json" style="display:none;" />
+            </label>
+            <button type="button" class="btn btn-sm" id="btn-reset-builder" data-i18n="btn_reset">Ürítés</button>
+          </div>
+        </div>
+
+        <div class="step-tabs" id="builder-step-tabs">
+          <button type="button" class="step-tab active" data-step="info"><span data-i18n="step_info">1. Alapok</span></button>
+          <button type="button" class="step-tab" data-step="apps"><span data-i18n="step_apps">2. Appok</span> <span class="step-cnt" id="cnt-apps">0</span></button>
+          <button type="button" class="step-tab" data-step="system"><span data-i18n="step_sys">3. Tweakek &amp; Rendszer</span> <span class="step-cnt" id="cnt-sys">0</span></button>
+          <button type="button" class="step-tab" data-step="cmds"><span data-i18n="step_cmds">4. Parancsok</span> <span class="step-cnt" id="cnt-cmds">0</span></button>
+        </div>
+
+        <!-- STEP 1: INFO & QUICK STARTERS -->
+        <div class="step-pane active" id="pane-info">
+          <div class="field">
+            <label for="tpl-name" data-i18n="lbl_name">Sablon neve *</label>
+            <input type="text" class="input" id="tpl-name" maxlength="60" placeholder="pl. Tiszta Gaming Windows 2026" />
+          </div>
+
+          <div class="field">
+            <label for="tpl-desc" data-i18n="lbl_desc">Rövid leírás (opcionális)</label>
+            <input type="text" class="input" id="tpl-desc" maxlength="160" placeholder="pl. Alap programok, reklámtiltás, bloatware törlés és Cloudflare DNS" />
+          </div>
+
+          <div class="field">
+            <label data-i18n="lbl_starters">Gyors kiindulási sablon (1 kattintásos kitöltés):</label>
+            <div class="filter-pills" id="quick-starters">
+              <button type="button" class="filter-pill" data-starter="empty" data-i18n="st_empty">Üres sablon</button>
+              <button type="button" class="filter-pill" data-starter="essentials" data-i18n="st_essentials">Első telepítés</button>
+              <button type="button" class="filter-pill" data-starter="gamer" data-i18n="st_gamer">Gaming PC</button>
+              <button type="button" class="filter-pill" data-starter="debloat" data-i18n="st_debloat">Csak Debloat &amp; Tweakek</button>
+              <button type="button" class="filter-pill" data-starter="dev" data-i18n="st_dev">Fejlesztői</button>
+            </div>
+            <span class="field-hint" data-i18n="hint_any_combo">Nem kötelező appot vagy parancsot választani — készíthetsz tisztán tweak, bloatware-törlő, DNS vagy vegyes sablont is!</span>
+          </div>
+        </div>
+
+        <!-- STEP 2: APPS + CUSTOM WINGET ID -->
+        <div class="step-pane" id="pane-apps">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input type="text" class="input" id="app-filter-input" style="flex:1; min-width:180px;" placeholder="Alkalmazás keresése..." />
+            <div class="filter-pills" id="app-cat-pills">
+              <button type="button" class="filter-pill active" data-cat="all" data-i18n="flt_all">Összes</button>
+              <button type="button" class="filter-pill" data-cat="browser">Browser</button>
+              <button type="button" class="filter-pill" data-cat="gaming">Gaming</button>
+              <button type="button" class="filter-pill" data-cat="media">Media</button>
+              <button type="button" class="filter-pill" data-cat="utility">Utility</button>
+              <button type="button" class="filter-pill" data-cat="dev">Dev</button>
+            </div>
+          </div>
+
+          <div class="app-grid" id="app-grid"></div>
+
+          <div class="group-box">
+            <div class="group-box-title" data-i18n="lbl_custom_winget">Egyedi Winget csomag ID hozzáadása</div>
+            <div style="display:flex; gap:8px;">
+              <input type="text" class="input" id="custom-winget-input" placeholder="pl. BlenderFoundation.Blender vagy Telegram.TelegramDesktop" />
+              <button type="button" class="btn btn-sm" id="btn-add-custom-app" data-i18n="btn_add">+ Hozzáad</button>
+            </div>
+            <div id="custom-apps-chips" class="stat-pills"></div>
+          </div>
+        </div>
+
+        <!-- STEP 3: TWEAKS, BLOATWARE, SYSTEM & DNS -->
+        <div class="step-pane" id="pane-system">
+          <div class="group-box">
+            <div class="group-box-title" data-i18n="grp_tweaks">Windows Tweakek (visszavonható)</div>
+            <div class="check-grid">
+              <label class="check-row"><input type="checkbox" data-tweak="power" /> <span data-i18n="tw_power">Ultimate Performance energiagazdálkodás</span></label>
+              <label class="check-row"><input type="checkbox" data-tweak="sticky" /> <span data-i18n="tw_sticky">5x Shift beragadó billentyűk tiltása</span></label>
+              <label class="check-row"><input type="checkbox" data-tweak="ads" /> <span data-i18n="tw_ads">Windows reklámok &amp; ajánlók tiltása</span></label>
+              <label class="check-row"><input type="checkbox" data-tweak="tele" /> <span data-i18n="tw_tele">Telemetria csökkentése</span></label>
+              <label class="check-row"><input type="checkbox" data-tweak="devmode" /> <span data-i18n="tw_devmode">Windows Fejlesztői mód</span></label>
+              <label class="check-row"><input type="checkbox" data-tweak="wu_pause_7" /> <span data-i18n="tw_wu7">Windows Update szünet (7 nap)</span></label>
+              <label class="check-row"><input type="checkbox" data-tweak="wu_block_drivers" /> <span data-i18n="tw_wudrv">Automatikus driver-frissítések tiltása</span></label>
+            </div>
+          </div>
+
+          <div class="group-box">
+            <div class="group-box-title" data-i18n="grp_bloat">Windows Bloatware eltávolítás</div>
+            <div class="check-grid">
+              <label class="check-row"><input type="checkbox" data-bloat="bing" /> <span>Bing News &amp; Weather</span></label>
+              <label class="check-row"><input type="checkbox" data-bloat="clipchamp" /> <span>Clipchamp</span></label>
+              <label class="check-row"><input type="checkbox" data-bloat="solitaire" /> <span>Microsoft Solitaire</span></label>
+              <label class="check-row"><input type="checkbox" data-bloat="teams" /> <span>Microsoft Teams</span></label>
+              <label class="check-row"><input type="checkbox" data-bloat="feedback" /> <span>Feedback Hub &amp; Tips</span></label>
+              <label class="check-row"><input type="checkbox" data-bloat="cortana" /> <span>Cortana &amp; Copilot</span></label>
+            </div>
+          </div>
+
+          <div class="group-box">
+            <div class="group-box-title" data-i18n="grp_sys">Rendszerműveletek, Futtatókörnyezetek &amp; DNS</div>
+            <div class="check-grid">
+              <label class="check-row"><input type="checkbox" data-sys="restore_point" /> <span data-i18n="sys_rp">Visszaállítási pont létrehozása</span></label>
+              <label class="check-row"><input type="checkbox" data-sys="clean_temp" /> <span data-i18n="sys_temp">Temp mappák tisztítása</span></label>
+              <label class="check-row"><input type="checkbox" data-sys="flush_dns" /> <span data-i18n="sys_flushdns">DNS gyorsítótár ürítése</span></label>
+              <label class="check-row"><input type="checkbox" data-sys="empty_bin" /> <span data-i18n="sys_bin">Lomtár ürítése</span></label>
+              <label class="check-row"><input type="checkbox" data-sys="vcredist" /> <span>Visual C++ Redist (x64 &amp; x86)</span></label>
+              <label class="check-row"><input type="checkbox" data-sys="dotnet8" /> <span>.NET 8 Desktop Runtime</span></label>
+              <label class="check-row"><input type="checkbox" data-sys="directx" /> <span>DirectX Runtime</span></label>
+              <label class="check-row"><input type="checkbox" data-sys="upgrade_all" /> <span data-i18n="sys_upgall">Összes app frissítése (winget)</span></label>
+            </div>
+            <div class="field" style="margin-top:6px;">
+              <label for="tpl-dns-select" data-i18n="lbl_dns">DNS szerver beállítása (opcionális)</label>
+              <select class="select" id="tpl-dns-select">
+                <option value="" data-i18n="dns_none">Nincs DNS módosítás</option>
+                <option value="cloudflare">Cloudflare (1.1.1.1 / 1.0.0.1)</option>
+                <option value="google">Google (8.8.8.8 / 8.8.4.4)</option>
+                <option value="auto" data-i18n="dns_dhcp">Automatikus (DHCP visszaállítás)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4: OPTIONAL CUSTOM COMMANDS -->
+        <div class="step-pane" id="pane-cmds">
+          <div class="group-box">
+            <div class="group-box-title" data-i18n="grp_cmds">Egyedi PowerShell / CMD parancsok (opcionális)</div>
+            <span class="field-hint" data-i18n="cmds_hint">Adj hozzá saját parancsokat, ha a fenti modulokon túl még valamit le szeretnél futtatni (pl. spicetify, git config, regedit, stb.).</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <select class="select" id="cmd-shell-type" style="width:130px;">
+                <option value="powershell">PowerShell</option>
+                <option value="cmd">CMD</option>
+              </select>
+              <input type="text" class="input" id="cmd-text-input" style="flex:1; min-width:200px; font-family:Consolas,monospace;" placeholder="pl. winget upgrade --all --accept-source-agreements" />
+              <button type="button" class="btn btn-sm" id="btn-add-cmd" data-i18n="btn_add">+ Hozzáad</button>
+            </div>
+
+            <div class="cmd-list" id="cmd-list"></div>
+          </div>
+        </div>
       </div>
 
-      <input type="text" class="input" id="feed-search" placeholder="Search templates or @author..." />
+      <!-- RIGHT: LIVE SUMMARY & EXPORT / OPTIONAL PUBLISH -->
+      <div class="panel summary-card">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <strong style="font-size:15px;" data-i18n="sum_title">Sablon összegző</strong>
+          <span class="pill-green" id="sum-total-pill">0 elem</span>
+        </div>
 
-      <div class="comm-list" id="comm-list">
-        <div style="font-size:12.5px; color:var(--text-3);" data-i18n="feed_loading">Loading community templates...</div>
+        <div class="summary-block">
+          <div class="summary-row"><span data-i18n="sum_apps">Alkalmazások (Winget)</span><strong id="sum-apps">0</strong></div>
+          <div class="summary-row"><span data-i18n="sum_tweaks">Windows Tweakek</span><strong id="sum-tweaks">0</strong></div>
+          <div class="summary-row"><span data-i18n="sum_bloat">Bloatware eltávolítás</span><strong id="sum-bloat">0</strong></div>
+          <div class="summary-row"><span data-i18n="sum_sys">Rendszerművelet &amp; DNS</span><strong id="sum-sys">0</strong></div>
+          <div class="summary-row"><span data-i18n="sum_cmds">Saját parancsok</span><strong id="sum-cmds">0</strong></div>
+        </div>
+
+        <div id="pub-status" class="status-msg"></div>
+        <div id="pub-actions"></div>
+
+        <div class="disclaimer-box">
+          <strong data-i18n="disc_title">Független projekt &amp; Átláthatóság</strong><br />
+          <span data-i18n="disc_body">A Velt (velt.hu) független nyílt forráskódú projekt, nem áll kapcsolatban a GitHubbal vagy a Microsofttal. A közösségi feltöltés teljesen opcionális; ha csak letöltöd a sablont, semmi nem kerül szerverre.</span>
+        </div>
       </div>
     </div>
-  </main>
+  </section>
 
   <footer>
     <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
       <span>© <span id="foot-year">2026</span> Velt (velt.hu) — Built by dopontmy</span>
-      <a href="/" style="color:var(--text-2);" data-i18n="nav_home">Back to velt.hu</a>
+      <a href="/" style="color:var(--text-2);" data-i18n="nav_back">Vissza a velt.hu főoldalra</a>
     </div>
   </footer>
 
@@ -454,116 +878,265 @@
     };
 
     const TPL_APPS = [
-      { id: 'Brave.Brave', name: 'Brave Browser' },
-      { id: 'Mozilla.Firefox', name: 'Firefox' },
-      { id: 'Google.Chrome', name: 'Google Chrome' },
-      { id: 'Discord.Discord', name: 'Discord' },
-      { id: 'Valve.Steam', name: 'Steam' },
-      { id: 'EpicGames.EpicGamesLauncher', name: 'Epic Games' },
-      { id: 'Spotify.Spotify', name: 'Spotify' },
-      { id: 'OBSProject.OBSStudio', name: 'OBS Studio' },
-      { id: 'VideoLAN.VLC', name: 'VLC Media Player' },
-      { id: 'Audacity.Audacity', name: 'Audacity' },
-      { id: 'GIMP.GIMP.3', name: 'GIMP' },
-      { id: 'RARLab.WinRAR', name: 'WinRAR' },
-      { id: '7zip.7zip', name: '7-Zip' },
-      { id: 'Piriform.CCleaner', name: 'CCleaner' },
-      { id: 'voidtools.Everything', name: 'Everything' },
-      { id: 'Microsoft.PowerToys', name: 'PowerToys' },
-      { id: 'qBittorrent.qBittorrent', name: 'qBittorrent' },
-      { id: 'Microsoft.VisualStudio.2022.Community', name: 'Visual Studio 2022' },
-      { id: 'Microsoft.VisualStudioCode', name: 'VS Code' },
-      { id: 'Notepad++.Notepad++', name: 'Notepad++' },
-      { id: 'ApacheFriends.Xampp.8.2', name: 'XAMPP 8.2' },
-      { id: 'WinSCP.WinSCP', name: 'WinSCP' },
-      { id: 'TimKosse.FileZilla.Client', name: 'FileZilla' },
-      { id: 'Git.Git', name: 'Git' },
-      { id: 'GitHub.cli', name: 'GitHub CLI (gh)' },
-      { id: 'OpenJS.NodeJS.LTS', name: 'Node.js LTS' },
-      { id: 'Python.Python.3.12', name: 'Python 3.12' },
-      { id: 'Microsoft.VCRedist.2015+.x64', name: 'VC++ Redist x64' }
+      { id: 'Brave.Brave', name: 'Brave Browser', cat: 'browser' },
+      { id: 'Mozilla.Firefox', name: 'Firefox', cat: 'browser' },
+      { id: 'Google.Chrome', name: 'Google Chrome', cat: 'browser' },
+      { id: 'Discord.Discord', name: 'Discord', cat: 'gaming' },
+      { id: 'Valve.Steam', name: 'Steam', cat: 'gaming' },
+      { id: 'EpicGames.EpicGamesLauncher', name: 'Epic Games', cat: 'gaming' },
+      { id: 'Spotify.Spotify', name: 'Spotify', cat: 'media' },
+      { id: 'OBSProject.OBSStudio', name: 'OBS Studio', cat: 'media' },
+      { id: 'VideoLAN.VLC', name: 'VLC Media Player', cat: 'media' },
+      { id: 'Audacity.Audacity', name: 'Audacity', cat: 'media' },
+      { id: 'GIMP.GIMP.3', name: 'GIMP', cat: 'media' },
+      { id: 'RARLab.WinRAR', name: 'WinRAR', cat: 'utility' },
+      { id: '7zip.7zip', name: '7-Zip', cat: 'utility' },
+      { id: 'Piriform.CCleaner', name: 'CCleaner', cat: 'utility' },
+      { id: 'voidtools.Everything', name: 'Everything', cat: 'utility' },
+      { id: 'Microsoft.PowerToys', name: 'PowerToys', cat: 'utility' },
+      { id: 'qBittorrent.qBittorrent', name: 'qBittorrent', cat: 'utility' },
+      { id: 'Microsoft.VisualStudio.2022.Community', name: 'Visual Studio 2022', cat: 'dev' },
+      { id: 'Microsoft.VisualStudioCode', name: 'VS Code', cat: 'dev' },
+      { id: 'Notepad++.Notepad++', name: 'Notepad++', cat: 'dev' },
+      { id: 'ApacheFriends.Xampp.8.2', name: 'XAMPP 8.2', cat: 'dev' },
+      { id: 'WinSCP.WinSCP', name: 'WinSCP', cat: 'dev' },
+      { id: 'TimKosse.FileZilla.Client', name: 'FileZilla', cat: 'dev' },
+      { id: 'Git.Git', name: 'Git', cat: 'dev' },
+      { id: 'GitHub.cli', name: 'GitHub CLI (gh)', cat: 'dev' },
+      { id: 'OpenJS.NodeJS.LTS', name: 'Node.js LTS', cat: 'dev' },
+      { id: 'Python.Python.3.12', name: 'Python 3.12', cat: 'dev' },
+      { id: 'Microsoft.VCRedist.2015+.x64', name: 'VC++ Redist x64', cat: 'utility' }
+    ];
+
+    const STARTERS = {
+      empty: {
+        nameHu: '', nameEn: '', descHu: '', descEn: '',
+        apps: [], tweaks: {}, bloatware: [], systemActions: [], dns: '', commands: []
+      },
+      essentials: {
+        nameHu: 'Első telepítés alapcsomag', nameEn: 'First-Time PC Essentials',
+        descHu: 'Böngésző, tömörítő, médialejátszó, alap futtatókörnyezetek és reklámtiltás.',
+        descEn: 'Browser, archiver, media player, runtimes, and Windows ad removal.',
+        apps: ['Brave.Brave', '7zip.7zip', 'RARLab.WinRAR', 'VideoLAN.VLC', 'voidtools.Everything'],
+        tweaks: { ads: true },
+        bloatware: ['bing', 'solitaire'],
+        systemActions: ['restore_point', 'vcredist'],
+        dns: 'cloudflare',
+        commands: []
+      },
+      gamer: {
+        nameHu: 'Gaming PC Pro', nameEn: 'Gaming PC Pro',
+        descHu: 'Steam, Discord, OBS, Ultimate Power Plan, Sticky Keys tiltás és Cloudflare DNS.',
+        descEn: 'Steam, Discord, OBS, Ultimate Power Plan, Sticky Keys disabled, and Cloudflare DNS.',
+        apps: ['Valve.Steam', 'Discord.Discord', 'Brave.Brave', 'OBSProject.OBSStudio', '7zip.7zip', 'Spotify.Spotify'],
+        tweaks: { power: true, sticky: true, ads: true },
+        bloatware: ['bing', 'clipchamp', 'solitaire', 'cortana'],
+        systemActions: ['vcredist', 'directx', 'clean_temp'],
+        dns: 'cloudflare',
+        commands: []
+      },
+      debloat: {
+        nameHu: 'Tiszta Windows (Csak Tweakek & Debloat)', nameEn: 'Clean Windows (Tweaks & Debloat Only)',
+        descHu: 'App telepítés nélkül: bloatware eltávolítás, reklám- és telemetriatiltás, Temp tisztítás.',
+        descEn: 'No apps installed: removes bloatware, disables ads & telemetry, cleans Temp.',
+        apps: [],
+        tweaks: { power: true, sticky: true, ads: true, tele: true, wu_block_drivers: true },
+        bloatware: ['bing', 'clipchamp', 'solitaire', 'teams', 'feedback', 'cortana'],
+        systemActions: ['restore_point', 'clean_temp', 'flush_dns'],
+        dns: 'cloudflare',
+        commands: []
+      },
+      dev: {
+        nameHu: 'Fejlesztői munkaállomás', nameEn: 'Developer Workstation',
+        descHu: 'VS Code, Git, Node.js, Python, XAMPP, WinSCP és Windows Developer Mode.',
+        descEn: 'VS Code, Git, Node.js, Python, XAMPP, WinSCP, and Windows Developer Mode.',
+        apps: ['Microsoft.VisualStudioCode', 'Git.Git', 'GitHub.cli', 'OpenJS.NodeJS.LTS', 'Python.Python.3.12', 'ApacheFriends.Xampp.8.2', 'WinSCP.WinSCP'],
+        tweaks: { devmode: true, ads: true },
+        bloatware: [],
+        systemActions: ['dotnet8'],
+        dns: '',
+        commands: []
+      }
+    };
+
+    const BUILTIN_FEED = [
+      { id: 'builtin_essentials', author: 'velt', avatar: '../assets/icon.png', builtin: true, ...STARTERS.essentials, name: STARTERS.essentials.nameHu, description: STARTERS.essentials.descHu },
+      { id: 'builtin_gamer', author: 'velt', avatar: '../assets/icon.png', builtin: true, ...STARTERS.gamer, name: STARTERS.gamer.nameHu, description: STARTERS.gamer.descHu },
+      { id: 'builtin_debloat', author: 'velt', avatar: '../assets/icon.png', builtin: true, ...STARTERS.debloat, name: STARTERS.debloat.nameHu, description: STARTERS.debloat.descHu }
     ];
 
     const I18N = {
+      hu: {
+        nav_home: 'Főoldal',
+        nav_templates: 'Sablon Stúdió',
+        nav_back: 'Vissza a velt.hu főoldalra',
+        btn_signin: 'Belépés GitHubbal',
+        hero_title: 'Velt Sablon Stúdió & Közösség',
+        hero_sub: 'Állíts össze teljes Windows profilokat: választhatsz appokat, tweakeket, bloatware-eltávolítást, DNS-t, rendszerműveleteket vagy saját parancsokat — bármilyen kombinációban!',
+        tab_browse: 'Közösségi sablonok',
+        tab_create: '+ Sablonkészítő',
+        flt_all: 'Összes',
+        flt_apps: 'Appok',
+        flt_tweaks: 'Tweakek',
+        flt_sys: 'Rendszer / Bloatware',
+        flt_cmds: 'Parancsok',
+        flt_mine: 'Sajátjaim',
+        btn_refresh: 'Frissítés',
+        feed_loading: 'Közösségi sablonok betöltése...',
+        feed_empty: 'Nincs a szűrésnek megfelelő sablon.',
+        builder_title: 'Saját Velt sablon összeállítása',
+        btn_import_json: 'JSON betöltése',
+        btn_reset: 'Ürítés',
+        step_info: '1. Alapok',
+        step_apps: '2. Appok',
+        step_sys: '3. Tweakek & Rendszer',
+        step_cmds: '4. Parancsok',
+        lbl_name: 'Sablon neve *',
+        lbl_desc: 'Rövid leírás (opcionális)',
+        lbl_starters: 'Gyors kiindulási sablon (1 kattintásos kitöltés):',
+        st_empty: 'Üres sablon',
+        st_essentials: 'Első telepítés',
+        st_gamer: 'Gaming PC',
+        st_debloat: 'Csak Debloat & Tweakek',
+        st_dev: 'Fejlesztői',
+        hint_any_combo: 'Nem kötelező appot vagy parancsot választani — készíthetsz tisztán tweak, bloatware-törlő, DNS vagy vegyes sablont is!',
+        lbl_custom_winget: 'Egyedi Winget csomag ID hozzáadása',
+        btn_add: '+ Hozzáad',
+        grp_tweaks: 'Windows Tweakek (visszavonható)',
+        tw_power: 'Ultimate Performance energiagazdálkodás',
+        tw_sticky: '5x Shift beragadó billentyűk tiltása',
+        tw_ads: 'Windows reklámok & ajánlók tiltása',
+        tw_tele: 'Telemetria csökkentése',
+        tw_devmode: 'Windows Fejlesztői mód',
+        tw_wu7: 'Windows Update szünet (7 nap)',
+        tw_wudrv: 'Automatikus driver-frissítések tiltása',
+        grp_bloat: 'Windows Bloatware eltávolítás',
+        grp_sys: 'Rendszerműveletek, Futtatókörnyezetek & DNS',
+        sys_rp: 'Visszaállítási pont létrehozása',
+        sys_temp: 'Temp mappák tisztítása',
+        sys_flushdns: 'DNS gyorsítótár ürítése',
+        sys_bin: 'Lomtár ürítése',
+        sys_upgall: 'Összes app frissítése (winget)',
+        lbl_dns: 'DNS szerver beállítása (opcionális)',
+        dns_none: 'Nincs DNS módosítás',
+        dns_dhcp: 'Automatikus (DHCP visszaállítás)',
+        grp_cmds: 'Egyedi PowerShell / CMD parancsok (opcionális)',
+        cmds_hint: 'Adj hozzá saját parancsokat, ha a fenti modulokon túl még valamit le szeretnél futtatni (pl. spicetify, git config, stb.).',
+        sum_title: 'Sablon összegző',
+        sum_apps: 'Alkalmazások (Winget)',
+        sum_tweaks: 'Windows Tweakek',
+        sum_bloat: 'Bloatware eltávolítás',
+        sum_sys: 'Rendszerművelet & DNS',
+        sum_cmds: 'Saját parancsok',
+        btn_private_json: 'Letöltés (Velt JSON)',
+        btn_private_yaml: 'YAML',
+        btn_private_ps1: 'PS1 szkript',
+        opt_pub_hint: 'Megosztod másokkal is? A közösségi feltöltés teljesen opcionális:',
+        btn_publish: 'Feltöltés a közösségnek',
+        lock_title: 'Jelentkezz be GitHubbal a sablonkészítéshez',
+        lock_desc: 'Belépés után letöltheted saját sablonjaidat (JSON / YAML / PS1), és ha szeretnéd, a valódi GitHub neveddel meg is oszthatod őket.',
+        disc_title: 'Független projekt & Átláthatóság',
+        disc_body: 'A Velt (velt.hu) független nyílt forráskódú projekt, nem áll kapcsolatban a GitHubbal vagy a Microsofttal. A közösségi feltöltés teljesen opcionális; ha csak letöltöd a sablont, semmi nem kerül szerverre.',
+        btn_preview: 'Tartalom',
+        btn_clone: 'Szerkesztés',
+        btn_delete: 'Törlés'
+      },
       en: {
         nav_home: 'Home',
-        nav_templates: 'Community Templates',
+        nav_templates: 'Template Studio',
+        nav_back: 'Back to velt.hu',
         btn_signin: 'Sign in with GitHub',
-        hero_title: 'Community Setup Templates',
-        hero_sub: 'Sign in with GitHub to upload and share your own Velt setup template under your real GitHub username, or download community templates as Winget JSON / YAML for the Velt app.',
-        pub_title: 'Create or Share a Template',
-        btn_private_json: 'Download Only (Winget JSON)',
-        btn_private_yaml: 'Download YAML',
-        opt_pub_hint: 'Want to share it with others? Uploading to the community list is completely optional:',
-        lbl_name: 'Template Name',
+        hero_title: 'Velt Template Studio & Community',
+        hero_sub: 'Build complete Windows profiles combining apps, tweaks, bloatware removal, DNS, system maintenance, or custom commands — in any combination!',
+        tab_browse: 'Community Templates',
+        tab_create: '+ Template Builder',
+        flt_all: 'All',
+        flt_apps: 'Apps',
+        flt_tweaks: 'Tweaks',
+        flt_sys: 'System / Debloat',
+        flt_cmds: 'Commands',
+        flt_mine: 'Mine',
+        btn_refresh: 'Refresh',
+        feed_loading: 'Loading community templates...',
+        feed_empty: 'No templates match your filter.',
+        builder_title: 'Build Your Custom Velt Template',
+        btn_import_json: 'Load JSON',
+        btn_reset: 'Clear',
+        step_info: '1. Basics',
+        step_apps: '2. Apps',
+        step_sys: '3. Tweaks & System',
+        step_cmds: '4. Commands',
+        lbl_name: 'Template Name *',
         lbl_desc: 'Short Description (optional)',
-        lbl_apps: 'Select Apps (Winget)',
-        lbl_tweaks: 'Optional Windows Tweaks',
+        lbl_starters: 'Quick Starter Preset (1-click fill):',
+        st_empty: 'Blank',
+        st_essentials: 'First-Time Setup',
+        st_gamer: 'Gaming PC',
+        st_debloat: 'Debloat & Tweaks Only',
+        st_dev: 'Developer',
+        hint_any_combo: 'Apps and commands are both optional — you can create tweak-only, debloat-only, DNS, or full mixed templates!',
+        lbl_custom_winget: 'Add Custom Winget Package ID',
+        btn_add: '+ Add',
+        grp_tweaks: 'Windows Tweaks (Reversible)',
         tw_power: 'Ultimate Performance Power Plan',
         tw_sticky: 'Disable 5x Shift Sticky Keys',
         tw_ads: 'Disable Windows Ads & Suggestions',
         tw_tele: 'Disable Telemetry',
         tw_devmode: 'Enable Windows Developer Mode',
-        lbl_import_file: 'Or load from existing Velt JSON file:',
-        btn_publish: 'Upload & Publish Template',
-        btn_dl_json: 'Winget JSON',
-        btn_dl_yaml: 'YAML',
-        lock_title: 'Sign in with GitHub to publish templates',
-        lock_desc: 'Your real GitHub @username and avatar will be displayed on your published templates.',
-        disc_title: 'Independent Project & Official Notice',
-        disc_body: 'Velt (velt.hu) is an independent open-source project and is not affiliated with GitHub, Inc. or Microsoft. GitHub OAuth (read:user) only verifies your public username & avatar so nobody can impersonate you. We never ask for passwords or repository write access.',
-        feed_title: 'Uploaded Community Templates',
-        btn_refresh: 'Refresh',
-        feed_loading: 'Loading community templates...',
-        feed_empty: 'No community templates uploaded yet. Be the first to publish one!',
+        tw_wu7: 'Pause Windows Update (7 days)',
+        tw_wudrv: 'Block Automatic Driver Updates',
+        grp_bloat: 'Windows Bloatware Removal',
+        grp_sys: 'System Actions, Runtimes & DNS',
+        sys_rp: 'Create System Restore Point',
+        sys_temp: 'Clean Temp Folders',
+        sys_flushdns: 'Flush DNS Cache',
+        sys_bin: 'Empty Recycle Bin',
+        sys_upgall: 'Upgrade All Apps (winget)',
+        lbl_dns: 'DNS Server Preset (optional)',
+        dns_none: 'No DNS change',
+        dns_dhcp: 'Automatic (Reset to DHCP)',
+        grp_cmds: 'Custom PowerShell / CMD Commands (optional)',
+        cmds_hint: 'Add custom commands if you want to run extra actions beyond the modules above (e.g. spicetify, git config, etc.).',
+        sum_title: 'Template Summary',
+        sum_apps: 'Apps (Winget)',
+        sum_tweaks: 'Windows Tweaks',
+        sum_bloat: 'Bloatware Removal',
+        sum_sys: 'System Actions & DNS',
+        sum_cmds: 'Custom Commands',
+        btn_private_json: 'Download (Velt JSON)',
+        btn_private_yaml: 'YAML',
+        btn_private_ps1: 'PS1 Script',
+        opt_pub_hint: 'Want to share it? Uploading to the community list is completely optional:',
+        btn_publish: 'Publish to Community',
+        lock_title: 'Sign in with GitHub to create templates',
+        lock_desc: 'Sign in to download custom templates (JSON / YAML / PS1) and optionally publish them under your real GitHub handle.',
+        disc_title: 'Independent Project & Transparency',
+        disc_body: 'Velt (velt.hu) is an independent open-source project and is not affiliated with GitHub, Inc. or Microsoft. Community publishing is completely optional; downloading saves nothing to any server.',
+        btn_preview: 'Inspect',
+        btn_clone: 'Edit Copy',
         btn_delete: 'Delete'
-      },
-      hu: {
-        nav_home: 'Főoldal',
-        nav_templates: 'Közösségi Sablonok',
-        btn_signin: 'Belépés GitHubbal',
-        hero_title: 'Közösségi Telepítési Sablonok',
-        hero_sub: 'Jelentkezz be GitHubbal, hogy feltölthesd és megoszthasd a saját Velt sablonodat a valódi GitHub neveddel, vagy tölts le mások által készített sablonokat a Velt appba!',
-        pub_title: 'Sablon készítése vagy megosztása',
-        btn_private_json: 'Csak letöltés (Winget JSON)',
-        btn_private_yaml: 'YAML letöltése',
-        opt_pub_hint: 'Szeretnéd másokkal is megosztani? A feltöltés teljesen opcionális:',
-        lbl_name: 'Sablon neve',
-        lbl_desc: 'Rövid leírás (opcionális)',
-        lbl_apps: 'Alkalmazások kiválasztása (Winget)',
-        lbl_tweaks: 'Opcionális Windows tweakek',
-        tw_power: 'Ultimate Performance energiagazdálkodás',
-        tw_sticky: '5x Shift beragadó billentyűk tiltása',
-        tw_ads: 'Windows reklámok és ajánlók tiltása',
-        tw_tele: 'Telemetria csökkentése',
-        tw_devmode: 'Windows Fejlesztői mód bekapcsolása',
-        lbl_import_file: 'Vagy tölts be egy meglévő Velt JSON fájlt:',
-        btn_publish: 'Sablon feltöltése a közösségnek',
-        btn_dl_json: 'Winget JSON',
-        btn_dl_yaml: 'YAML',
-        lock_title: 'Jelentkezz be GitHubbal a feltöltéshez',
-        lock_desc: 'A feltöltött sablonoknál a valódi GitHub @felhasználóneved és profilképed jelenik meg.',
-        disc_title: 'Független projekt & Hivatalos tájékoztató',
-        disc_body: 'A Velt (velt.hu) független nyílt forráskódú projekt, nem áll kapcsolatban a GitHub, Inc.-vel vagy a Microsofttal. A GitHub OAuth (read:user) csak a nyilvános nevedet és avatarodat igazolja, hogy senki ne élhessen vissza a neveddel. Soha nem kérünk jelszót vagy repó-írási jogot.',
-        feed_title: 'Feltöltött közösségi sablonok',
-        btn_refresh: 'Frissítés',
-        feed_loading: 'Közösségi sablonok betöltése...',
-        feed_empty: 'Még nincs feltöltött közösségi sablon. Legyél te az első!',
-        btn_delete: 'Törlés'
       }
     };
 
-    let currentLang = localStorage.getItem('velt_web_lang') || (navigator.language && navigator.language.toLowerCase().startsWith('hu') ? 'hu' : 'en');
-    if (!I18N[currentLang]) currentLang = 'en';
+    let currentLang = localStorage.getItem('velt_web_lang') || (navigator.language && navigator.language.toLowerCase().startsWith('hu') ? 'hu' : 'hu');
+    if (!I18N[currentLang]) currentLang = 'hu';
 
     let ghToken = localStorage.getItem('velt_gh_token') || '';
     let ghUser = null;
     try { ghUser = JSON.parse(localStorage.getItem('velt_gh_user') || 'null'); } catch {}
     if (!ghToken) ghUser = null;
-    let selectedApps = new Set(['Brave.Brave', '7zip.7zip', 'Valve.Steam', 'Discord.Discord']);
+
+    let activeMode = 'browse';
+    let activeFeedFilter = 'all';
+    let activeAppCat = 'all';
     let communityTemplates = [];
 
-    function t(k) { return (I18N[currentLang] && I18N[currentLang][k]) || I18N.en[k] || k; }
+    // Builder state
+    let selectedApps = new Set();
+    let customAppIds = new Set();
+    let customCommands = []; // [{ shell: 'powershell'|'cmd', cmd: '...' }]
+
+    function t(k) { return (I18N[currentLang] && I18N[currentLang][k]) || I18N.hu[k] || k; }
     function escapeHtml(s) {
       return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
@@ -574,6 +1147,95 @@
       el.textContent = msg;
     }
 
+    function clearStatus() {
+      const el = document.getElementById('pub-status');
+      el.className = 'status-msg';
+      el.textContent = '';
+    }
+
+    /* ================= BUILDER STATE HELPERS ================= */
+    function getBuilderTemplate() {
+      const tweaks = {};
+      document.querySelectorAll('[data-tweak]').forEach((cb) => {
+        if (cb.checked) tweaks[cb.dataset.tweak] = true;
+      });
+      const bloatware = [];
+      document.querySelectorAll('[data-bloat]').forEach((cb) => {
+        if (cb.checked) bloatware.push(cb.dataset.bloat);
+      });
+      const systemActions = [];
+      document.querySelectorAll('[data-sys]').forEach((cb) => {
+        if (cb.checked) systemActions.push(cb.dataset.sys);
+      });
+      const dns = document.getElementById('tpl-dns-select').value || '';
+      const apps = Array.from(new Set([...selectedApps, ...customAppIds]));
+      return {
+        name: document.getElementById('tpl-name').value.trim(),
+        description: document.getElementById('tpl-desc').value.trim(),
+        author: ghUser ? ghUser.login : 'user',
+        apps,
+        tweaks,
+        bloatware,
+        systemActions,
+        dns,
+        commands: customCommands.slice()
+      };
+    }
+
+    function countTemplateItems(tpl) {
+      const appsN = (tpl.apps || []).length;
+      const tweaksN = tpl.tweaks ? Object.values(tpl.tweaks).filter(Boolean).length : 0;
+      const bloatN = (tpl.bloatware || []).length;
+      const sysN = (tpl.systemActions || []).length + (tpl.dns ? 1 : 0);
+      const cmdsN = (tpl.commands || []).length;
+      return { appsN, tweaksN, bloatN, sysN, cmdsN, total: appsN + tweaksN + bloatN + sysN + cmdsN };
+    }
+
+    function updateSummary() {
+      const tpl = getBuilderTemplate();
+      const c = countTemplateItems(tpl);
+      document.getElementById('sum-apps').textContent = String(c.appsN);
+      document.getElementById('sum-tweaks').textContent = String(c.tweaksN);
+      document.getElementById('sum-bloat').textContent = String(c.bloatN);
+      document.getElementById('sum-sys').textContent = String(c.sysN);
+      document.getElementById('sum-cmds').textContent = String(c.cmdsN);
+      document.getElementById('cnt-apps').textContent = String(c.appsN);
+      document.getElementById('cnt-sys').textContent = String(c.tweaksN + c.bloatN + c.sysN);
+      document.getElementById('cnt-cmds').textContent = String(c.cmdsN);
+      document.getElementById('sum-total-pill').textContent = `${c.total} ${currentLang === 'hu' ? 'elem' : 'items'}`;
+    }
+
+    function loadTemplateIntoBuilder(tpl) {
+      document.getElementById('tpl-name').value = tpl.name || '';
+      document.getElementById('tpl-desc').value = tpl.description || '';
+
+      const knownIds = new Set(TPL_APPS.map((a) => a.id));
+      selectedApps = new Set((tpl.apps || []).filter((id) => knownIds.has(id)));
+      customAppIds = new Set((tpl.apps || []).filter((id) => !knownIds.has(id)));
+
+      const tw = tpl.tweaks || {};
+      document.querySelectorAll('[data-tweak]').forEach((cb) => { cb.checked = Boolean(tw[cb.dataset.tweak]); });
+
+      const bl = new Set(tpl.bloatware || []);
+      document.querySelectorAll('[data-bloat]').forEach((cb) => { cb.checked = bl.has(cb.dataset.bloat); });
+
+      const sa = new Set(tpl.systemActions || []);
+      document.querySelectorAll('[data-sys]').forEach((cb) => { cb.checked = sa.has(cb.dataset.sys); });
+
+      document.getElementById('tpl-dns-select').value = tpl.dns || '';
+      customCommands = Array.isArray(tpl.commands) ? tpl.commands.map((x) => ({
+        shell: x.shell === 'cmd' ? 'cmd' : 'powershell',
+        cmd: String(x.cmd || '').trim()
+      })).filter((x) => x.cmd) : [];
+
+      renderAppGrid();
+      renderCustomAppChips();
+      renderCmdList();
+      updateSummary();
+      clearStatus();
+    }
+
+    /* ================= EXPORTS: JSON / YAML / PS1 ================= */
     function downloadTextFile(filename, content, mime = 'application/json') {
       const blob = new Blob([content], { type: mime });
       const url = URL.createObjectURL(blob);
@@ -584,6 +1246,10 @@
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1200);
+    }
+
+    function slugify(name) {
+      return (name || 'velt-template').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'velt-template';
     }
 
     function exportJson(tpl) {
@@ -599,16 +1265,25 @@
             Type: 'Microsoft.PreIndexed.Package'
           }
         }],
-        VeltMetadata: { templateName: tpl.name, author: tpl.author || '', tweaks: tpl.tweaks || {} }
+        VeltMetadata: {
+          schemaVersion: '2.3',
+          templateName: tpl.name || 'Velt Template',
+          description: tpl.description || '',
+          author: tpl.author || '',
+          tweaks: tpl.tweaks || {},
+          bloatware: tpl.bloatware || [],
+          systemActions: tpl.systemActions || [],
+          dns: tpl.dns || '',
+          commands: tpl.commands || []
+        }
       };
-      const slug = (tpl.name || 'velt-template').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'velt-template';
-      downloadTextFile(`${slug}.json`, JSON.stringify(payload, null, 2), 'application/json');
+      downloadTextFile(`${slugify(tpl.name)}.json`, JSON.stringify(payload, null, 2), 'application/json');
     }
 
     function exportYaml(tpl) {
       const lines = [
         '# yaml-language-server: $schema=https://aka.ms/configuration-dsc-schema/0.2',
-        `# Velt Community Template: ${tpl.name} (by @${tpl.author || 'user'})`,
+        `# Velt Template: ${tpl.name || 'Custom'} (by @${tpl.author || 'user'})`,
         'properties:',
         '  configurationVersion: 0.2.0',
         '  resources:'
@@ -628,10 +1303,149 @@
           `      settings: { id: ${id}, source: winget }`
         );
       });
-      const slug = (tpl.name || 'velt-template').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'velt-template';
-      downloadTextFile(`${slug}.dsc.yaml`, lines.join('\n') + '\n', 'text/yaml');
+      if (lines.length === 5) {
+        lines.push('    # No Winget DSC resources selected in this template.');
+      }
+      downloadTextFile(`${slugify(tpl.name)}.dsc.yaml`, lines.join('\n') + '\n', 'text/yaml');
     }
 
+    function exportPs1(tpl) {
+      const lines = [
+        `# ===========================================================`,
+        `# Velt Setup Template: ${tpl.name || 'Custom'}`,
+        `# Author: @${tpl.author || 'user'} | Generated via velt.hu/template`,
+        `# ===========================================================`,
+        `$ErrorActionPreference = "Continue"`,
+        `Write-Host "Running Velt Template: ${(tpl.name || 'Custom').replace(/"/g, '')}" -ForegroundColor Green`,
+        ``
+      ];
+
+      if ((tpl.systemActions || []).includes('restore_point')) {
+        lines.push(`# Create Restore Point (Admin required)`);
+        lines.push(`Checkpoint-Computer -Description "Velt Template Backup" -RestorePointType "MODIFY_SETTINGS" -ErrorAction SilentlyContinue`);
+      }
+
+      const tw = tpl.tweaks || {};
+      if (tw.power) lines.push(`powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 | Out-Null; powercfg -setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c`);
+      if (tw.sticky) lines.push(`Set-ItemProperty -Path "HKCU:\\Control Panel\\Accessibility\\StickyKeys" -Name "Flags" -Value "506" -Force`);
+      if (tw.ads) lines.push(`Set-ItemProperty -Path "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo" -Name "Enabled" -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue`);
+      if (tw.tele) lines.push(`Set-ItemProperty -Path "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy" -Name "TailoredExperiencesWithDiagnosticDataEnabled" -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue`);
+      if (tw.wu_block_drivers) lines.push(`New-Item -Path "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate" -Force | Out-Null; Set-ItemProperty -Path "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate" -Name "ExcludeWUDriversInQualityUpdate" -Value 1 -Type DWord -Force`);
+
+      const bloatMap = {
+        bing: 'Get-AppxPackage *BingNews*,*BingWeather* | Remove-AppxPackage -ErrorAction SilentlyContinue',
+        clipchamp: 'Get-AppxPackage *Clipchamp* | Remove-AppxPackage -ErrorAction SilentlyContinue',
+        solitaire: 'Get-AppxPackage *MicrosoftSolitaireCollection* | Remove-AppxPackage -ErrorAction SilentlyContinue',
+        teams: 'Get-AppxPackage *MicrosoftTeams*,*MSTeams* | Remove-AppxPackage -ErrorAction SilentlyContinue',
+        feedback: 'Get-AppxPackage *WindowsFeedbackHub*,*Getstarted* | Remove-AppxPackage -ErrorAction SilentlyContinue',
+        cortana: 'Get-AppxPackage *Microsoft.549981C3F5F10*,*Microsoft.Copilot* | Remove-AppxPackage -ErrorAction SilentlyContinue'
+      };
+      (tpl.bloatware || []).forEach((b) => { if (bloatMap[b]) lines.push(bloatMap[b]); });
+
+      if (tpl.dns === 'cloudflare') lines.push(`Get-NetAdapter | Where-Object Status -eq "Up" | ForEach-Object { Set-DnsClientServerAddress -InterfaceIndex $_.ifIndex -ServerAddresses ("1.1.1.1","1.0.0.1") }`);
+      if (tpl.dns === 'google') lines.push(`Get-NetAdapter | Where-Object Status -eq "Up" | ForEach-Object { Set-DnsClientServerAddress -InterfaceIndex $_.ifIndex -ServerAddresses ("8.8.8.8","8.8.4.4") }`);
+      if (tpl.dns === 'auto') lines.push(`Get-NetAdapter | Where-Object Status -eq "Up" | ForEach-Object { Set-DnsClientServerAddress -InterfaceIndex $_.ifIndex -ResetServerAddresses }`);
+
+      const sa = tpl.systemActions || [];
+      if (sa.includes('clean_temp')) lines.push(`Remove-Item -Path "$env:TEMP\\*" -Recurse -Force -ErrorAction SilentlyContinue`);
+      if (sa.includes('flush_dns')) lines.push(`ipconfig /flushdns`);
+      if (sa.includes('empty_bin')) lines.push(`Clear-RecycleBin -Force -ErrorAction SilentlyContinue`);
+      if (sa.includes('vcredist')) lines.push(`winget install --id Microsoft.VCRedist.2015+.x64 -e --accept-package-agreements --accept-source-agreements`);
+      if (sa.includes('dotnet8')) lines.push(`winget install --id Microsoft.DotNet.DesktopRuntime.8 -e --accept-package-agreements --accept-source-agreements`);
+      if (sa.includes('directx')) lines.push(`winget install --id Microsoft.DirectX -e --accept-package-agreements --accept-source-agreements`);
+      if (sa.includes('upgrade_all')) lines.push(`winget upgrade --all --accept-package-agreements --accept-source-agreements`);
+
+      if ((tpl.apps || []).length) {
+        lines.push(``, `# Install Winget Apps`);
+        (tpl.apps || []).forEach((id) => {
+          lines.push(`winget install --id ${id} -e --accept-package-agreements --accept-source-agreements`);
+        });
+      }
+
+      if ((tpl.commands || []).length) {
+        lines.push(``, `# Custom Commands`);
+        (tpl.commands || []).forEach((c) => {
+          if (c.shell === 'cmd') lines.push(`cmd.exe /c "${String(c.cmd).replace(/"/g, '\\"')}"`);
+          else lines.push(String(c.cmd));
+        });
+      }
+
+      lines.push(``, `Write-Host "Velt template finished!" -ForegroundColor Green`);
+      downloadTextFile(`${slugify(tpl.name)}.ps1`, lines.join('\r\n') + '\r\n', 'text/plain;charset=utf-8');
+    }
+
+    /* ================= RENDER BUILDER CONTROLS ================= */
+    function renderAppGrid() {
+      const grid = document.getElementById('app-grid');
+      const q = (document.getElementById('app-filter-input').value || '').trim().toLowerCase();
+      grid.innerHTML = '';
+
+      TPL_APPS.filter((a) => {
+        if (activeAppCat !== 'all' && a.cat !== activeAppCat) return false;
+        if (q && !`${a.name} ${a.id}`.toLowerCase().includes(q)) return false;
+        return true;
+      }).forEach((app) => {
+        const isSel = selectedApps.has(app.id);
+        const row = document.createElement('div');
+        row.className = 'app-item' + (isSel ? ' selected' : '');
+        row.innerHTML = `
+          <div>
+            <div class="app-name">${escapeHtml(app.name)}</div>
+            <div class="app-id">${escapeHtml(app.id)}</div>
+          </div>
+          <input type="checkbox" ${isSel ? 'checked' : ''} />
+        `;
+        row.addEventListener('click', () => {
+          if (selectedApps.has(app.id)) selectedApps.delete(app.id);
+          else selectedApps.add(app.id);
+          renderAppGrid();
+          updateSummary();
+        });
+        grid.appendChild(row);
+      });
+    }
+
+    function renderCustomAppChips() {
+      const box = document.getElementById('custom-apps-chips');
+      box.innerHTML = '';
+      customAppIds.forEach((id) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'stat-pill apps';
+        btn.style.cursor = 'pointer';
+        btn.textContent = `${id} ✕`;
+        btn.onclick = () => { customAppIds.delete(id); renderCustomAppChips(); updateSummary(); };
+        box.appendChild(btn);
+      });
+    }
+
+    function renderCmdList() {
+      const box = document.getElementById('cmd-list');
+      box.innerHTML = '';
+      if (!customCommands.length) {
+        box.innerHTML = `<div class="field-hint">${currentLang === 'hu' ? 'Nincs hozzáadott egyedi parancs.' : 'No custom commands added yet.'}</div>`;
+        return;
+      }
+      customCommands.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'cmd-row';
+        row.innerHTML = `
+          <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+            <span class="cmd-type">${escapeHtml(item.shell.toUpperCase())}</span>
+            <span class="cmd-code">${escapeHtml(item.cmd)}</span>
+          </div>
+          <button type="button" class="btn btn-danger btn-sm" data-rm="${idx}">✕</button>
+        `;
+        row.querySelector('[data-rm]').onclick = () => {
+          customCommands.splice(idx, 1);
+          renderCmdList();
+          updateSummary();
+        };
+        box.appendChild(row);
+      });
+    }
+
+    /* ================= GITHUB OAUTH ================= */
     function startOAuth() {
       const state = Array.from(crypto.getRandomValues(new Uint8Array(16))).map((b) => b.toString(16).padStart(2, '0')).join('');
       sessionStorage.setItem('velt_oauth_state', state);
@@ -691,30 +1505,6 @@
       renderCommunityFeed();
     }
 
-    function renderAppGrid() {
-      const grid = document.getElementById('app-grid');
-      grid.innerHTML = '';
-      TPL_APPS.forEach((app) => {
-        const isSel = selectedApps.has(app.id);
-        const row = document.createElement('div');
-        row.className = 'app-item' + (isSel ? ' selected' : '');
-        row.innerHTML = `
-          <div>
-            <div class="app-name">${escapeHtml(app.name)}</div>
-            <div class="app-id">${escapeHtml(app.id)}</div>
-          </div>
-          <input type="checkbox" ${isSel ? 'checked' : ''} />
-        `;
-        row.addEventListener('click', () => {
-          if (selectedApps.has(app.id)) selectedApps.delete(app.id);
-          else selectedApps.add(app.id);
-          renderAppGrid();
-        });
-        grid.appendChild(row);
-      });
-      document.getElementById('sel-count').textContent = `${selectedApps.size} ${currentLang === 'hu' ? 'kijelölve' : 'selected'}`;
-    }
-
     function renderAuthUI() {
       const loginBtn = document.getElementById('btn-gh-login');
       const chip = document.getElementById('nav-user-chip');
@@ -728,38 +1518,35 @@
 
         pubActions.innerHTML = `
           <div style="display:flex; flex-direction:column; gap:10px;">
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary" id="btn-private-json" style="flex:1;">
-                ${escapeHtml(t('btn_private_json'))}
-              </button>
-              <button type="button" class="btn" id="btn-private-yaml">
-                ${escapeHtml(t('btn_private_yaml'))}
-              </button>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="btn-private-json" style="flex:1;">${escapeHtml(t('btn_private_json'))}</button>
+              <button type="button" class="btn btn-sm" id="btn-private-yaml">${escapeHtml(t('btn_private_yaml'))}</button>
+              <button type="button" class="btn btn-sm" id="btn-private-ps1">${escapeHtml(t('btn_private_ps1'))}</button>
             </div>
-            <div style="border-top:1px solid var(--border); padding-top:10px; display:flex; flex-direction:column; gap:7px;">
+            <div style="border-top:1px solid var(--border); padding-top:11px; display:flex; flex-direction:column; gap:7px;">
               <span style="font-size:11.5px; color:var(--text-2);">${escapeHtml(t('opt_pub_hint'))}</span>
-              <button type="button" class="btn" id="btn-publish-now" style="width:100%; border-color:rgba(63,185,80,0.45); color:var(--green);">
+              <button type="button" class="btn btn-green" id="btn-publish-now" style="width:100%;">
                 ${escapeHtml(t('btn_publish'))} (@${escapeHtml(ghUser.login)})
               </button>
             </div>
           </div>
         `;
-        document.getElementById('btn-private-json').onclick = () => {
+
+        const validateDownload = (fn) => {
           const tpl = getBuilderTemplate();
-          if (!tpl.apps.length) {
-            showStatus(currentLang === 'hu' ? 'Válassz legalább 1 alkalmazást!' : 'Select at least 1 app.', 'err');
+          const c = countTemplateItems(tpl);
+          if (c.total === 0) {
+            showStatus(currentLang === 'hu' ? 'Adj hozzá legalább 1 elemet (app, tweak, bloatware, DNS vagy parancs)!' : 'Select at least 1 item (app, tweak, bloatware, DNS, or command)!', 'err');
             return;
           }
-          exportJson(tpl);
+          clearStatus();
+          if (!tpl.name) tpl.name = currentLang === 'hu' ? 'Saját Velt sablon' : 'My Velt Template';
+          fn(tpl);
         };
-        document.getElementById('btn-private-yaml').onclick = () => {
-          const tpl = getBuilderTemplate();
-          if (!tpl.apps.length) {
-            showStatus(currentLang === 'hu' ? 'Válassz legalább 1 alkalmazást!' : 'Select at least 1 app.', 'err');
-            return;
-          }
-          exportYaml(tpl);
-        };
+
+        document.getElementById('btn-private-json').onclick = () => validateDownload(exportJson);
+        document.getElementById('btn-private-yaml').onclick = () => validateDownload(exportYaml);
+        document.getElementById('btn-private-ps1').onclick = () => validateDownload(exportPs1);
         document.getElementById('btn-publish-now').onclick = publishTemplate;
       } else {
         loginBtn.style.display = 'inline-flex';
@@ -775,38 +1562,48 @@
       }
     }
 
-    function getBuilderTemplate() {
-      const name = document.getElementById('tpl-name').value.trim() || (currentLang === 'hu' ? 'Saját Velt sablon' : 'My Velt Template');
-      return {
-        name,
-        author: ghUser ? ghUser.login : 'user',
-        apps: Array.from(selectedApps),
-        tweaks: {
-          power: document.getElementById('tw-power').checked,
-          sticky: document.getElementById('tw-sticky').checked,
-          ads: document.getElementById('tw-ads').checked,
-          tele: document.getElementById('tw-tele').checked,
-          devmode: document.getElementById('tw-devmode').checked
+    /* ================= WORKER HEALTH & API CALLS ================= */
+    async function checkWorkerHealth() {
+      const banner = document.getElementById('worker-diag-banner');
+      try {
+        const res = await fetch(`${OAUTH_CONFIG.workerBase}/health`, { method: 'GET' });
+        if (!res.ok) throw new Error('OLD_WORKER');
+        const data = await res.json();
+        if (!data || !data.ok) throw new Error('OLD_WORKER');
+        if (!data.kvBound) {
+          banner.innerHTML = currentLang === 'hu'
+            ? '<strong>Figyelem (Cloudflare KV hiányzik):</strong> A <code>velt-auth</code> Worker fut, de a <code>TEMPLATES_KV</code> nincs hozzákötve (Settings → Bindings → Add KV namespace). A közösségi feltöltés addig nem tud menteni.'
+            : '<strong>Cloudflare KV Missing:</strong> Your <code>velt-auth</code> Worker is online, but <code>TEMPLATES_KV</code> is not bound yet.';
+          banner.classList.add('visible');
+        } else {
+          banner.classList.remove('visible');
         }
-      };
+      } catch {
+        banner.innerHTML = currentLang === 'hu'
+          ? '<strong>A közösségi feltöltéshez frissítsd a <code>velt-auth</code> Cloudflare Workert!</strong> A jelenlegi Worker még a régi (v1) kódot futtatja vagy blokkolja a CORS-t (ezért volt <code>Failed to fetch</code>). Másold be az új <code>worker.js</code> kódot és kösd be a <code>TEMPLATES_KV</code> tárhelyet!'
+          : '<strong>Update your <code>velt-auth</code> Cloudflare Worker!</strong> The current Worker does not allow <code>Authorization</code> CORS headers or lacks the <code>/templates</code> endpoint (causing <code>Failed to fetch</code>).';
+        banner.classList.add('visible');
+      }
     }
 
     async function publishTemplate() {
       if (!ghToken || !ghUser) return;
-      const name = document.getElementById('tpl-name').value.trim();
-      const desc = document.getElementById('tpl-desc').value.trim();
-      const apps = Array.from(selectedApps);
-      if (!name) {
-        showStatus(currentLang === 'hu' ? 'Adj meg egy sablonnevet!' : 'Please enter a template name.', 'err');
+      const tpl = getBuilderTemplate();
+      const c = countTemplateItems(tpl);
+
+      if (!tpl.name) {
+        showStatus(currentLang === 'hu' ? 'Adj meg egy sablonnevet az 1. Alapok fülön!' : 'Please enter a template name in Step 1.', 'err');
+        switchBuilderStep('info');
         return;
       }
-      if (!apps.length) {
-        showStatus(currentLang === 'hu' ? 'Válassz legalább 1 alkalmazást!' : 'Select at least 1 app.', 'err');
+      if (c.total === 0) {
+        showStatus(currentLang === 'hu' ? 'Válassz legalább 1 elemet (app, tweak, bloatware, DNS vagy parancs)!' : 'Add at least 1 item across any tab!', 'err');
         return;
       }
 
       const btn = document.getElementById('btn-publish-now');
       btn.disabled = true;
+      clearStatus();
       try {
         const res = await fetch(`${OAUTH_CONFIG.workerBase}/templates`, {
           method: 'POST',
@@ -815,28 +1612,39 @@
             Authorization: `Bearer ${ghToken}`
           },
           body: JSON.stringify({
-            name,
-            description: desc,
-            apps,
-            tweaks: {
-              power: document.getElementById('tw-power').checked,
-              sticky: document.getElementById('tw-sticky').checked,
-              ads: document.getElementById('tw-ads').checked,
-              tele: document.getElementById('tw-tele').checked,
-              devmode: document.getElementById('tw-devmode').checked
-            }
+            name: tpl.name,
+            description: tpl.description,
+            apps: tpl.apps,
+            tweaks: tpl.tweaks,
+            bloatware: tpl.bloatware,
+            systemActions: tpl.systemActions,
+            dns: tpl.dns,
+            commands: tpl.commands
           })
         });
-        const data = await res.json();
-        if (res.status === 401) { signOut(); throw new Error(currentLang === 'hu' ? 'Lejárt a munkamenet, lépj be újra!' : 'Session expired, please sign in again.'); }
-        if (!res.ok) throw new Error(data.error || 'Publish failed.');
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 401) {
+          signOut();
+          throw new Error(currentLang === 'hu' ? 'Lejárt a GitHub munkamenet, lépj be újra!' : 'GitHub session expired, please sign in again.');
+        }
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
 
-        showStatus(currentLang === 'hu' ? 'Sablon sikeresen feltöltve!' : 'Template published successfully!', 'ok');
-        document.getElementById('tpl-name').value = '';
-        document.getElementById('tpl-desc').value = '';
+        showStatus(currentLang === 'hu' ? 'Sablon sikeresen feltöltve a közösségi listába!' : 'Template published to the community feed!', 'ok');
         await loadCommunityFeed();
+        setTimeout(() => switchMode('browse'), 700);
       } catch (e) {
-        showStatus(e.message, 'err');
+        const rawMsg = String(e && e.message || '');
+        if (/failed to fetch|networkerror/i.test(rawMsg)) {
+          showStatus(
+            currentLang === 'hu'
+              ? 'Nem érhető el a feltöltési végpont (Failed to fetch): frissítsd a velt-auth Cloudflare Worker kódját (Authorization CORS + /templates) és kösd be a TEMPLATES_KV-t!'
+              : 'Upload endpoint unreachable (Failed to fetch): update your velt-auth Cloudflare Worker code (Authorization CORS + /templates) and bind TEMPLATES_KV.',
+            'err'
+          );
+          checkWorkerHealth();
+        } else {
+          showStatus(rawMsg || 'Hiba történt a feltöltés során.', 'err');
+        }
       } finally {
         btn.disabled = false;
       }
@@ -853,49 +1661,117 @@
       } catch {}
     }
 
+    /* ================= RENDER COMMUNITY FEED ================= */
+    function buildPreviewHtml(tpl) {
+      const parts = [];
+      if ((tpl.apps || []).length) {
+        parts.push(`<div class="tpl-preview-grp"><strong>Apps (${tpl.apps.length})</strong><div>${tpl.apps.map((a) => `<code>${escapeHtml(a)}</code>`).join('')}</div></div>`);
+      }
+      const twKeys = tpl.tweaks ? Object.entries(tpl.tweaks).filter(([, v]) => v).map(([k]) => k) : [];
+      if (twKeys.length) {
+        parts.push(`<div class="tpl-preview-grp"><strong>Tweaks</strong><div>${twKeys.map((k) => `<code>${escapeHtml(k)}</code>`).join('')}</div></div>`);
+      }
+      if ((tpl.bloatware || []).length) {
+        parts.push(`<div class="tpl-preview-grp"><strong>Bloatware</strong><div>${tpl.bloatware.map((b) => `<code>${escapeHtml(b)}</code>`).join('')}</div></div>`);
+      }
+      const sysAll = [...(tpl.systemActions || []), ...(tpl.dns ? [`DNS: ${tpl.dns}`] : [])];
+      if (sysAll.length) {
+        parts.push(`<div class="tpl-preview-grp"><strong>System &amp; DNS</strong><div>${sysAll.map((s) => `<code>${escapeHtml(s)}</code>`).join('')}</div></div>`);
+      }
+      if ((tpl.commands || []).length) {
+        parts.push(`<div class="tpl-preview-grp"><strong>Commands (${tpl.commands.length})</strong><div>${tpl.commands.map((c) => `<code>[${escapeHtml(c.shell || 'ps')}] ${escapeHtml(c.cmd)}</code>`).join('')}</div></div>`);
+      }
+      return parts.join('') || '<div>-</div>';
+    }
+
     function renderCommunityFeed() {
       const box = document.getElementById('comm-list');
       const q = (document.getElementById('feed-search').value || '').trim().toLowerCase();
       box.innerHTML = '';
 
-      const filtered = communityTemplates.filter((item) => {
-        if (!q) return true;
-        return `${item.name} ${item.description || ''} @${item.author}`.toLowerCase().includes(q);
+      const combined = [
+        ...communityTemplates,
+        ...BUILTIN_FEED.map((b) => ({
+          ...b,
+          name: currentLang === 'hu' ? b.nameHu : b.nameEn,
+          description: currentLang === 'hu' ? b.descHu : b.descEn
+        }))
+      ];
+
+      document.getElementById('browse-count').textContent = String(combined.length);
+
+      const filtered = combined.filter((item) => {
+        const c = countTemplateItems(item);
+        if (activeFeedFilter === 'apps' && c.appsN === 0) return false;
+        if (activeFeedFilter === 'tweaks' && c.tweaksN === 0) return false;
+        if (activeFeedFilter === 'system' && (c.bloatN + c.sysN) === 0) return false;
+        if (activeFeedFilter === 'commands' && c.cmdsN === 0) return false;
+        if (activeFeedFilter === 'mine') {
+          if (!ghUser || !item.author || item.author.toLowerCase() !== ghUser.login.toLowerCase()) return false;
+        }
+        if (q) {
+          const hay = `${item.name} ${item.description || ''} @${item.author} ${(item.apps || []).join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
       });
 
       if (!filtered.length) {
-        box.innerHTML = `<div style="font-size:12.5px; color:var(--text-3);">${escapeHtml(t('feed_empty'))}</div>`;
+        box.innerHTML = `<div style="font-size:13px; color:var(--text-3);">${escapeHtml(t('feed_empty'))}</div>`;
         return;
       }
 
       filtered.forEach((tpl) => {
+        const c = countTemplateItems(tpl);
+        const isOwner = !tpl.builtin && ghUser && ghUser.login && tpl.author && ghUser.login.toLowerCase() === tpl.author.toLowerCase();
         const card = document.createElement('div');
-        card.className = 'comm-card';
-        const tweaksOn = tpl.tweaks ? Object.entries(tpl.tweaks).filter(([, v]) => v).map(([k]) => k) : [];
-        const isOwner = ghUser && ghUser.login && tpl.author && ghUser.login.toLowerCase() === tpl.author.toLowerCase();
+        card.className = 'tpl-card';
+
+        const badges = [];
+        if (c.appsN) badges.push(`<span class="stat-pill apps">${c.appsN} app</span>`);
+        if (c.tweaksN) badges.push(`<span class="stat-pill tweaks">${c.tweaksN} tweak</span>`);
+        if (c.bloatN) badges.push(`<span class="stat-pill sys">${c.bloatN} debloat</span>`);
+        if (c.sysN) badges.push(`<span class="stat-pill sys">${c.sysN} system${tpl.dns ? ' / DNS' : ''}</span>`);
+        if (c.cmdsN) badges.push(`<span class="stat-pill cmds">${c.cmdsN} cmd</span>`);
+
+        const authorHtml = tpl.builtin
+          ? `<span class="author-badge"><img src="../assets/icon.png" alt="" /><span>Velt Official</span></span>`
+          : `<a class="author-badge" href="https://github.com/${encodeURIComponent(tpl.author || '')}" target="_blank" rel="noopener"><img src="${escapeHtml(tpl.avatar || `https://github.com/${tpl.author}.png`)}" alt="" /><span>@${escapeHtml(tpl.author || 'unknown')}</span></a>`;
 
         card.innerHTML = `
-          <div class="comm-top">
-            <span class="comm-title">${escapeHtml(tpl.name)}</span>
-            <a class="author-badge" href="https://github.com/${encodeURIComponent(tpl.author || '')}" target="_blank" rel="noopener">
-              <img src="${escapeHtml(tpl.avatar || `https://github.com/${tpl.author}.png`)}" alt="" />
-              <span>@${escapeHtml(tpl.author || 'unknown')}</span>
-            </a>
+          <div class="tpl-card-head">
+            <div>
+              <div class="tpl-card-title">${escapeHtml(tpl.name)}</div>
+              ${tpl.description ? `<div class="tpl-card-desc">${escapeHtml(tpl.description)}</div>` : ''}
+            </div>
+            ${authorHtml}
           </div>
-          ${tpl.description ? `<div class="comm-desc">${escapeHtml(tpl.description)}</div>` : ''}
-          <div class="comm-tags">
-            <span class="tag-pill">${(tpl.apps || []).length} apps</span>
-            ${tweaksOn.map((tw) => `<span class="tag-pill">${escapeHtml(tw)}</span>`).join('')}
-          </div>
-          <div class="comm-actions">
-            <button type="button" class="btn btn-primary btn-sm" data-dl-json>${escapeHtml(t('btn_dl_json'))}</button>
-            <button type="button" class="btn btn-sm" data-dl-yaml>${escapeHtml(t('btn_dl_yaml'))}</button>
-            ${isOwner ? `<button type="button" class="btn btn-danger btn-sm" data-del>${escapeHtml(t('btn_delete'))}</button>` : ''}
+          <div class="stat-pills">${badges.join('')}</div>
+          <div class="tpl-preview">${buildPreviewHtml(tpl)}</div>
+          <div class="tpl-card-foot">
+            <div class="tpl-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-dl-json>JSON</button>
+              <button type="button" class="btn btn-sm" data-dl-yaml>YAML</button>
+              <button type="button" class="btn btn-sm" data-dl-ps1>PS1</button>
+            </div>
+            <div class="tpl-actions">
+              <button type="button" class="btn btn-sm" data-preview>${escapeHtml(t('btn_preview'))}</button>
+              <button type="button" class="btn btn-sm" data-clone>${escapeHtml(t('btn_clone'))}</button>
+              ${isOwner ? `<button type="button" class="btn btn-danger btn-sm" data-del>${escapeHtml(t('btn_delete'))}</button>` : ''}
+            </div>
           </div>
         `;
 
         card.querySelector('[data-dl-json]').onclick = () => exportJson(tpl);
         card.querySelector('[data-dl-yaml]').onclick = () => exportYaml(tpl);
+        card.querySelector('[data-dl-ps1]').onclick = () => exportPs1(tpl);
+        card.querySelector('[data-preview]').onclick = () => {
+          card.querySelector('.tpl-preview').classList.toggle('open');
+        };
+        card.querySelector('[data-clone]').onclick = () => {
+          loadTemplateIntoBuilder(tpl);
+          switchMode('create');
+        };
         if (isOwner) {
           card.querySelector('[data-del]').onclick = () => deleteTemplate(tpl.id);
         }
@@ -905,7 +1781,7 @@
 
     async function loadCommunityFeed() {
       const box = document.getElementById('comm-list');
-      box.innerHTML = `<div style="font-size:12.5px; color:var(--text-3);">${escapeHtml(t('feed_loading'))}</div>`;
+      box.innerHTML = `<div style="font-size:13px; color:var(--text-3);">${escapeHtml(t('feed_loading'))}</div>`;
       try {
         const res = await fetch(`${OAUTH_CONFIG.workerBase}/templates`);
         if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -917,7 +1793,88 @@
       renderCommunityFeed();
     }
 
-    // Load from local JSON file into builder
+    /* ================= NAVIGATION & EVENTS ================= */
+    function switchMode(mode) {
+      activeMode = mode === 'create' ? 'create' : 'browse';
+      document.getElementById('mode-browse').classList.toggle('active', activeMode === 'browse');
+      document.getElementById('mode-create').classList.toggle('active', activeMode === 'create');
+      document.getElementById('view-browse').classList.toggle('active', activeMode === 'browse');
+      document.getElementById('view-create').classList.toggle('active', activeMode === 'create');
+    }
+
+    function switchBuilderStep(step) {
+      document.querySelectorAll('#builder-step-tabs .step-tab').forEach((b) => {
+        b.classList.toggle('active', b.dataset.step === step);
+      });
+      document.querySelectorAll('.step-pane').forEach((p) => {
+        p.classList.toggle('active', p.id === `pane-${step}`);
+      });
+    }
+
+    document.getElementById('mode-browse').onclick = () => switchMode('browse');
+    document.getElementById('mode-create').onclick = () => switchMode('create');
+    document.querySelectorAll('#builder-step-tabs .step-tab').forEach((b) => {
+      b.onclick = () => switchBuilderStep(b.dataset.step);
+    });
+
+    document.querySelectorAll('#feed-filters .filter-pill').forEach((p) => {
+      p.onclick = () => {
+        activeFeedFilter = p.dataset.flt;
+        document.querySelectorAll('#feed-filters .filter-pill').forEach((x) => x.classList.toggle('active', x === p));
+        renderCommunityFeed();
+      };
+    });
+
+    document.querySelectorAll('#app-cat-pills .filter-pill').forEach((p) => {
+      p.onclick = () => {
+        activeAppCat = p.dataset.cat;
+        document.querySelectorAll('#app-cat-pills .filter-pill').forEach((x) => x.classList.toggle('active', x === p));
+        renderAppGrid();
+      };
+    });
+
+    document.querySelectorAll('#quick-starters .filter-pill').forEach((p) => {
+      p.onclick = () => {
+        const st = STARTERS[p.dataset.starter];
+        if (!st) return;
+        loadTemplateIntoBuilder({
+          ...st,
+          name: currentLang === 'hu' ? st.nameHu : st.nameEn,
+          description: currentLang === 'hu' ? st.descHu : st.descEn
+        });
+      };
+    });
+
+    document.getElementById('btn-reset-builder').onclick = () => loadTemplateIntoBuilder(STARTERS.empty);
+    document.getElementById('app-filter-input').oninput = renderAppGrid;
+
+    document.getElementById('btn-add-custom-app').onclick = () => {
+      const inp = document.getElementById('custom-winget-input');
+      const id = inp.value.trim();
+      if (!/^[A-Za-z0-9._+-]{2,120}$/.test(id)) return;
+      customAppIds.add(id);
+      inp.value = '';
+      renderCustomAppChips();
+      updateSummary();
+    };
+
+    document.getElementById('btn-add-cmd').onclick = () => {
+      const inp = document.getElementById('cmd-text-input');
+      const cmd = inp.value.trim();
+      const shell = document.getElementById('cmd-shell-type').value === 'cmd' ? 'cmd' : 'powershell';
+      if (!cmd) return;
+      customCommands.push({ shell, cmd });
+      inp.value = '';
+      renderCmdList();
+      updateSummary();
+    };
+
+    document.querySelectorAll('[data-tweak], [data-bloat], [data-sys]').forEach((cb) => {
+      cb.addEventListener('change', updateSummary);
+    });
+    document.getElementById('tpl-dns-select').addEventListener('change', updateSummary);
+
+    // Import existing JSON into builder
     document.getElementById('tpl-file-import').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
@@ -929,46 +1886,50 @@
           if (Array.isArray(parsed.Sources)) {
             parsed.Sources.forEach((s) => (s.Packages || []).forEach((p) => { if (p.PackageIdentifier) apps.push(p.PackageIdentifier); }));
           }
-          if (apps.length) selectedApps = new Set(apps);
           const meta = parsed.VeltMetadata || {};
-          if (meta.templateName) document.getElementById('tpl-name').value = meta.templateName;
-          if (meta.tweaks) {
-            document.getElementById('tw-power').checked = Boolean(meta.tweaks.power);
-            document.getElementById('tw-sticky').checked = Boolean(meta.tweaks.sticky);
-            document.getElementById('tw-ads').checked = Boolean(meta.tweaks.ads);
-            document.getElementById('tw-tele').checked = Boolean(meta.tweaks.tele);
-            document.getElementById('tw-devmode').checked = Boolean(meta.tweaks.devmode);
-          }
-          renderAppGrid();
+          loadTemplateIntoBuilder({
+            name: meta.templateName || file.name.replace(/\.json$/i, ''),
+            description: meta.description || '',
+            apps,
+            tweaks: meta.tweaks || {},
+            bloatware: meta.bloatware || [],
+            systemActions: meta.systemActions || [],
+            dns: meta.dns || '',
+            commands: meta.commands || []
+          });
         } catch {}
       };
       reader.readAsText(file);
     });
 
     function applyLanguage(lang) {
-      currentLang = I18N[lang] ? lang : 'en';
+      currentLang = I18N[lang] ? lang : 'hu';
       localStorage.setItem('velt_web_lang', currentLang);
       document.documentElement.lang = currentLang;
       document.getElementById('lang-en').classList.toggle('active', currentLang === 'en');
       document.getElementById('lang-hu').classList.toggle('active', currentLang === 'hu');
       document.querySelectorAll('[data-i18n]').forEach((el) => {
-        el.textContent = t(el.getAttribute('data-i18n'));
+        const k = el.getAttribute('data-i18n');
+        if (k) el.textContent = t(k);
       });
       renderAppGrid();
+      renderCmdList();
       renderAuthUI();
       renderCommunityFeed();
+      updateSummary();
     }
 
     document.getElementById('lang-en').onclick = () => applyLanguage('en');
     document.getElementById('lang-hu').onclick = () => applyLanguage('hu');
     document.getElementById('btn-gh-login').onclick = startOAuth;
     document.getElementById('btn-gh-logout').onclick = signOut;
-    document.getElementById('btn-refresh-feed').onclick = loadCommunityFeed;
+    document.getElementById('btn-refresh-feed').onclick = () => { checkWorkerHealth(); loadCommunityFeed(); };
     document.getElementById('feed-search').oninput = renderCommunityFeed;
     document.getElementById('foot-year').textContent = String(new Date().getFullYear());
 
     handleOAuthCallback().finally(() => {
       applyLanguage(currentLang);
+      checkWorkerHealth();
       loadCommunityFeed();
     });
   </script>
