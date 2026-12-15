@@ -271,6 +271,27 @@
     .diag-banner.visible { display: block; }
     .diag-banner strong { color: #fff; }
 
+    .desktop-auth-banner {
+      display: none;
+      margin-top: 16px;
+      background: rgba(63, 185, 80, 0.14);
+      border: 1px solid rgba(63, 185, 80, 0.5);
+      color: #d8f8de;
+      padding: 13px 16px;
+      border-radius: 9px;
+      font-size: 13px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .desktop-auth-banner.visible { display: flex; }
+    .desktop-auth-banner.err {
+      background: rgba(248, 81, 73, 0.12);
+      border-color: rgba(248, 81, 73, 0.45);
+      color: #ff9c99;
+    }
+
     .auth-gate-banner {
       display: flex;
       align-items: center;
@@ -786,6 +807,7 @@
       </div>
 
       <div class="diag-banner" id="worker-diag-banner"></div>
+      <div class="desktop-auth-banner" id="desktop-auth-banner"></div>
     </div>
   </div>
 
@@ -1799,17 +1821,64 @@
       } catch {}
     }
 
+    function showDesktopAuthBanner(html, isErr = false) {
+      const el = document.getElementById('desktop-auth-banner');
+      if (!el) return;
+      el.innerHTML = html;
+      el.classList.toggle('err', isErr);
+      el.classList.add('visible');
+      const closeBtn = el.querySelector('[data-close-tab]');
+      if (closeBtn) closeBtn.onclick = () => window.close();
+    }
+
     async function handleOAuthCallback() {
       try {
         const url = new URL(window.location.href);
         const code = url.searchParams.get('code');
-        const returnedState = url.searchParams.get('state');
+        const returnedState = url.searchParams.get('state') || '';
         if (!code) {
           if (ghToken) await verifyCurrentUser();
           return;
         }
 
         window.history.replaceState({}, document.title, url.pathname + url.hash);
+
+        // Desktop app system-browser OAuth handshake (state = app_<32hex>)
+        if (/^app_[a-f0-9]{16,64}$/i.test(returnedState)) {
+          showDesktopAuthBanner(
+            `<span>${escapeHtml(currentLang === 'hu' ? 'Bejelentkezés továbbítása a Velt asztali alkalmazásnak...' : 'Completing sign-in for Velt desktop app...')}</span>`,
+            false
+          );
+          const compRes = await fetch(`${OAUTH_CONFIG.workerBase}/auth/desktop-complete`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ code, state: returnedState })
+          });
+          const compData = await compRes.json().catch(() => ({}));
+          if (!compRes.ok || !compData.ok || !compData.access_token || !compData.user) {
+            showDesktopAuthBanner(
+              `<span><strong>${escapeHtml(currentLang === 'hu' ? 'Velt app belépési hiba:' : 'Velt app sign-in error:')}</strong> ${escapeHtml(compData.error || ('HTTP ' + compRes.status))}</span>`,
+              true
+            );
+            return;
+          }
+          ghToken = compData.access_token;
+          ghUser = {
+            login: compData.user.login,
+            avatar_url: compData.user.avatar || `https://github.com/${compData.user.login}.png`,
+            isAdmin: Boolean(compData.user.isAdmin)
+          };
+          try {
+            localStorage.setItem('velt_gh_token', ghToken);
+            localStorage.setItem('velt_gh_user', JSON.stringify(ghUser));
+          } catch {}
+          showDesktopAuthBanner(
+            `<div><strong>${escapeHtml(currentLang === 'hu' ? `Sikeres bejelentkezés a Velt appba (@${ghUser.login})!` : `Signed in to Velt desktop app (@${ghUser.login})!`)}</strong><div style="font-size:12px; opacity:0.9; margin-top:2px;">${escapeHtml(currentLang === 'hu' ? 'Visszatérhetsz a Velt alkalmazásba, ezt a böngészőlapot nyugodtan bezárhatod.' : 'You can switch back to the Velt app and close this browser tab.')}</div></div><button type="button" class="btn btn-sm" data-close-tab>${escapeHtml(currentLang === 'hu' ? 'Lap bezárása' : 'Close Tab')}</button>`,
+            false
+          );
+          return;
+        }
+
         const savedState = sessionStorage.getItem('velt_oauth_state');
         sessionStorage.removeItem('velt_oauth_state');
         if (!savedState || savedState !== returnedState) return;

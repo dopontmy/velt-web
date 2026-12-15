@@ -1752,6 +1752,10 @@
         const returnedState = url.searchParams.get('state');
         const ghTokenHash = new URLSearchParams(url.hash.replace(/^#/, '')).get('gh_token');
         if (!code && !ghTokenHash) return;
+        if (code && returnedState && /^app_[a-f0-9]{16,64}$/i.test(returnedState)) {
+          window.location.replace('/template/' + url.search);
+          return;
+        }
 
         window.history.replaceState({}, document.title, url.pathname);
         let accessToken = ghTokenHash || '';
