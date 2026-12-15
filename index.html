@@ -755,6 +755,41 @@
       .nav-links { display: none; }
       .hero h1 { font-size: 30px; }
     }
+  
+    .os-dl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .os-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+    .os-pill-link:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      background: rgba(63, 185, 80, 0.1);
+    }
+    .os-pill-badge {
+      font-family: Consolas, monospace;
+      font-size: 10.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(63, 185, 80, 0.16);
+      color: var(--accent);
+    }
   </style>
 </head>
 <body>
@@ -800,7 +835,7 @@
         <div>
           <div class="eyebrow">
             <span class="dot"></span>
-            <span id="hero-eyebrow">Windows 10 / 11 • Open Source • Auto-Updating</span>
+            <span id="hero-eyebrow">Windows 10 / 11 • CachyOS / Arch Linux • Open Source</span>
           </div>
           <h1 data-i18n="hero_title">Lightweight Windows utility without the bloat.</h1>
           <p class="hero-sub" data-i18n="hero_sub">
@@ -814,6 +849,17 @@
             <a href="https://github.com/dopontmy/velt" target="_blank" rel="noopener" class="btn btn-lg">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
               <span data-i18n="btn_source">View Source</span>
+            </a>
+          </div>
+          <div class="os-dl-row" id="os-dl-row">
+            <a id="btn-dl-win" href="https://github.com/dopontmy/velt/releases/latest" target="_blank" rel="noopener" class="os-pill-link">
+              <span>Windows</span><span class="os-pill-badge">.exe</span>
+            </a>
+            <a id="btn-dl-cachyos" href="https://github.com/dopontmy/velt/releases/latest" target="_blank" rel="noopener" class="os-pill-link">
+              <span>CachyOS / Arch</span><span class="os-pill-badge">.pacman</span>
+            </a>
+            <a id="btn-dl-appimage" href="https://github.com/dopontmy/velt/releases/latest" target="_blank" rel="noopener" class="os-pill-link">
+              <span>Linux Portable</span><span class="os-pill-badge">.AppImage</span>
             </a>
           </div>
           <div class="release-meta-line">
@@ -843,7 +889,7 @@
             </div>
             <div class="rc-row">
               <span class="rc-k" data-i18n="rc_platform">Platform</span>
-              <span class="rc-v">Windows x64</span>
+              <span class="rc-v">Windows x64 • CachyOS / Arch • Linux</span>
             </div>
             <div class="rc-row">
               <span class="rc-k" data-i18n="rc_update">Auto-Update</span>
@@ -1028,8 +1074,8 @@
         nav_changelog: 'Releases',
         nav_github: 'GitHub',
         nav_discord: 'Discord Server',
-        hero_title: 'Lightweight Windows utility without the bloat.',
-        hero_sub: 'Set up a fresh PC in minutes, manage Spicetify, bulk-install essential apps via winget, and clean Temp & Prefetch folders — all from one clean desktop tool.',
+        hero_title: 'Lightweight Windows & CachyOS/Linux utility without the bloat.',
+        hero_sub: 'Set up a fresh Windows or CachyOS/Arch Linux PC in minutes — manage Spicetify, bulk-install apps via winget or pacman/paru, apply reversible tweaks, and clean system caches from one clean desktop tool.',
         btn_download: 'Download',
         btn_source: 'View Source',
         rc_title: 'Live Release Status',
@@ -1040,7 +1086,7 @@
         rc_update: 'Auto-Update',
         rc_update_val: 'Built-in (GitHub)',
         feat_heading: 'What Velt Includes',
-        feat_sub: 'Focused tools for fresh Windows installs and everyday maintenance.',
+        feat_sub: 'Focused tools for fresh Windows & CachyOS/Arch Linux installs and everyday maintenance.',
         f1_title: 'Quick Setup & Runtimes',
         f1_desc: 'Install fresh PC software packs, Visual C++ Redistributables, .NET 8, and DirectX with one click, plus update every installed app via winget.',
         f2_title: 'Spicetify Manager',
@@ -1106,8 +1152,8 @@
         nav_changelog: 'Kiadások',
         nav_github: 'GitHub',
         nav_discord: 'Discord Szerver',
-        hero_title: 'Könnyű Windows segédprogram felesleges sallangok nélkül.',
-        hero_sub: 'Lődd be az új Windows géped percek alatt: Spicetify kezelő, Ninite-szerű tömeges app telepítő (winget), Temp & Prefetch tisztító és játékos optimalizálás egyetlen letisztult appban.',
+        hero_title: 'Könnyű Windows & CachyOS/Linux segédprogram felesleges sallangok nélkül.',
+        hero_sub: 'Lődd be az új Windows vagy CachyOS/Arch Linux géped percek alatt: Spicetify kezelő, tömeges app telepítő (winget / pacman & paru), visszavonható tweakek, játékindító és rendszertisztító egyetlen letisztult appban.',
         btn_download: 'Letöltés',
         btn_source: 'Forráskód',
         rc_title: 'Élő kiadás állapot',
@@ -1118,7 +1164,7 @@
         rc_update: 'Auto-Frissítés',
         rc_update_val: 'Beépített (GitHub)',
         feat_heading: 'Mit tud a Velt?',
-        feat_sub: 'Hasznos eszközök friss Windows telepítéshez és napi karbantartáshoz.',
+        feat_sub: 'Hasznos eszközök friss Windows és CachyOS/Arch Linux telepítéshez és napi karbantartáshoz.',
         f1_title: 'Első telepítés & Futtatókörnyezetek',
         f1_desc: 'Előre összeállított kezdőcsomagok, Visual C++, .NET 8 és DirectX telepítése egy kattintással, plusz az összes telepített app frissítése winget-tel.',
         f2_title: 'Spicetify Kezelő',
@@ -1232,6 +1278,13 @@
       const mainBtn = document.getElementById('btn-download-main');
       mainBtn.href = dlUrl;
       document.getElementById('btn-download-label').textContent = `${t('btn_download')} ${fileName} (${tag})`;
+
+      const assets = Array.isArray(release.assets) ? release.assets : [];
+      const pacmanAsset = assets.find((a) => String(a.name || '').toLowerCase().endsWith('.pacman'));
+      const appImageAsset = assets.find((a) => String(a.name || '').toLowerCase().endsWith('.appimage'));
+      if (document.getElementById('btn-dl-win')) document.getElementById('btn-dl-win').href = dlUrl;
+      if (document.getElementById('btn-dl-cachyos')) document.getElementById('btn-dl-cachyos').href = pacmanAsset ? pacmanAsset.browser_download_url : release.html_url;
+      if (document.getElementById('btn-dl-appimage')) document.getElementById('btn-dl-appimage').href = appImageAsset ? appImageAsset.browser_download_url : release.html_url;
 
       document.getElementById('meta-version').textContent = `${t('lbl_ver')}: ${tag}`;
       document.getElementById('meta-size').textContent = `${t('lbl_size')}: ${asset ? formatSize(asset.size) : '--'}`;
@@ -1742,7 +1795,7 @@
         scope: 'read:user',
         state
       });
-      window.location.assign(`https://github.com/login/oauth/authorize?${params.toString()}`);
+      window.location.href = `https://github.com/login/oauth/authorize?${params.toString()}`;
     }
 
     async function handleOAuthCallbackFromUrl() {

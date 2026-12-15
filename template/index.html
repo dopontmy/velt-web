@@ -1770,7 +1770,7 @@
         scope: 'read:user',
         state
       });
-      window.location.assign(`https://github.com/login/oauth/authorize?${params.toString()}`);
+      window.location.href = `https://github.com/login/oauth/authorize?${params.toString()}`;
     }
 
     async function verifyCurrentUser() {
