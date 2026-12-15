@@ -24,6 +24,7 @@
       --green-soft: rgba(63, 185, 80, 0.12);
       --blue: #58a6ff;
       --amber: #e3b341;
+      --gold-soft: rgba(227, 179, 65, 0.16);
       --red: #f85149;
       --radius: 10px;
     }
@@ -46,6 +47,7 @@
     }
 
     a { color: inherit; text-decoration: none; }
+    .hidden { display: none !important; }
 
     .container {
       width: 100%;
@@ -88,6 +90,16 @@
       border: 1px solid rgba(63, 185, 80, 0.3);
       padding: 2px 8px;
       border-radius: 5px;
+    }
+    .pill-admin {
+      font-size: 10px;
+      font-family: Consolas, monospace;
+      font-weight: 700;
+      color: #f0c056;
+      background: var(--gold-soft);
+      border: 1px solid rgba(227, 179, 65, 0.55);
+      padding: 1px 6px;
+      border-radius: 4px;
     }
 
     .nav-links {
@@ -157,6 +169,12 @@
       border-color: rgba(63, 185, 80, 0.45);
     }
     .btn-green:hover:not(:disabled) { background: rgba(63, 185, 80, 0.22); border-color: var(--green); }
+    .btn-gold {
+      background: var(--gold-soft);
+      color: #f0c056;
+      border-color: rgba(227, 179, 65, 0.55);
+    }
+    .btn-gold:hover:not(:disabled) { background: rgba(227, 179, 65, 0.28); border-color: var(--amber); color: #ffffff; }
     .btn-sm { padding: 5px 10px; font-size: 11.5px; }
     .btn-danger { color: var(--red); border-color: rgba(248, 81, 73, 0.35); background: rgba(248, 81, 73, 0.07); }
     .btn-danger:hover:not(:disabled) { background: rgba(248, 81, 73, 0.16); border-color: var(--red); }
@@ -197,6 +215,7 @@
       padding: 4px;
       border-radius: 9px;
       gap: 4px;
+      flex-wrap: wrap;
     }
     .mode-tab {
       border: none;
@@ -218,6 +237,17 @@
       color: var(--accent-text);
       font-weight: 700;
     }
+    .mode-tab.admin-tab {
+      color: #f0c056;
+    }
+    .mode-tab.admin-tab:hover {
+      background: rgba(227, 179, 65, 0.12);
+      color: #ffd77a;
+    }
+    .mode-tab.admin-tab.active {
+      background: var(--amber);
+      color: #0d1015;
+    }
     .mode-badge {
       font-size: 10.5px;
       font-family: Consolas, monospace;
@@ -226,7 +256,7 @@
       background: rgba(128, 128, 128, 0.22);
     }
 
-    /* HEALTH / DIAGNOSTIC BANNER */
+    /* HEALTH / DIAGNOSTIC & AUTH GATE BANNERS */
     .diag-banner {
       display: none;
       margin-top: 16px;
@@ -240,6 +270,49 @@
     }
     .diag-banner.visible { display: block; }
     .diag-banner strong { color: #fff; }
+
+    .auth-gate-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: rgba(63, 185, 80, 0.08);
+      border: 1px dashed rgba(63, 185, 80, 0.45);
+      border-radius: 9px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+    .auth-gate-banner strong { font-size: 13.5px; color: var(--text); }
+    .auth-gate-banner p { font-size: 12px; color: var(--text-2); margin-top: 2px; }
+
+    .auth-gate-card {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 32px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .cloud-edit-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--gold-soft);
+      border: 1px solid rgba(227, 179, 65, 0.55);
+      color: #f0c056;
+      border-radius: 8px;
+      padding: 9px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
 
     /* VIEWS */
     .view-section { display: none; padding: 26px 0 56px; }
@@ -338,6 +411,12 @@
       padding: 3px 9px 3px 4px;
       border-radius: 999px;
       flex-shrink: 0;
+    }
+    .author-badge.official {
+      border-color: rgba(63, 185, 80, 0.45);
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 700;
     }
     .author-badge img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; }
 
@@ -539,6 +618,41 @@
       flex-shrink: 0;
     }
 
+    /* ADMIN VIEW */
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .stat-card-lbl {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-3);
+      font-weight: 700;
+    }
+    .stat-card-val {
+      font-size: 22px;
+      font-weight: 700;
+      margin-top: 4px;
+      font-family: Consolas, monospace;
+    }
+    .admin-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
     /* STICKY SUMMARY CARD */
     .summary-card {
       position: sticky;
@@ -606,6 +720,7 @@
     @media (max-width: 900px) {
       .feed-grid { grid-template-columns: 1fr; }
       .builder-grid { grid-template-columns: 1fr; }
+      .admin-stats { grid-template-columns: 1fr; }
       .summary-card { position: static; }
       .step-tabs { grid-template-columns: repeat(2, 1fr); }
       .app-grid, .check-grid { grid-template-columns: 1fr; }
@@ -625,6 +740,7 @@
       <nav class="nav-links">
         <a href="/" data-i18n="nav_home">Főoldal</a>
         <a href="/template/" class="active" data-i18n="nav_templates">Sablon Stúdió</a>
+        <a href="https://dc.velt.hu" target="_blank" rel="noopener">Discord</a>
         <a href="https://github.com/dopontmy/velt" target="_blank" rel="noopener">GitHub</a>
       </nav>
 
@@ -637,9 +753,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
           <span data-i18n="btn_signin">Belépés GitHubbal</span>
         </button>
-        <div class="user-chip" id="nav-user-chip" style="display:none;">
+        <div class="user-chip hidden" id="nav-user-chip">
           <img id="nav-user-avatar" src="" alt="" />
           <span id="nav-user-name">@user</span>
+          <span class="pill-admin hidden" id="nav-admin-pill">ADMIN</span>
           <button type="button" id="btn-gh-logout" style="background:none;border:none;color:var(--text-3);cursor:pointer;font-size:11px;margin-left:2px;" title="Kijelentkezés">✕</button>
         </div>
       </div>
@@ -662,6 +779,9 @@
           <button type="button" class="mode-tab" id="mode-create">
             <span data-i18n="tab_create">+ Sablonkészítő</span>
           </button>
+          <button type="button" class="mode-tab admin-tab hidden" id="mode-admin">
+            <span data-i18n="tab_admin">Admin Panel</span>
+          </button>
         </div>
       </div>
 
@@ -669,12 +789,22 @@
     </div>
   </div>
 
-  <!-- VIEW 1: COMMUNITY BROWSE -->
+  <!-- VIEW 1: COMMUNITY & OFFICIAL BROWSE -->
   <section class="view-section active" id="view-browse">
     <div class="container">
+      <div class="auth-gate-banner hidden" id="browse-auth-gate">
+        <div>
+          <strong data-i18n="auth_gate_title">Jelentkezz be GitHubbal a közösségi sablonok eléréséhez</strong>
+          <p data-i18n="auth_gate_desc">Bejelentkezés után láthatod és letöltheted a közösségi sablonokat, feltöltheted a sajátjaidat, és módosíthatod a meglévő feltöltéseidet.</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-gate-login" data-i18n="btn_signin">Belépés GitHubbal</button>
+      </div>
+
       <div class="toolbar">
         <div class="filter-pills" id="feed-filters">
           <button type="button" class="filter-pill active" data-flt="all" data-i18n="flt_all">Összes</button>
+          <button type="button" class="filter-pill" data-flt="community" data-i18n="flt_comm">Közösségi</button>
+          <button type="button" class="filter-pill" data-flt="official" data-i18n="flt_official">Velt Official</button>
           <button type="button" class="filter-pill" data-flt="apps" data-i18n="flt_apps">Appok</button>
           <button type="button" class="filter-pill" data-flt="tweaks" data-i18n="flt_tweaks">Tweakek</button>
           <button type="button" class="filter-pill" data-flt="system" data-i18n="flt_sys">Rendszer / Bloatware</button>
@@ -689,7 +819,7 @@
       </div>
 
       <div class="feed-grid" id="comm-list">
-        <div style="font-size:13px; color:var(--text-3);" data-i18n="feed_loading">Közösségi sablonok betöltése...</div>
+        <div style="font-size:13px; color:var(--text-3);" data-i18n="feed_loading">Sablonok betöltése...</div>
       </div>
     </div>
   </section>
@@ -699,6 +829,11 @@
     <div class="container builder-grid">
       <!-- LEFT: STEP-BY-STEP BUILDER -->
       <div class="panel">
+        <div class="cloud-edit-banner hidden" id="cloud-edit-banner">
+          <span id="cloud-edit-label">Felhős sablon szerkesztése</span>
+          <button type="button" class="btn btn-sm" id="btn-cancel-cloud-edit" data-i18n="btn_cancel">Mégse</button>
+        </div>
+
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
           <strong style="font-size:15px;" data-i18n="builder_title">Saját Velt sablon összeállítása</strong>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -864,6 +999,54 @@
     </div>
   </section>
 
+  <!-- VIEW 3: ADMIN PANEL (REPO OWNER ONLY) -->
+  <section class="view-section" id="view-admin">
+    <div class="container">
+      <div class="admin-head">
+        <div>
+          <h2 style="font-size:20px; font-weight:700;" data-i18n="adm_title">Admin Panel — Sablonkezelő</h2>
+          <p style="font-size:13px; color:var(--text-2); margin-top:2px;" data-i18n="adm_subtitle">Kezeld a Velt Official sablonokat, illetve szerkeszd vagy töröld bármelyik közösségi sablont.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <span class="pill-green" id="adm-worker-pill">Worker: ...</span>
+          <button type="button" class="btn btn-gold btn-sm" id="btn-adm-new-official" data-i18n="adm_btn_new_official">+ Új Official sablon</button>
+          <button type="button" class="btn btn-sm" id="btn-adm-refresh" data-i18n="btn_refresh">Frissítés</button>
+        </div>
+      </div>
+
+      <div class="admin-stats">
+        <div class="stat-card">
+          <div class="stat-card-lbl" data-i18n="adm_stat_comm">Közösségi sablonok</div>
+          <div class="stat-card-val" id="adm-stat-comm">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-lbl" data-i18n="adm_stat_official">Velt Official sablonok</div>
+          <div class="stat-card-val" id="adm-stat-official">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-lbl" data-i18n="adm_stat_owner">Repó tulajdonos</div>
+          <div class="stat-card-val" id="adm-stat-owner">@--</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="toolbar" style="margin-bottom:0;">
+          <div class="mode-tabs">
+            <button type="button" class="mode-tab active" id="adm-subtab-community" data-i18n="adm_tab_community">Közösségi moderálás</button>
+            <button type="button" class="mode-tab" id="adm-subtab-official" data-i18n="adm_tab_official">Velt Official kezelő</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input type="text" class="input" id="adm-search" style="width:240px;" placeholder="Keresés címre vagy @készítőre..." />
+            <button type="button" class="btn btn-danger btn-sm hidden" id="btn-adm-reset-official" data-i18n="adm_btn_reset_official">Official visszaállítás alapra</button>
+          </div>
+        </div>
+
+        <div id="adm-status" class="status-msg"></div>
+        <div class="feed-grid" id="adm-list-grid"></div>
+      </div>
+    </div>
+  </section>
+
   <footer>
     <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
       <span>© <span id="foot-year">2026</span> Velt (velt.hu) — Built by dopontmy</span>
@@ -874,7 +1057,8 @@
   <script>
     const OAUTH_CONFIG = {
       clientId: 'Ov23liZcg4xHd2ENifWB',
-      workerBase: 'https://velt-auth.kelner-dominik09.workers.dev'
+      workerBase: 'https://velt-auth.kelner-dominik09.workers.dev',
+      defaultAdminLogin: 'dopontmy'
     };
 
     const TPL_APPS = [
@@ -959,10 +1143,11 @@
       }
     };
 
-    const BUILTIN_FEED = [
-      { id: 'builtin_essentials', author: 'velt', avatar: '../assets/icon.png', builtin: true, ...STARTERS.essentials, name: STARTERS.essentials.nameHu, description: STARTERS.essentials.descHu },
-      { id: 'builtin_gamer', author: 'velt', avatar: '../assets/icon.png', builtin: true, ...STARTERS.gamer, name: STARTERS.gamer.nameHu, description: STARTERS.gamer.descHu },
-      { id: 'builtin_debloat', author: 'velt', avatar: '../assets/icon.png', builtin: true, ...STARTERS.debloat, name: STARTERS.debloat.nameHu, description: STARTERS.debloat.descHu }
+    const FALLBACK_OFFICIAL = [
+      { id: 'official_essentials', author: 'Velt Official', official: true, ...STARTERS.essentials, name: STARTERS.essentials.nameEn, description: STARTERS.essentials.descEn },
+      { id: 'official_gamer', author: 'Velt Official', official: true, ...STARTERS.gamer, name: STARTERS.gamer.nameEn, description: STARTERS.gamer.descEn },
+      { id: 'official_debloat', author: 'Velt Official', official: true, ...STARTERS.debloat, name: STARTERS.debloat.nameEn, description: STARTERS.debloat.descEn },
+      { id: 'official_dev', author: 'Velt Official', official: true, ...STARTERS.dev, name: STARTERS.dev.nameEn, description: STARTERS.dev.descEn }
     ];
 
     const I18N = {
@@ -975,14 +1160,20 @@
         hero_sub: 'Állíts össze teljes Windows profilokat: választhatsz appokat, tweakeket, bloatware-eltávolítást, DNS-t, rendszerműveleteket vagy saját parancsokat — bármilyen kombinációban!',
         tab_browse: 'Közösségi sablonok',
         tab_create: '+ Sablonkészítő',
+        tab_admin: 'Admin Panel',
+        auth_gate_title: 'Jelentkezz be GitHubbal a közösségi sablonok eléréséhez',
+        auth_gate_desc: 'Bejelentkezés után láthatod és letöltheted a közösségi sablonokat, feltöltheted a sajátjaidat, és módosíthatod a meglévő feltöltéseidet.',
         flt_all: 'Összes',
+        flt_comm: 'Közösségi',
+        flt_official: 'Velt Official',
         flt_apps: 'Appok',
         flt_tweaks: 'Tweakek',
         flt_sys: 'Rendszer / Bloatware',
         flt_cmds: 'Parancsok',
         flt_mine: 'Sajátjaim',
         btn_refresh: 'Frissítés',
-        feed_loading: 'Közösségi sablonok betöltése...',
+        btn_cancel: 'Mégse',
+        feed_loading: 'Sablonok betöltése...',
         feed_empty: 'Nincs a szűrésnek megfelelő sablon.',
         builder_title: 'Saját Velt sablon összeállítása',
         btn_import_json: 'JSON betöltése',
@@ -1033,13 +1224,34 @@
         btn_private_ps1: 'PS1 szkript',
         opt_pub_hint: 'Megosztod másokkal is? A közösségi feltöltés teljesen opcionális:',
         btn_publish: 'Feltöltés a közösségnek',
+        btn_publish_official: 'Feltöltés Velt Officialként',
+        btn_save_cloud: 'Módosítások mentése felhőbe',
         lock_title: 'Jelentkezz be GitHubbal a sablonkészítéshez',
         lock_desc: 'Belépés után letöltheted saját sablonjaidat (JSON / YAML / PS1), és ha szeretnéd, a valódi GitHub neveddel meg is oszthatod őket.',
         disc_title: 'Független projekt & Átláthatóság',
         disc_body: 'A Velt (velt.hu) független nyílt forráskódú projekt, nem áll kapcsolatban a GitHubbal vagy a Microsofttal. A közösségi feltöltés teljesen opcionális; ha csak letöltöd a sablont, semmi nem kerül szerverre.',
         btn_preview: 'Tartalom',
-        btn_clone: 'Szerkesztés',
-        btn_delete: 'Törlés'
+        btn_edit: 'Szerkesztés',
+        btn_clone: 'Másolás szerkesztőbe',
+        btn_delete: 'Törlés',
+        adm_title: 'Admin Panel — Sablonkezelő',
+        adm_subtitle: 'Kezeld a Velt Official sablonokat, illetve szerkeszd vagy töröld bármelyik közösségi sablont.',
+        adm_btn_new_official: '+ Új Official sablon',
+        adm_stat_comm: 'Közösségi sablonok',
+        adm_stat_official: 'Velt Official sablonok',
+        adm_stat_owner: 'Repó tulajdonos',
+        adm_tab_community: 'Közösségi moderálás',
+        adm_tab_official: 'Velt Official kezelő',
+        adm_btn_reset_official: 'Official visszaállítás alapra',
+        adm_btn_promote: 'Másolás Officialba',
+        adm_promoted_ok: 'Sablon átmásolva a Velt Official listába!',
+        adm_reset_ok: 'A Velt Official sablonok visszaálltak az alapértelmezett 4 sablonra!',
+        adm_banner_new_official: 'Admin mód: Új Velt Official sablon létrehozása',
+        adm_banner_edit_official: 'Admin szerkesztés (Velt Official)',
+        adm_banner_edit_comm: 'Felhős szerkesztés (Közösségi)',
+        msg_updated_cloud: 'Felhős sablon sikeresen frissítve!',
+        msg_published_comm: 'Sablon sikeresen feltöltve a közösségi listába!',
+        msg_published_official: 'Velt Official sablon sikeresen létrehozva!'
       },
       en: {
         nav_home: 'Home',
@@ -1050,14 +1262,20 @@
         hero_sub: 'Build complete Windows profiles combining apps, tweaks, bloatware removal, DNS, system maintenance, or custom commands — in any combination!',
         tab_browse: 'Community Templates',
         tab_create: '+ Template Builder',
+        tab_admin: 'Admin Panel',
+        auth_gate_title: 'Sign in with GitHub to access Community Templates',
+        auth_gate_desc: 'Sign in to browse and download community templates, publish your own profiles, and edit your uploads.',
         flt_all: 'All',
+        flt_comm: 'Community',
+        flt_official: 'Velt Official',
         flt_apps: 'Apps',
         flt_tweaks: 'Tweaks',
         flt_sys: 'System / Debloat',
         flt_cmds: 'Commands',
         flt_mine: 'Mine',
         btn_refresh: 'Refresh',
-        feed_loading: 'Loading community templates...',
+        btn_cancel: 'Cancel',
+        feed_loading: 'Loading templates...',
         feed_empty: 'No templates match your filter.',
         builder_title: 'Build Your Custom Velt Template',
         btn_import_json: 'Load JSON',
@@ -1108,17 +1326,38 @@
         btn_private_ps1: 'PS1 Script',
         opt_pub_hint: 'Want to share it? Uploading to the community list is completely optional:',
         btn_publish: 'Publish to Community',
+        btn_publish_official: 'Publish as Velt Official',
+        btn_save_cloud: 'Save Changes to Cloud',
         lock_title: 'Sign in with GitHub to create templates',
         lock_desc: 'Sign in to download custom templates (JSON / YAML / PS1) and optionally publish them under your real GitHub handle.',
         disc_title: 'Independent Project & Transparency',
         disc_body: 'Velt (velt.hu) is an independent open-source project and is not affiliated with GitHub, Inc. or Microsoft. Community publishing is completely optional; downloading saves nothing to any server.',
         btn_preview: 'Inspect',
-        btn_clone: 'Edit Copy',
-        btn_delete: 'Delete'
+        btn_edit: 'Edit',
+        btn_clone: 'Clone to Editor',
+        btn_delete: 'Delete',
+        adm_title: 'Admin Panel — Template Management',
+        adm_subtitle: 'Manage Velt Official templates and moderate, edit, or delete any community template.',
+        adm_btn_new_official: '+ New Official Template',
+        adm_stat_comm: 'Community Templates',
+        adm_stat_official: 'Velt Official Templates',
+        adm_stat_owner: 'Repo Owner',
+        adm_tab_community: 'Community Moderation',
+        adm_tab_official: 'Velt Official Manager',
+        adm_btn_reset_official: 'Reset Official Defaults',
+        adm_btn_promote: 'Copy to Official',
+        adm_promoted_ok: 'Template copied to Velt Official!',
+        adm_reset_ok: 'Velt Official templates reset to the 4 built-in defaults!',
+        adm_banner_new_official: 'Admin Mode: Creating New Velt Official Template',
+        adm_banner_edit_official: 'Admin Edit (Velt Official)',
+        adm_banner_edit_comm: 'Cloud Edit (Community)',
+        msg_updated_cloud: 'Cloud template updated successfully!',
+        msg_published_comm: 'Template published to the community feed!',
+        msg_published_official: 'Velt Official template published!'
       }
     };
 
-    let currentLang = localStorage.getItem('velt_web_lang') || (navigator.language && navigator.language.toLowerCase().startsWith('hu') ? 'hu' : 'hu');
+    let currentLang = localStorage.getItem('velt_web_lang') || 'hu';
     if (!I18N[currentLang]) currentLang = 'hu';
 
     let ghToken = localStorage.getItem('velt_gh_token') || '';
@@ -1126,19 +1365,27 @@
     try { ghUser = JSON.parse(localStorage.getItem('velt_gh_user') || 'null'); } catch {}
     if (!ghToken) ghUser = null;
 
+    let adminLogin = OAUTH_CONFIG.defaultAdminLogin;
     let activeMode = 'browse';
     let activeFeedFilter = 'all';
     let activeAppCat = 'all';
+    let activeAdminSubtab = 'community';
     let communityTemplates = [];
+    let officialTemplates = FALLBACK_OFFICIAL.slice();
+    let cloudEditTarget = null; // { mode: 'edit'|'new_official', id?: string, isOfficial: boolean, originalName?: string, returnMode?: string }
 
     // Builder state
     let selectedApps = new Set();
     let customAppIds = new Set();
-    let customCommands = []; // [{ shell: 'powershell'|'cmd', cmd: '...' }]
+    let customCommands = [];
 
     function t(k) { return (I18N[currentLang] && I18N[currentLang][k]) || I18N.hu[k] || k; }
     function escapeHtml(s) {
       return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function isOwnerAdmin() {
+      return Boolean(ghToken && ghUser && ghUser.login && (ghUser.isAdmin || ghUser.login.toLowerCase() === adminLogin.toLowerCase()));
     }
 
     function showStatus(msg, type = 'ok') {
@@ -1151,6 +1398,48 @@
       const el = document.getElementById('pub-status');
       el.className = 'status-msg';
       el.textContent = '';
+    }
+
+    function showAdminStatus(msg, type = 'ok') {
+      const el = document.getElementById('adm-status');
+      if (!el) return;
+      if (!msg) {
+        el.className = 'status-msg';
+        el.textContent = '';
+        return;
+      }
+      el.className = `status-msg ${type}`;
+      el.textContent = msg;
+    }
+
+    function updateCloudEditBanner() {
+      const banner = document.getElementById('cloud-edit-banner');
+      const lbl = document.getElementById('cloud-edit-label');
+      if (!banner || !lbl) return;
+      if (!cloudEditTarget) {
+        banner.classList.add('hidden');
+        return;
+      }
+      if (cloudEditTarget.mode === 'new_official') {
+        lbl.textContent = t('adm_banner_new_official');
+      } else if (cloudEditTarget.isOfficial) {
+        lbl.textContent = `${t('adm_banner_edit_official')}: ${cloudEditTarget.originalName || cloudEditTarget.id}`;
+      } else {
+        lbl.textContent = `${t('adm_banner_edit_comm')}: ${cloudEditTarget.originalName || cloudEditTarget.id}`;
+      }
+      banner.classList.remove('hidden');
+    }
+
+    function cancelCloudEdit() {
+      const returnMode = cloudEditTarget && cloudEditTarget.returnMode;
+      cloudEditTarget = null;
+      updateCloudEditBanner();
+      renderAuthUI();
+      if (returnMode === 'admin' && isOwnerAdmin()) {
+        switchMode('admin');
+      } else if (returnMode === 'browse') {
+        switchMode('browse');
+      }
     }
 
     /* ================= BUILDER STATE HELPERS ================= */
@@ -1205,7 +1494,8 @@
       document.getElementById('sum-total-pill').textContent = `${c.total} ${currentLang === 'hu' ? 'elem' : 'items'}`;
     }
 
-    function loadTemplateIntoBuilder(tpl) {
+    function loadTemplateIntoBuilder(tpl, cloudTarget = null) {
+      cloudEditTarget = cloudTarget;
       document.getElementById('tpl-name').value = tpl.name || '';
       document.getElementById('tpl-desc').value = tpl.description || '';
 
@@ -1228,6 +1518,8 @@
         cmd: String(x.cmd || '').trim()
       })).filter((x) => x.cmd) : [];
 
+      updateCloudEditBanner();
+      renderAuthUI();
       renderAppGrid();
       renderCustomAppChips();
       renderCmdList();
@@ -1266,7 +1558,7 @@
           }
         }],
         VeltMetadata: {
-          schemaVersion: '2.3',
+          schemaVersion: '2.4',
           templateName: tpl.name || 'Velt Template',
           description: tpl.description || '',
           author: tpl.author || '',
@@ -1459,14 +1751,65 @@
       window.location.assign(`https://github.com/login/oauth/authorize?${params.toString()}`);
     }
 
+    async function verifyCurrentUser() {
+      if (!ghToken) {
+        ghUser = null;
+        return;
+      }
+      try {
+        const meRes = await fetch(`${OAUTH_CONFIG.workerBase}/me`, {
+          headers: { Accept: 'application/json', Authorization: `Bearer ${ghToken}` }
+        });
+        if (meRes.status === 401) {
+          signOut();
+          return;
+        }
+        if (meRes.ok) {
+          const me = await meRes.json();
+          if (me && me.login) {
+            ghUser = {
+              login: me.login,
+              avatar_url: me.avatar || `https://github.com/${me.login}.png`,
+              isAdmin: Boolean(me.isAdmin)
+            };
+            try { localStorage.setItem('velt_gh_user', JSON.stringify(ghUser)); } catch {}
+            return;
+          }
+        }
+      } catch {}
+
+      // Fallback if Worker is still older than v2.4
+      try {
+        const uRes = await fetch('https://api.github.com/user', {
+          headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${ghToken}` }
+        });
+        if (uRes.status === 401) {
+          signOut();
+          return;
+        }
+        if (uRes.ok) {
+          const uData = await uRes.json();
+          ghUser = {
+            login: uData.login,
+            avatar_url: uData.avatar_url || `https://github.com/${uData.login}.png`,
+            isAdmin: String(uData.login || '').toLowerCase() === adminLogin.toLowerCase()
+          };
+          try { localStorage.setItem('velt_gh_user', JSON.stringify(ghUser)); } catch {}
+        }
+      } catch {}
+    }
+
     async function handleOAuthCallback() {
       try {
         const url = new URL(window.location.href);
         const code = url.searchParams.get('code');
         const returnedState = url.searchParams.get('state');
-        if (!code) return;
+        if (!code) {
+          if (ghToken) await verifyCurrentUser();
+          return;
+        }
 
-        window.history.replaceState({}, document.title, url.pathname);
+        window.history.replaceState({}, document.title, url.pathname + url.hash);
         const savedState = sessionStorage.getItem('velt_oauth_state');
         sessionStorage.removeItem('velt_oauth_state');
         if (!savedState || savedState !== returnedState) return;
@@ -1480,27 +1823,21 @@
         const exData = await exRes.json();
         if (!exData.access_token) return;
         ghToken = exData.access_token;
-
-        const uRes = await fetch('https://api.github.com/user', {
-          headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${ghToken}` }
-        });
-        if (!uRes.ok) return;
-        const uData = await uRes.json();
-        ghUser = { login: uData.login, avatar_url: uData.avatar_url || `https://github.com/${uData.login}.png` };
-        try {
-          localStorage.setItem('velt_gh_token', ghToken);
-          localStorage.setItem('velt_gh_user', JSON.stringify(ghUser));
-        } catch {}
+        try { localStorage.setItem('velt_gh_token', ghToken); } catch {}
+        await verifyCurrentUser();
       } catch {}
     }
 
     function signOut() {
       ghToken = '';
       ghUser = null;
+      cloudEditTarget = null;
       try {
         localStorage.removeItem('velt_gh_token');
         localStorage.removeItem('velt_gh_user');
       } catch {}
+      updateCloudEditBanner();
+      if (activeMode === 'admin') switchMode('browse');
       renderAuthUI();
       renderCommunityFeed();
     }
@@ -1508,29 +1845,24 @@
     function renderAuthUI() {
       const loginBtn = document.getElementById('btn-gh-login');
       const chip = document.getElementById('nav-user-chip');
+      const adminPill = document.getElementById('nav-admin-pill');
+      const adminTabBtn = document.getElementById('mode-admin');
+      const authGate = document.getElementById('browse-auth-gate');
       const pubActions = document.getElementById('pub-actions');
 
-      if (ghUser && ghUser.login) {
-        loginBtn.style.display = 'none';
-        chip.style.display = 'inline-flex';
-        document.getElementById('nav-user-avatar').src = ghUser.avatar_url;
-        document.getElementById('nav-user-name').textContent = `@${ghUser.login}`;
+      const loggedIn = Boolean(ghToken && ghUser && ghUser.login);
+      const admin = isOwnerAdmin();
 
-        pubActions.innerHTML = `
-          <div style="display:flex; flex-direction:column; gap:10px;">
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary" id="btn-private-json" style="flex:1;">${escapeHtml(t('btn_private_json'))}</button>
-              <button type="button" class="btn btn-sm" id="btn-private-yaml">${escapeHtml(t('btn_private_yaml'))}</button>
-              <button type="button" class="btn btn-sm" id="btn-private-ps1">${escapeHtml(t('btn_private_ps1'))}</button>
-            </div>
-            <div style="border-top:1px solid var(--border); padding-top:11px; display:flex; flex-direction:column; gap:7px;">
-              <span style="font-size:11.5px; color:var(--text-2);">${escapeHtml(t('opt_pub_hint'))}</span>
-              <button type="button" class="btn btn-green" id="btn-publish-now" style="width:100%;">
-                ${escapeHtml(t('btn_publish'))} (@${escapeHtml(ghUser.login)})
-              </button>
-            </div>
-          </div>
-        `;
+      if (adminTabBtn) adminTabBtn.classList.toggle('hidden', !admin);
+      if (authGate) authGate.classList.toggle('hidden', loggedIn);
+      if (!admin && activeMode === 'admin') switchMode('browse');
+
+      if (loggedIn) {
+        loginBtn.classList.add('hidden');
+        chip.classList.remove('hidden');
+        document.getElementById('nav-user-avatar').src = ghUser.avatar_url || `https://github.com/${ghUser.login}.png`;
+        document.getElementById('nav-user-name').textContent = `@${ghUser.login}`;
+        if (adminPill) adminPill.classList.toggle('hidden', !admin);
 
         const validateDownload = (fn) => {
           const tpl = getBuilderTemplate();
@@ -1544,13 +1876,63 @@
           fn(tpl);
         };
 
+        let cloudSectionHtml = '';
+        if (cloudEditTarget && cloudEditTarget.mode === 'edit') {
+          cloudSectionHtml = `
+            <div style="border-top:1px solid var(--border); padding-top:11px; display:flex; flex-direction:column; gap:7px;">
+              <button type="button" class="btn btn-gold" id="btn-save-cloud-edit" style="width:100%;">${escapeHtml(t('btn_save_cloud'))}</button>
+              <button type="button" class="btn btn-sm" id="btn-cancel-cloud-edit-side" style="width:100%;">${escapeHtml(t('btn_cancel'))}</button>
+            </div>
+          `;
+        } else if (cloudEditTarget && cloudEditTarget.mode === 'new_official' && admin) {
+          cloudSectionHtml = `
+            <div style="border-top:1px solid var(--border); padding-top:11px; display:flex; flex-direction:column; gap:7px;">
+              <button type="button" class="btn btn-gold" id="btn-publish-official-now" style="width:100%;">${escapeHtml(t('btn_publish_official'))}</button>
+              <button type="button" class="btn btn-sm" id="btn-cancel-cloud-edit-side" style="width:100%;">${escapeHtml(t('btn_cancel'))}</button>
+            </div>
+          `;
+        } else {
+          cloudSectionHtml = `
+            <div style="border-top:1px solid var(--border); padding-top:11px; display:flex; flex-direction:column; gap:7px;">
+              <span style="font-size:11.5px; color:var(--text-2);">${escapeHtml(t('opt_pub_hint'))}</span>
+              <button type="button" class="btn btn-green" id="btn-publish-now" style="width:100%;">
+                ${escapeHtml(t('btn_publish'))} (@${escapeHtml(ghUser.login)})
+              </button>
+              ${admin ? `<button type="button" class="btn btn-gold btn-sm" id="btn-publish-official-now" style="width:100%;">${escapeHtml(t('btn_publish_official'))}</button>` : ''}
+            </div>
+          `;
+        }
+
+        pubActions.innerHTML = `
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="btn-private-json" style="flex:1;">${escapeHtml(t('btn_private_json'))}</button>
+              <button type="button" class="btn btn-sm" id="btn-private-yaml">${escapeHtml(t('btn_private_yaml'))}</button>
+              <button type="button" class="btn btn-sm" id="btn-private-ps1">${escapeHtml(t('btn_private_ps1'))}</button>
+            </div>
+            ${cloudSectionHtml}
+          </div>
+        `;
+
         document.getElementById('btn-private-json').onclick = () => validateDownload(exportJson);
         document.getElementById('btn-private-yaml').onclick = () => validateDownload(exportYaml);
         document.getElementById('btn-private-ps1').onclick = () => validateDownload(exportPs1);
-        document.getElementById('btn-publish-now').onclick = publishTemplate;
+        if (document.getElementById('btn-publish-now')) {
+          document.getElementById('btn-publish-now').onclick = () => publishTemplate(false);
+        }
+        if (document.getElementById('btn-publish-official-now')) {
+          document.getElementById('btn-publish-official-now').onclick = () => publishTemplate(true);
+        }
+        if (document.getElementById('btn-save-cloud-edit')) {
+          document.getElementById('btn-save-cloud-edit').onclick = saveCloudEdit;
+        }
+        if (document.getElementById('btn-cancel-cloud-edit-side')) {
+          document.getElementById('btn-cancel-cloud-edit-side').onclick = cancelCloudEdit;
+        }
       } else {
-        loginBtn.style.display = 'inline-flex';
-        chip.style.display = 'none';
+        loginBtn.classList.remove('hidden');
+        chip.classList.add('hidden');
+        if (adminPill) adminPill.classList.add('hidden');
         pubActions.innerHTML = `
           <div class="lock-box">
             <strong style="font-size:13px;">${escapeHtml(t('lock_title'))}</strong>
@@ -1562,32 +1944,38 @@
       }
     }
 
-    /* ================= WORKER HEALTH & API CALLS ================= */
+    /* ================= WORKER HEALTH & CLOUD API CALLS ================= */
     async function checkWorkerHealth() {
       const banner = document.getElementById('worker-diag-banner');
+      const admPill = document.getElementById('adm-worker-pill');
       try {
         const res = await fetch(`${OAUTH_CONFIG.workerBase}/health`, { method: 'GET' });
         if (!res.ok) throw new Error('OLD_WORKER');
         const data = await res.json();
         if (!data || !data.ok) throw new Error('OLD_WORKER');
+        if (data.adminUser) adminLogin = String(data.adminUser).trim().toLowerCase();
+        if (admPill) admPill.textContent = `Worker v${data.version || '?'} • KV: ${data.kvBound ? 'OK' : 'Missing'}`;
         if (!data.kvBound) {
           banner.innerHTML = currentLang === 'hu'
-            ? '<strong>Figyelem (Cloudflare KV hiányzik):</strong> A <code>velt-auth</code> Worker fut, de a <code>TEMPLATES_KV</code> nincs hozzákötve (Settings → Bindings → Add KV namespace). A közösségi feltöltés addig nem tud menteni.'
+            ? '<strong>Figyelem (Cloudflare KV hiányzik):</strong> A <code>velt-auth</code> Worker fut, de a <code>TEMPLATES_KV</code> nincs hozzákötve (Settings → Bindings → Add KV namespace).'
             : '<strong>Cloudflare KV Missing:</strong> Your <code>velt-auth</code> Worker is online, but <code>TEMPLATES_KV</code> is not bound yet.';
           banner.classList.add('visible');
         } else {
           banner.classList.remove('visible');
         }
       } catch {
+        if (admPill) admPill.textContent = 'Worker: Update needed';
         banner.innerHTML = currentLang === 'hu'
-          ? '<strong>A közösségi feltöltéshez frissítsd a <code>velt-auth</code> Cloudflare Workert!</strong> A jelenlegi Worker még a régi (v1) kódot futtatja vagy blokkolja a CORS-t (ezért volt <code>Failed to fetch</code>). Másold be az új <code>worker.js</code> kódot és kösd be a <code>TEMPLATES_KV</code> tárhelyet!'
-          : '<strong>Update your <code>velt-auth</code> Cloudflare Worker!</strong> The current Worker does not allow <code>Authorization</code> CORS headers or lacks the <code>/templates</code> endpoint (causing <code>Failed to fetch</code>).';
+          ? '<strong>Frissítsd a <code>velt-auth</code> Cloudflare Workert v2.4-re!</strong> Másold be az új <code>worker.js</code> kódot és kösd be a <code>TEMPLATES_KV</code> tárhelyet!'
+          : '<strong>Update your <code>velt-auth</code> Cloudflare Worker to v2.4!</strong> Deploy the latest <code>worker.js</code> with <code>TEMPLATES_KV</code> bound.';
         banner.classList.add('visible');
       }
     }
 
-    async function publishTemplate() {
+    async function publishTemplate(asOfficial = false) {
       if (!ghToken || !ghUser) return;
+      if (asOfficial && !isOwnerAdmin()) return;
+
       const tpl = getBuilderTemplate();
       const c = countTemplateItems(tpl);
 
@@ -1601,8 +1989,8 @@
         return;
       }
 
-      const btn = document.getElementById('btn-publish-now');
-      btn.disabled = true;
+      const btn = document.getElementById(asOfficial ? 'btn-publish-official-now' : 'btn-publish-now');
+      if (btn) btn.disabled = true;
       clearStatus();
       try {
         const res = await fetch(`${OAUTH_CONFIG.workerBase}/templates`, {
@@ -1619,7 +2007,8 @@
             bloatware: tpl.bloatware,
             systemActions: tpl.systemActions,
             dns: tpl.dns,
-            commands: tpl.commands
+            commands: tpl.commands,
+            official: asOfficial
           })
         });
         const data = await res.json().catch(() => ({}));
@@ -1629,39 +2018,160 @@
         }
         if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
 
-        showStatus(currentLang === 'hu' ? 'Sablon sikeresen feltöltve a közösségi listába!' : 'Template published to the community feed!', 'ok');
+        showStatus(asOfficial ? t('msg_published_official') : t('msg_published_comm'), 'ok');
+        const returnMode = cloudEditTarget && cloudEditTarget.returnMode;
+        cloudEditTarget = null;
+        updateCloudEditBanner();
+        renderAuthUI();
         await loadCommunityFeed();
-        setTimeout(() => switchMode('browse'), 700);
+        setTimeout(() => switchMode(returnMode === 'admin' && isOwnerAdmin() ? 'admin' : 'browse'), 650);
       } catch (e) {
-        const rawMsg = String(e && e.message || '');
-        if (/failed to fetch|networkerror/i.test(rawMsg)) {
-          showStatus(
-            currentLang === 'hu'
-              ? 'Nem érhető el a feltöltési végpont (Failed to fetch): frissítsd a velt-auth Cloudflare Worker kódját (Authorization CORS + /templates) és kösd be a TEMPLATES_KV-t!'
-              : 'Upload endpoint unreachable (Failed to fetch): update your velt-auth Cloudflare Worker code (Authorization CORS + /templates) and bind TEMPLATES_KV.',
-            'err'
-          );
-          checkWorkerHealth();
-        } else {
-          showStatus(rawMsg || 'Hiba történt a feltöltés során.', 'err');
-        }
+        showStatus(String(e && e.message || 'Hiba történt a feltöltés során.'), 'err');
       } finally {
-        btn.disabled = false;
+        if (btn) btn.disabled = false;
       }
     }
 
-    async function deleteTemplate(id) {
-      if (!ghToken) return;
+    async function saveCloudEdit() {
+      if (!ghToken || !ghUser || !cloudEditTarget || !cloudEditTarget.id) return;
+      const tpl = getBuilderTemplate();
+      const c = countTemplateItems(tpl);
+
+      if (!tpl.name) {
+        showStatus(currentLang === 'hu' ? 'Adj meg egy sablonnevet az 1. Alapok fülön!' : 'Please enter a template name in Step 1.', 'err');
+        switchBuilderStep('info');
+        return;
+      }
+      if (c.total === 0) {
+        showStatus(currentLang === 'hu' ? 'Válassz legalább 1 elemet!' : 'Add at least 1 item!', 'err');
+        return;
+      }
+
+      const btn = document.getElementById('btn-save-cloud-edit');
+      if (btn) btn.disabled = true;
+      clearStatus();
       try {
-        const res = await fetch(`${OAUTH_CONFIG.workerBase}/templates/${encodeURIComponent(id)}`, {
+        const res = await fetch(`${OAUTH_CONFIG.workerBase}/templates/${encodeURIComponent(cloudEditTarget.id)}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${ghToken}`
+          },
+          body: JSON.stringify({
+            name: tpl.name,
+            description: tpl.description,
+            apps: tpl.apps,
+            tweaks: tpl.tweaks,
+            bloatware: tpl.bloatware,
+            systemActions: tpl.systemActions,
+            dns: tpl.dns,
+            commands: tpl.commands,
+            official: Boolean(cloudEditTarget.isOfficial)
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 401) {
+          signOut();
+          throw new Error(currentLang === 'hu' ? 'Lejárt a GitHub munkamenet, lépj be újra!' : 'GitHub session expired, please sign in again.');
+        }
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+
+        showStatus(t('msg_updated_cloud'), 'ok');
+        const returnMode = cloudEditTarget.returnMode;
+        cloudEditTarget = null;
+        updateCloudEditBanner();
+        renderAuthUI();
+        await loadCommunityFeed();
+        setTimeout(() => switchMode(returnMode === 'admin' && isOwnerAdmin() ? 'admin' : 'browse'), 600);
+      } catch (e) {
+        showStatus(String(e && e.message || 'Hiba történt a mentés során.'), 'err');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function deleteTemplate(tpl, fromAdmin = false) {
+      if (!ghToken) return;
+      const ok = window.confirm(
+        currentLang === 'hu'
+          ? `Biztosan törlöd ezt a felhős sablont: "${tpl.name}"?`
+          : `Permanently delete cloud template "${tpl.name}"?`
+      );
+      if (!ok) return;
+      try {
+        const res = await fetch(`${OAUTH_CONFIG.workerBase}/templates/${encodeURIComponent(tpl.id)}`, {
           method: 'DELETE',
           headers: { Authorization: `Bearer ${ghToken}` }
         });
-        if (res.ok) await loadCommunityFeed();
+        if (res.status === 401) {
+          signOut();
+          return;
+        }
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          if (fromAdmin) showAdminStatus(data.error || `HTTP ${res.status}`, 'err');
+          return;
+        }
+        await loadCommunityFeed();
+        if (fromAdmin) renderAdminList();
       } catch {}
     }
 
-    /* ================= RENDER COMMUNITY FEED ================= */
+    async function promoteToOfficial(tpl) {
+      if (!ghToken || !isOwnerAdmin()) return;
+      try {
+        const res = await fetch(`${OAUTH_CONFIG.workerBase}/templates`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${ghToken}`
+          },
+          body: JSON.stringify({
+            name: tpl.name,
+            description: tpl.description || '',
+            apps: tpl.apps || [],
+            tweaks: tpl.tweaks || {},
+            bloatware: tpl.bloatware || [],
+            systemActions: tpl.systemActions || [],
+            dns: tpl.dns || '',
+            commands: tpl.commands || [],
+            official: true
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        showAdminStatus(t('adm_promoted_ok'), 'ok');
+        await loadCommunityFeed();
+        renderAdminList();
+      } catch (e) {
+        showAdminStatus(String(e && e.message || 'Hiba'), 'err');
+      }
+    }
+
+    async function resetOfficialDefaults() {
+      if (!ghToken || !isOwnerAdmin()) return;
+      const ok = window.confirm(
+        currentLang === 'hu'
+          ? 'Visszaállítod az összes Velt Official sablont az alapértelmezett 4 sablonra?'
+          : 'Reset all Velt Official templates back to the 4 built-in defaults?'
+      );
+      if (!ok) return;
+      try {
+        const res = await fetch(`${OAUTH_CONFIG.workerBase}/official/reset`, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${ghToken}` }
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        showAdminStatus(t('adm_reset_ok'), 'ok');
+        await loadCommunityFeed();
+        renderAdminList();
+      } catch (e) {
+        showAdminStatus(String(e && e.message || 'Hiba'), 'err');
+      }
+    }
+
+    /* ================= RENDER COMMUNITY & OFFICIAL FEED ================= */
     function buildPreviewHtml(tpl) {
       const parts = [];
       if ((tpl.apps || []).length) {
@@ -1689,28 +2199,47 @@
       const q = (document.getElementById('feed-search').value || '').trim().toLowerCase();
       box.innerHTML = '';
 
+      const loggedIn = Boolean(ghToken && ghUser && ghUser.login);
+      const admin = isOwnerAdmin();
+      const myLogin = loggedIn ? ghUser.login.toLowerCase() : '';
+
+      if ((activeFeedFilter === 'community' || activeFeedFilter === 'mine') && !loggedIn) {
+        const gate = document.createElement('div');
+        gate.className = 'auth-gate-card';
+        gate.innerHTML = `
+          <strong style="font-size:15px;">${escapeHtml(t('auth_gate_title'))}</strong>
+          <p style="font-size:12.5px; color:var(--text-2); max-width:460px;">${escapeHtml(t('auth_gate_desc'))}</p>
+        `;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-primary';
+        btn.textContent = t('btn_signin');
+        btn.onclick = startOAuth;
+        gate.appendChild(btn);
+        box.appendChild(gate);
+        return;
+      }
+
       const combined = [
-        ...communityTemplates,
-        ...BUILTIN_FEED.map((b) => ({
-          ...b,
-          name: currentLang === 'hu' ? b.nameHu : b.nameEn,
-          description: currentLang === 'hu' ? b.descHu : b.descEn
-        }))
+        ...(loggedIn ? communityTemplates.map((cm) => ({ ...cm, official: false })) : []),
+        ...officialTemplates.map((ot) => ({ ...ot, official: true }))
       ];
 
       document.getElementById('browse-count').textContent = String(combined.length);
 
       const filtered = combined.filter((item) => {
         const c = countTemplateItems(item);
+        if (activeFeedFilter === 'community' && item.official) return false;
+        if (activeFeedFilter === 'official' && !item.official) return false;
         if (activeFeedFilter === 'apps' && c.appsN === 0) return false;
         if (activeFeedFilter === 'tweaks' && c.tweaksN === 0) return false;
         if (activeFeedFilter === 'system' && (c.bloatN + c.sysN) === 0) return false;
         if (activeFeedFilter === 'commands' && c.cmdsN === 0) return false;
         if (activeFeedFilter === 'mine') {
-          if (!ghUser || !item.author || item.author.toLowerCase() !== ghUser.login.toLowerCase()) return false;
+          if (item.official || !myLogin || String(item.author || '').toLowerCase() !== myLogin) return false;
         }
         if (q) {
-          const hay = `${item.name} ${item.description || ''} @${item.author} ${(item.apps || []).join(' ')}`.toLowerCase();
+          const hay = `${item.name} ${item.description || ''} @${item.author || ''} ${(item.apps || []).join(' ')}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -1723,7 +2252,8 @@
 
       filtered.forEach((tpl) => {
         const c = countTemplateItems(tpl);
-        const isOwner = !tpl.builtin && ghUser && ghUser.login && tpl.author && ghUser.login.toLowerCase() === tpl.author.toLowerCase();
+        const isOwner = !tpl.official && myLogin && String(tpl.author || '').toLowerCase() === myLogin;
+        const canCloudEdit = (tpl.official && admin) || (!tpl.official && (isOwner || admin));
         const card = document.createElement('div');
         card.className = 'tpl-card';
 
@@ -1734,8 +2264,8 @@
         if (c.sysN) badges.push(`<span class="stat-pill sys">${c.sysN} system${tpl.dns ? ' / DNS' : ''}</span>`);
         if (c.cmdsN) badges.push(`<span class="stat-pill cmds">${c.cmdsN} cmd</span>`);
 
-        const authorHtml = tpl.builtin
-          ? `<span class="author-badge"><img src="../assets/icon.png" alt="" /><span>Velt Official</span></span>`
+        const authorHtml = tpl.official
+          ? `<span class="author-badge official"><img src="../assets/icon.png" alt="" /><span>Velt Official</span></span>`
           : `<a class="author-badge" href="https://github.com/${encodeURIComponent(tpl.author || '')}" target="_blank" rel="noopener"><img src="${escapeHtml(tpl.avatar || `https://github.com/${tpl.author}.png`)}" alt="" /><span>@${escapeHtml(tpl.author || 'unknown')}</span></a>`;
 
         card.innerHTML = `
@@ -1756,8 +2286,8 @@
             </div>
             <div class="tpl-actions">
               <button type="button" class="btn btn-sm" data-preview>${escapeHtml(t('btn_preview'))}</button>
-              <button type="button" class="btn btn-sm" data-clone>${escapeHtml(t('btn_clone'))}</button>
-              ${isOwner ? `<button type="button" class="btn btn-danger btn-sm" data-del>${escapeHtml(t('btn_delete'))}</button>` : ''}
+              <button type="button" class="btn btn-sm" data-edit>${escapeHtml(canCloudEdit ? t('btn_edit') : t('btn_clone'))}</button>
+              ${canCloudEdit ? `<button type="button" class="btn btn-danger btn-sm" data-del>${escapeHtml(t('btn_delete'))}</button>` : ''}
             </div>
           </div>
         `;
@@ -1768,14 +2298,106 @@
         card.querySelector('[data-preview]').onclick = () => {
           card.querySelector('.tpl-preview').classList.toggle('open');
         };
-        card.querySelector('[data-clone]').onclick = () => {
-          loadTemplateIntoBuilder(tpl);
+        card.querySelector('[data-edit]').onclick = () => {
+          if (canCloudEdit) {
+            loadTemplateIntoBuilder(tpl, {
+              mode: 'edit',
+              id: tpl.id,
+              isOfficial: Boolean(tpl.official),
+              originalName: tpl.name,
+              returnMode: 'browse'
+            });
+          } else {
+            loadTemplateIntoBuilder(tpl, null);
+          }
           switchMode('create');
         };
-        if (isOwner) {
-          card.querySelector('[data-del]').onclick = () => deleteTemplate(tpl.id);
+        if (canCloudEdit) {
+          card.querySelector('[data-del]').onclick = () => deleteTemplate(tpl, false);
         }
         box.appendChild(card);
+      });
+    }
+
+    /* ================= ADMIN PANEL RENDERING ================= */
+    function renderAdminList() {
+      if (!isOwnerAdmin()) return;
+      document.getElementById('adm-stat-comm').textContent = String(communityTemplates.length);
+      document.getElementById('adm-stat-official').textContent = String(officialTemplates.length);
+      document.getElementById('adm-stat-owner').textContent = `@${ghUser.login}`;
+      document.getElementById('btn-adm-reset-official').classList.toggle('hidden', activeAdminSubtab !== 'official');
+
+      const q = (document.getElementById('adm-search').value || '').trim().toLowerCase();
+      const src = activeAdminSubtab === 'official' ? officialTemplates : communityTemplates;
+      const filtered = src.filter((item) => {
+        if (!q) return true;
+        return `${item.name} ${item.description || ''} ${item.author || ''} ${(item.apps || []).join(' ')}`.toLowerCase().includes(q);
+      });
+
+      const grid = document.getElementById('adm-list-grid');
+      grid.innerHTML = '';
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="font-size:13px; color:var(--text-3);">${escapeHtml(t('feed_empty'))}</div>`;
+        return;
+      }
+
+      filtered.forEach((tpl) => {
+        const c = countTemplateItems(tpl);
+        const isOff = activeAdminSubtab === 'official';
+        const card = document.createElement('div');
+        card.className = 'tpl-card';
+
+        const badges = [];
+        if (c.appsN) badges.push(`<span class="stat-pill apps">${c.appsN} app</span>`);
+        if (c.tweaksN) badges.push(`<span class="stat-pill tweaks">${c.tweaksN} tweak</span>`);
+        if (c.bloatN) badges.push(`<span class="stat-pill sys">${c.bloatN} debloat</span>`);
+        if (c.sysN) badges.push(`<span class="stat-pill sys">${c.sysN} system${tpl.dns ? ' / DNS' : ''}</span>`);
+        if (c.cmdsN) badges.push(`<span class="stat-pill cmds">${c.cmdsN} cmd</span>`);
+
+        const authorHtml = isOff
+          ? `<span class="author-badge official"><img src="../assets/icon.png" alt="" /><span>Velt Official</span></span>`
+          : `<a class="author-badge" href="https://github.com/${encodeURIComponent(tpl.author || '')}" target="_blank" rel="noopener"><img src="${escapeHtml(tpl.avatar || `https://github.com/${tpl.author}.png`)}" alt="" /><span>@${escapeHtml(tpl.author || 'unknown')}</span></a>`;
+
+        card.innerHTML = `
+          <div class="tpl-card-head">
+            <div>
+              <div class="tpl-card-title">${escapeHtml(tpl.name)}</div>
+              ${tpl.description ? `<div class="tpl-card-desc">${escapeHtml(tpl.description)}</div>` : ''}
+            </div>
+            ${authorHtml}
+          </div>
+          <div class="stat-pills">${badges.join('')}</div>
+          <div class="tpl-preview">${buildPreviewHtml(tpl)}</div>
+          <div class="tpl-card-foot">
+            <div class="tpl-actions">
+              <button type="button" class="btn btn-sm" data-adm-prev>${escapeHtml(t('btn_preview'))}</button>
+              <button type="button" class="btn btn-primary btn-sm" data-adm-edit>${escapeHtml(t('btn_edit'))}</button>
+              ${!isOff ? `<button type="button" class="btn btn-gold btn-sm" data-adm-promote>${escapeHtml(t('adm_btn_promote'))}</button>` : ''}
+            </div>
+            <div class="tpl-actions">
+              <button type="button" class="btn btn-danger btn-sm" data-adm-del>${escapeHtml(t('btn_delete'))}</button>
+            </div>
+          </div>
+        `;
+
+        card.querySelector('[data-adm-prev]').onclick = () => {
+          card.querySelector('.tpl-preview').classList.toggle('open');
+        };
+        card.querySelector('[data-adm-edit]').onclick = () => {
+          loadTemplateIntoBuilder(tpl, {
+            mode: 'edit',
+            id: tpl.id,
+            isOfficial: isOff,
+            originalName: tpl.name,
+            returnMode: 'admin'
+          });
+          switchMode('create');
+        };
+        if (!isOff) {
+          card.querySelector('[data-adm-promote]').onclick = () => promoteToOfficial(tpl);
+        }
+        card.querySelector('[data-adm-del]').onclick = () => deleteTemplate(tpl, true);
+        grid.appendChild(card);
       });
     }
 
@@ -1787,19 +2409,31 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         communityTemplates = Array.isArray(data.templates) ? data.templates : [];
+        officialTemplates = Array.isArray(data.officialTemplates)
+          ? data.officialTemplates.map((x) => ({ ...x, official: true, author: 'Velt Official' }))
+          : FALLBACK_OFFICIAL.slice();
       } catch {
         communityTemplates = [];
+        officialTemplates = FALLBACK_OFFICIAL.slice();
       }
       renderCommunityFeed();
+      if (isOwnerAdmin()) renderAdminList();
     }
 
     /* ================= NAVIGATION & EVENTS ================= */
     function switchMode(mode) {
-      activeMode = mode === 'create' ? 'create' : 'browse';
+      if (mode === 'admin' && !isOwnerAdmin()) mode = 'browse';
+      activeMode = ['browse', 'create', 'admin'].includes(mode) ? mode : 'browse';
       document.getElementById('mode-browse').classList.toggle('active', activeMode === 'browse');
       document.getElementById('mode-create').classList.toggle('active', activeMode === 'create');
+      document.getElementById('mode-admin').classList.toggle('active', activeMode === 'admin');
       document.getElementById('view-browse').classList.toggle('active', activeMode === 'browse');
       document.getElementById('view-create').classList.toggle('active', activeMode === 'create');
+      document.getElementById('view-admin').classList.toggle('active', activeMode === 'admin');
+      if (activeMode === 'admin') {
+        showAdminStatus('');
+        renderAdminList();
+      }
     }
 
     function switchBuilderStep(step) {
@@ -1813,6 +2447,32 @@
 
     document.getElementById('mode-browse').onclick = () => switchMode('browse');
     document.getElementById('mode-create').onclick = () => switchMode('create');
+    document.getElementById('mode-admin').onclick = () => switchMode('admin');
+    document.getElementById('btn-cancel-cloud-edit').onclick = cancelCloudEdit;
+    document.getElementById('btn-gate-login').onclick = startOAuth;
+
+    document.getElementById('adm-subtab-community').onclick = () => {
+      activeAdminSubtab = 'community';
+      document.getElementById('adm-subtab-community').classList.add('active');
+      document.getElementById('adm-subtab-official').classList.remove('active');
+      renderAdminList();
+    };
+    document.getElementById('adm-subtab-official').onclick = () => {
+      activeAdminSubtab = 'official';
+      document.getElementById('adm-subtab-official').classList.add('active');
+      document.getElementById('adm-subtab-community').classList.remove('active');
+      renderAdminList();
+    };
+    document.getElementById('adm-search').oninput = renderAdminList;
+    document.getElementById('btn-adm-refresh').onclick = () => { checkWorkerHealth(); loadCommunityFeed(); };
+    document.getElementById('btn-adm-reset-official').onclick = resetOfficialDefaults;
+    document.getElementById('btn-adm-new-official').onclick = () => {
+      if (!isOwnerAdmin()) return;
+      loadTemplateIntoBuilder(STARTERS.empty, { mode: 'new_official', isOfficial: true, returnMode: 'admin' });
+      switchMode('create');
+      switchBuilderStep('info');
+    };
+
     document.querySelectorAll('#builder-step-tabs .step-tab').forEach((b) => {
       b.onclick = () => switchBuilderStep(b.dataset.step);
     });
@@ -1841,11 +2501,11 @@
           ...st,
           name: currentLang === 'hu' ? st.nameHu : st.nameEn,
           description: currentLang === 'hu' ? st.descHu : st.descEn
-        });
+        }, cloudEditTarget);
       };
     });
 
-    document.getElementById('btn-reset-builder').onclick = () => loadTemplateIntoBuilder(STARTERS.empty);
+    document.getElementById('btn-reset-builder').onclick = () => loadTemplateIntoBuilder(STARTERS.empty, null);
     document.getElementById('app-filter-input').oninput = renderAppGrid;
 
     document.getElementById('btn-add-custom-app').onclick = () => {
@@ -1874,7 +2534,6 @@
     });
     document.getElementById('tpl-dns-select').addEventListener('change', updateSummary);
 
-    // Import existing JSON into builder
     document.getElementById('tpl-file-import').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
@@ -1896,7 +2555,7 @@
             systemActions: meta.systemActions || [],
             dns: meta.dns || '',
             commands: meta.commands || []
-          });
+          }, cloudEditTarget);
         } catch {}
       };
       reader.readAsText(file);
@@ -1912,10 +2571,12 @@
         const k = el.getAttribute('data-i18n');
         if (k) el.textContent = t(k);
       });
+      updateCloudEditBanner();
       renderAppGrid();
       renderCmdList();
       renderAuthUI();
       renderCommunityFeed();
+      if (isOwnerAdmin()) renderAdminList();
       updateSummary();
     }
 
@@ -1927,10 +2588,12 @@
     document.getElementById('feed-search').oninput = renderCommunityFeed;
     document.getElementById('foot-year').textContent = String(new Date().getFullYear());
 
-    handleOAuthCallback().finally(() => {
+    Promise.all([checkWorkerHealth(), handleOAuthCallback()]).finally(async () => {
       applyLanguage(currentLang);
-      checkWorkerHealth();
-      loadCommunityFeed();
+      await loadCommunityFeed();
+      if (window.location.hash === '#admin' && isOwnerAdmin()) {
+        switchMode('admin');
+      }
     });
   </script>
 </body>

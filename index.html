@@ -786,6 +786,7 @@
         <div class="user-chip" id="nav-user-chip" style="display:none;">
           <img id="nav-user-avatar" src="" alt="" />
           <span id="nav-user-name">@user</span>
+          <a id="nav-admin-link" href="/template/#admin" style="display:none;font-size:10px;font-family:Consolas,monospace;font-weight:700;color:#f0c056;background:rgba(227,179,65,0.16);border:1px solid rgba(227,179,65,0.55);padding:1px 6px;border-radius:4px;">ADMIN</a>
           <button type="button" id="btn-gh-logout-nav" style="background:none;border:none;color:var(--text-3);cursor:pointer;font-size:11px;margin-left:2px;" title="Sign out">✕</button>
         </div>
       </div>
@@ -1808,6 +1809,8 @@
         if (navUserChip) navUserChip.style.display = 'inline-flex';
         document.getElementById('nav-user-avatar').src = ghSessionUser.avatar_url;
         document.getElementById('nav-user-name').textContent = `@${ghSessionUser.login}`;
+        const admLink = document.getElementById('nav-admin-link');
+        if (admLink) admLink.style.display = (ghSessionUser.isAdmin || String(ghSessionUser.login).toLowerCase() === 'dopontmy') ? 'inline-block' : 'none';
         if (savedBadge) savedBadge.textContent = `@${ghSessionUser.login}`;
         if (authBar) {
           authBar.innerHTML = `
