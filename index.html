@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f1115" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/assets/icon.png" />
   <title>Velt — Lightweight Windows &amp; Spicetify Utility</title>
   <meta name="description" content="Velt is a lightweight, open-source Windows utility for Spicetify management, fresh PC setup, winget bulk app installation, and system cleanup." />
   <link rel="icon" type="image/png" href="assets/icon.png" />
@@ -860,6 +866,9 @@
             </a>
             <a id="btn-dl-appimage" href="https://github.com/dopontmy/velt/releases/latest" target="_blank" rel="noopener" class="os-pill-link">
               <span>Linux Portable</span><span class="os-pill-badge">.AppImage</span>
+            </a>
+            <a id="btn-dl-android" href="/template/" class="os-pill-link">
+              <span>Android / Mobil</span><span class="os-pill-badge">PWA / APK</span>
             </a>
           </div>
           <div class="release-meta-line">
@@ -2005,6 +2014,12 @@
       applyLanguage(currentLang);
       syncFromGitHub();
     });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>

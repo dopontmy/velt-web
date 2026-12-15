@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f1115" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/assets/icon.png" />
   <title>Velt Sablonok — Közösségi &amp; Saját Profilkészítő</title>
   <meta name="description" content="Készíts, tölts le vagy ossz meg Velt Windows sablonokat: alkalmazások, tweakek, bloatware-eltávolítás, DNS, rendszerműveletek és parancsok." />
   <link rel="icon" type="image/png" href="../assets/icon.png" />
@@ -2664,6 +2670,12 @@
         switchMode('admin');
       }
     });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
