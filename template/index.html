@@ -1085,7 +1085,7 @@
   <script>
     const OAUTH_CONFIG = {
       clientId: 'Ov23liZcg4xHd2ENifWB',
-      workerBase: 'https://velt-auth.kelner-dominik09.workers.dev',
+      workerBase: 'https://auth.velt.hu',
       defaultAdminLogin: 'dopontmy'
     };
 
@@ -1855,33 +1855,41 @@
             `<span>${escapeHtml(currentLang === 'hu' ? 'Bejelentkezés továbbítása a Velt asztali alkalmazásnak...' : 'Completing sign-in for Velt desktop app...')}</span>`,
             false
           );
-          const compRes = await fetch(`${OAUTH_CONFIG.workerBase}/auth/desktop-complete`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ code, state: returnedState })
-          });
-          const compData = await compRes.json().catch(() => ({}));
-          if (!compRes.ok || !compData.ok || !compData.access_token || !compData.user) {
+          try {
+            const compRes = await fetch(`${OAUTH_CONFIG.workerBase}/auth/desktop-complete`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({ code, state: returnedState }),
+              signal: AbortSignal.timeout(15000)
+            });
+            const compData = await compRes.json().catch(() => ({}));
+            if (!compRes.ok || !compData.ok || !compData.access_token || !compData.user) {
+              showDesktopAuthBanner(
+                `<span><strong>${escapeHtml(currentLang === 'hu' ? 'Velt app belépési hiba:' : 'Velt app sign-in error:')}</strong> ${escapeHtml(compData.error || ('HTTP ' + compRes.status))}</span>`,
+                true
+              );
+              return;
+            }
+            ghToken = compData.access_token;
+            ghUser = {
+              login: compData.user.login,
+              avatar_url: compData.user.avatar || `https://github.com/${compData.user.login}.png`,
+              isAdmin: Boolean(compData.user.isAdmin)
+            };
+            try {
+              localStorage.setItem('velt_gh_token', ghToken);
+              localStorage.setItem('velt_gh_user', JSON.stringify(ghUser));
+            } catch {}
             showDesktopAuthBanner(
-              `<span><strong>${escapeHtml(currentLang === 'hu' ? 'Velt app belépési hiba:' : 'Velt app sign-in error:')}</strong> ${escapeHtml(compData.error || ('HTTP ' + compRes.status))}</span>`,
+              `<div><strong>${escapeHtml(currentLang === 'hu' ? `Sikeres bejelentkezés a Velt appba (@${ghUser.login})!` : `Signed in to Velt desktop app (@${ghUser.login})!`)}</strong><div style="font-size:12px; opacity:0.9; margin-top:2px;">${escapeHtml(currentLang === 'hu' ? 'Visszatérhetsz a Velt alkalmazásba, ezt a böngészőlapot nyugodtan bezárhatod.' : 'You can switch back to the Velt app and close this browser tab.')}</div></div><button type="button" class="btn btn-sm" data-close-tab>${escapeHtml(currentLang === 'hu' ? 'Lap bezárása' : 'Close Tab')}</button>`,
+              false
+            );
+          } catch (err) {
+            showDesktopAuthBanner(
+              `<span><strong>${escapeHtml(currentLang === 'hu' ? 'Kapcsolati/CORS hiba a Velt Auth szerverrel:' : 'Connection/CORS error with Velt Auth Worker:')}</strong> ${escapeHtml((err && err.message) || 'Failed to fetch')}</span>`,
               true
             );
-            return;
           }
-          ghToken = compData.access_token;
-          ghUser = {
-            login: compData.user.login,
-            avatar_url: compData.user.avatar || `https://github.com/${compData.user.login}.png`,
-            isAdmin: Boolean(compData.user.isAdmin)
-          };
-          try {
-            localStorage.setItem('velt_gh_token', ghToken);
-            localStorage.setItem('velt_gh_user', JSON.stringify(ghUser));
-          } catch {}
-          showDesktopAuthBanner(
-            `<div><strong>${escapeHtml(currentLang === 'hu' ? `Sikeres bejelentkezés a Velt appba (@${ghUser.login})!` : `Signed in to Velt desktop app (@${ghUser.login})!`)}</strong><div style="font-size:12px; opacity:0.9; margin-top:2px;">${escapeHtml(currentLang === 'hu' ? 'Visszatérhetsz a Velt alkalmazásba, ezt a böngészőlapot nyugodtan bezárhatod.' : 'You can switch back to the Velt app and close this browser tab.')}</div></div><button type="button" class="btn btn-sm" data-close-tab>${escapeHtml(currentLang === 'hu' ? 'Lap bezárása' : 'Close Tab')}</button>`,
-            false
-          );
           return;
         }
 
